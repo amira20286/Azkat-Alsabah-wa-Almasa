@@ -10,3 +10,11 @@
 <div class="box"><h3>➕ مهمة جديدة</h3><div class="add"><input id="name" placeholder="اكتبي المهمة... مثال: حفظ قرآن"><input id="mins" type="number" value="25" min="1"><button onclick="addTask()">إضافة 🌸</button></div><p style="font-size:13px">الرقم = دقائق المهمة، لما يخلص الوقت هيرن منبه 🔔</p></div>
 <div id="list"></div>
 <div class="box"><button onclick="resetAll()" style="width:100%;padding:12px;background:#F48FB1;border:0;border-radius:12px;font-weight:bold">↺ إعادة تعيين الكل (تصفير)</button></div>
+<script>
+let tasks=JSON.parse(localStorage.getItem('tasks_v1')||'[]');
+let timer=null, cur=-1;
+function save(){localStorage.setItem('tasks_v1',JSON.stringify(tasks));render();}
+function beep(){try{let a=new (window.AudioContext||window.webkitAudioContext)();[0,0.2,0.4].forEach(t=>{let o=a.createOscillator();o.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+0.15);});}catch(e){} alert('⏰ خلص وقت المهمة! أحسنتي 🌸');}
+function addTask(){let n=document.getElementById('name').value.trim();let m=+document.getElementById('mins').value||25;if(!n)return alert('اكتبي المهمة الأول');tasks.push({name:n,mins:m,left:m*60,done:false,rate:0,date:new Date().toISOString()});document.getElementById('name').value='';save();}
+function render(){
+let g=new Date();document.getElementById('g').innerText='📅 '+g.toLocaleDateString('ar-EG',{week
