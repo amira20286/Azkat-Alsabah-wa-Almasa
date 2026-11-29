@@ -14,7 +14,6 @@ body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
 .hadith-box .t3{font-size:22px}
 .date-bar{background:#fff;border-radius:20px;padding:10px 10px;margin:10px 0 4px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap}
 .date-bar .right{flex:1;text-align:right}
-.date-bar .center{flex:1;text-align:center;font-weight:700;color:#D81B60}
 .date-bar .left{flex:1;text-align:left}
 .hijri-bar{background:#fff;border-radius:20px;padding:8px 10px;margin:0 0 10px;font-size:20px;text-align:center;color:#6A1B4D}
 .card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
@@ -50,7 +49,6 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 
 <div class="date-bar">
 <div class="right" id="dateRight">📅 التاريخ</div>
-<div class="center">🌸 جهودي</div>
 <div class="left" id="timeLeft">⏰ الساعة</div>
 </div>
 <div class="hijri-bar" id="hijriBar">🌙 التاريخ الهجري</div>
@@ -70,7 +68,7 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 <input id="tMins" type="number" value="5" placeholder="5">
 </div>
 <div style="text-align:left"><button class="pink-dark" onclick="addTask()">🌸 إضافة</button></div>
-<div class="note">🔔 الرقم = دقائق المهمة، لما يخلص الوقت هيرن منبه</div>
+<div class="note">🔔 الرقم = دقائق المهمة، لما يخلص الوقت هيرن منبه بصوت</div>
 </div>
 
 <div class="card">
@@ -84,6 +82,34 @@ var tasks = [];
 try{ tasks = JSON.parse(localStorage.getItem('tasks2') || '[]'); }catch(e){ tasks = []; }
 var timer = null;
 var cur = -1;
+
+function playAlarm(){
+  try{ if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,1000]); }catch(e){}
+  try{
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    for(var i=0;i<5;i++){
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880;
+      o.type = 'sine';
+      var t = ctx.currentTime + i*1.2;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.5, t+0.05);
+      g.gain.setValueAtTime(0.5, t+0.6);
+      g.gain.linearRampToValueAtTime(0, t+0.8);
+      o.start(t); o.stop(t+0.9);
+    }
+  }catch(e){}
+  alert('⏰ خلص وقت المهمة! أحسنتي 🌸');
+  playAlarm2();
+}
+function playAlarm2(){
+  setTimeout(function(){
+    try{ if(navigator.vibrate) navigator.vibrate([500,200,500]); }catch(e){}
+  }, 500);
+}
+
 function save(){ localStorage.setItem('tasks2', JSON.stringify(tasks)); show(); }
 function show(){
   var d = new Date();
@@ -147,7 +173,7 @@ function startTimer(i){
   pauseTimer();
   cur = i;
   timer = setInterval(function(){
-    if(tasks[cur].left<=0){ pauseTimer(); alert('⏰ خلص وقت المهمة! أحسنتي 🌸'); return; }
+    if(tasks[cur].left<=0){ pauseTimer(); playAlarm(); return; }
     tasks[cur].left = tasks[cur].left - 1;
     save();
   }, 1000);
