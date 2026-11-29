@@ -102,12 +102,6 @@ function playAlarm(){
     }
   }catch(e){}
   alert('⏰ خلص وقت المهمة! أحسنتي 🌸');
-  playAlarm2();
-}
-function playAlarm2(){
-  setTimeout(function(){
-    try{ if(navigator.vibrate) navigator.vibrate([500,200,500]); }catch(e){}
-  }, 500);
 }
 
 function save(){ localStorage.setItem('tasks2', JSON.stringify(tasks)); show(); }
@@ -162,12 +156,11 @@ function show(){
 function addTask(){
   var n = document.getElementById('tName').value;
   var m = document.getElementById('tMins').value;
-  if(!n || n.trim()==''){ alert('اكتبي المهمة الأول'); return; }
+  if(!n || n.trim()==''){ return; }
   if(!m) m = 5;
   tasks.push({name:n, mins:m, left:m*60, done:false, rate:0, doneDate:''});
   document.getElementById('tName').value = '';
   save();
-  alert('اتضافت 🌸');
 }
 function startTimer(i){
   pauseTimer();
@@ -181,8 +174,8 @@ function startTimer(i){
 function pauseTimer(){ if(timer) clearInterval(timer); timer=null; }
 function doneTask(i){ tasks[i].done=true; tasks[i].doneDate=new Date().toISOString(); pauseTimer(); save(); }
 function resetOne(i){ tasks[i].left=tasks[i].mins*60; tasks[i].done=false; save(); }
-function resetAll(){ if(!confirm('تصفري الكل؟')) return; for(var i=0;i<tasks.length;i++){ tasks[i].left=tasks[i].mins*60; tasks[i].done=false; } save(); }
-function delTask(i){ if(!confirm('تحذفي المهمة؟')) return; tasks.splice(i,1); save(); }
+function resetAll(){ for(var i=0;i<tasks.length;i++){ tasks[i].left=tasks[i].mins*60; tasks[i].done=false; } save(); }
+function delTask(i){ tasks.splice(i,1); save(); }
 function setRate(i,s){ tasks[i].rate=s; save(); }
 show();
 </script>
