@@ -12,10 +12,11 @@ body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
 .hadith-box .t1{font-size:28px}
 .hadith-box .t2{font-size:28px}
 .hadith-box .t3{font-size:22px}
-.date-bar{background:#fff;border-radius:20px;padding:10px 12px;margin:10px 0;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:center}
+.date-bar{background:#fff;border-radius:20px;padding:10px 10px;margin:10px 0 4px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap}
 .date-bar .right{flex:1;text-align:right}
 .date-bar .center{flex:1;text-align:center;font-weight:700;color:#D81B60}
 .date-bar .left{flex:1;text-align:left}
+.hijri-bar{background:#fff;border-radius:20px;padding:8px 10px;margin:0 0 10px;font-size:20px;text-align:center;color:#6A1B4D}
 .card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
 .counts{display:flex;gap:8px}
 .counts div{flex:1;background:#FCE4EC;border-radius:16px;padding:12px 2px;text-align:center;min-height:90px;display:flex;flex-direction:column;justify-content:center}
@@ -24,7 +25,7 @@ body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
 .row{display:flex;gap:10px}
 .row input{flex:1}
 input{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;margin:6px 0;font-size:22px;text-align:center;background:#fff}
-button{padding:11px 18px;border:0;border-radius:14px;font-size:20px;cursor:pointer;font-weight:700}
+button{padding:11px 14px;border:0;border-radius:14px;font-size:20px;cursor:pointer;font-weight:700;white-space:nowrap}
 .pink-dark{background:#E91E63;color:#fff}
 .pink-light{background:#F48FB1;color:#333;width:100%}
 .green{background:#81C784}
@@ -52,6 +53,7 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 <div class="center">🌸 جهودي</div>
 <div class="left" id="timeLeft">⏰ الساعة</div>
 </div>
+<div class="hijri-bar" id="hijriBar">🌙 التاريخ الهجري</div>
 
 <div class="card">
 <div class="counts">
@@ -72,7 +74,7 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 </div>
 
 <div class="card">
-<button class="pink-light" onclick="resetAll()">↺ إعادة تعيين الكل (تصفير)</button>
+<button class="pink-light" onclick="resetAll()">إعادة تعيين الكل (تصفير)</button>
 </div>
 
 <div id="list"></div>
@@ -85,8 +87,14 @@ var cur = -1;
 function save(){ localStorage.setItem('tasks2', JSON.stringify(tasks)); show(); }
 function show(){
   var d = new Date();
-  document.getElementById('dateRight').innerHTML = '📅 ' + d.toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('dateRight').innerHTML = '📅 ' + d.toLocaleDateString('ar-EG', {day:'numeric', month:'short', year:'numeric'});
   document.getElementById('timeLeft').innerHTML = '⏰ ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  try{
+    var hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric'}).format(d);
+    document.getElementById('hijriBar').innerHTML = '🌙 التاريخ الهجري: ' + hijri;
+  }catch(e){
+    document.getElementById('hijriBar').innerHTML = '🌙 التاريخ الهجري';
+  }
   var html = '';
   for(var i=0;i<tasks.length;i++){
     var t = tasks[i];
@@ -105,7 +113,7 @@ function show(){
     html += '<button class="pink-dark" onclick="startTimer('+i+')">▶️ ابدأي</button> ';
     html += '<button class="gray" onclick="pauseTimer()">⏸️ وقف</button> ';
     html += '<button class="green" onclick="doneTask('+i+')">✅ تم</button> ';
-    html += '<button class="gray" onclick="resetOne('+i+')">↺ إعادة</button> ';
+    html += '<button class="gray" onclick="resetOne('+i+')">إعادة</button> ';
     html += '<button class="red" onclick="delTask('+i+')">🗑️ حذف</button>';
     html += '</div>';
   }
