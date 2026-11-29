@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفكرة مهامي 🌸</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{font-family:'Amiri',serif;background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
+*{box-sizing:border-box;font-family:'Amiri',serif !important}
+body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
 .hadith-box{background:#FFE3EC;border:2px dashed #F48FB1;border-radius:18px;padding:16px 10px;text-align:center;margin:8px 0 14px;line-height:2}
 .hadith-box .t1{font-size:28px}
 .hadith-box .t2{font-size:28px}
 .hadith-box .t3{font-size:22px}
-.date-bar{background:#fff;border-radius:20px;padding:10px;text-align:center;margin:10px 0;font-size:20px;font-family:'Cairo',Arial}
+.date-bar{background:#fff;border-radius:20px;padding:10px 12px;margin:10px 0;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:center}
+.date-bar .right{flex:1;text-align:right}
+.date-bar .center{flex:1;text-align:center;font-weight:700;color:#D81B60}
+.date-bar .left{flex:1;text-align:left}
 .card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
 .counts{display:flex;gap:8px}
 .counts div{flex:1;background:#FCE4EC;border-radius:16px;padding:12px 2px;text-align:center;min-height:90px;display:flex;flex-direction:column;justify-content:center}
@@ -20,8 +23,8 @@ body{font-family:'Amiri',serif;background:#FFE9EF;color:#4A2A35;margin:0;padding
 .counts span{font-size:20px;white-space:nowrap}
 .row{display:flex;gap:10px}
 .row input{flex:1}
-input{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;margin:6px 0;font-size:22px;font-family:'Amiri',serif;text-align:center;background:#fff}
-button{padding:11px 18px;border:0;border-radius:14px;font-size:18px;cursor:pointer;font-family:'Cairo',Arial;font-weight:700}
+input{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;margin:6px 0;font-size:22px;text-align:center;background:#fff}
+button{padding:11px 18px;border:0;border-radius:14px;font-size:20px;cursor:pointer;font-weight:700}
 .pink-dark{background:#E91E63;color:#fff}
 .pink-light{background:#F48FB1;color:#333;width:100%}
 .green{background:#81C784}
@@ -33,7 +36,7 @@ button{padding:11px 18px;border:0;border-radius:14px;font-size:18px;cursor:point
 .timer{font-size:26px;font-weight:700;color:#C2185B;margin:8px 0}
 .star{font-size:26px;color:#ccc;cursor:pointer}
 .star.on{color:#FFC107}
-.note{text-align:center;font-size:18px;margin:10px 0;font-family:'Cairo',Arial}
+.note{text-align:center;font-size:19px;margin:10px 0}
 h3{font-size:26px;margin:6px 0;text-align:right}
 </style>
 </head>
@@ -43,7 +46,13 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 <div class="t2">« استعن بالله ولا تعجز »</div>
 <div class="t3">رواه مسلم</div>
 </div>
-<div class="date-bar" id="dateBox"></div>
+
+<div class="date-bar">
+<div class="right" id="dateRight">📅 التاريخ</div>
+<div class="center">🌸 جهودي</div>
+<div class="left" id="timeLeft">⏰ الساعة</div>
+</div>
+
 <div class="card">
 <div class="counts">
 <div><b id="w">0</b><span>هذا الأسبوع</span></div>
@@ -51,6 +60,7 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 <div><b id="y">0</b><span>هذه السنة</span></div>
 </div>
 </div>
+
 <div class="card">
 <h3>مهمة جديدة +</h3>
 <div class="row">
@@ -60,10 +70,13 @@ h3{font-size:26px;margin:6px 0;text-align:right}
 <div style="text-align:left"><button class="pink-dark" onclick="addTask()">🌸 إضافة</button></div>
 <div class="note">🔔 الرقم = دقائق المهمة، لما يخلص الوقت هيرن منبه</div>
 </div>
+
 <div class="card">
 <button class="pink-light" onclick="resetAll()">↺ إعادة تعيين الكل (تصفير)</button>
 </div>
+
 <div id="list"></div>
+
 <script>
 var tasks = [];
 try{ tasks = JSON.parse(localStorage.getItem('tasks2') || '[]'); }catch(e){ tasks = []; }
@@ -72,7 +85,8 @@ var cur = -1;
 function save(){ localStorage.setItem('tasks2', JSON.stringify(tasks)); show(); }
 function show(){
   var d = new Date();
-  document.getElementById('dateBox').innerHTML = '📅 ' + d.toLocaleDateString('ar-EG') + ' - ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('dateRight').innerHTML = '📅 ' + d.toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('timeLeft').innerHTML = '⏰ ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
   var html = '';
   for(var i=0;i<tasks.length;i++){
     var t = tasks[i];
@@ -87,7 +101,7 @@ function show(){
     html += '<div class="task '+(t.done?'done':'')+'">';
     html += '<b>🌸 '+t.name+'</b>';
     html += '<div class="timer">⏰ '+time+'</div>';
-    html += '<div style="font-size:18px;font-family:Cairo">تقييمك: '+stars+'</div>';
+    html += '<div style="font-size:19px">تقييمك: '+stars+'</div>';
     html += '<button class="pink-dark" onclick="startTimer('+i+')">▶️ ابدأي</button> ';
     html += '<button class="gray" onclick="pauseTimer()">⏸️ وقف</button> ';
     html += '<button class="green" onclick="doneTask('+i+')">✅ تم</button> ';
