@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مفكرة مهامي 🌸</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{font-family:'Cairo',Arial;background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
-.hadith-box{background:#FFE3EC;border:2px dashed #F48FB1;border-radius:18px;padding:18px 12px;text-align:center;margin:8px 0 14px;line-height:1.9;font-family:'Aref Ruqaa',serif}
-.hadith-box .t1{font-size:30px}
-.hadith-box .t2{font-size:30px}
-.hadith-box .t3{font-size:24px}
+body{font-family:'Amiri',serif;background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
+.hadith-box{background:#FFE3EC;border:2px dashed #F48FB1;border-radius:18px;padding:16px 10px;text-align:center;margin:8px 0 14px;line-height:2}
+.hadith-box .t1{font-size:28px}
+.hadith-box .t2{font-size:28px}
+.hadith-box .t3{font-size:22px}
 .date-bar{background:#fff;border-radius:20px;padding:10px;text-align:center;margin:10px 0;font-size:20px;font-family:'Cairo',Arial}
 .card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
-.counts{display:flex;gap:12px}
-.counts div{flex:1;background:#FCE4EC;border-radius:16px;padding:14px 6px;text-align:center}
-.counts b{display:block;font-size:32px;color:#D81B60;line-height:1;font-family:'Amiri',serif}
-.counts span{font-size:20px;font-family:'Cairo',Arial}
+.counts{display:flex;gap:8px}
+.counts div{flex:1;background:#FCE4EC;border-radius:16px;padding:12px 2px;text-align:center;min-height:90px;display:flex;flex-direction:column;justify-content:center}
+.counts b{display:block;font-size:30px;color:#D81B60;line-height:1}
+.counts span{font-size:20px;white-space:nowrap}
 .row{display:flex;gap:10px}
 .row input{flex:1}
 input{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;margin:6px 0;font-size:22px;font-family:'Amiri',serif;text-align:center;background:#fff}
@@ -29,18 +29,18 @@ button{padding:11px 18px;border:0;border-radius:14px;font-size:18px;cursor:point
 .red{background:#EF9A9A}
 .task{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
 .task.done{background:#E8F5E9}
-.task b{font-size:28px;font-family:'Amiri',serif}
-.timer{font-size:26px;font-weight:700;color:#C2185B;margin:8px 0;font-family:'Amiri',serif}
+.task b{font-size:28px}
+.timer{font-size:26px;font-weight:700;color:#C2185B;margin:8px 0}
 .star{font-size:26px;color:#ccc;cursor:pointer}
 .star.on{color:#FFC107}
 .note{text-align:center;font-size:18px;margin:10px 0;font-family:'Cairo',Arial}
-h3{font-size:26px;margin:6px 0;text-align:right;font-family:'Amiri',serif}
+h3{font-size:26px;margin:6px 0;text-align:right}
 </style>
 </head>
 <body>
 
 <div class="hadith-box">
-<div class="t1">قال رسول الله ﷺ</div>
+<div class="t1">قال رسول الله صلى الله عليه وسلم</div>
 <div class="t2">« استعن بالله ولا تعجز »</div>
 <div class="t3">رواه مسلم</div>
 </div>
@@ -49,9 +49,9 @@ h3{font-size:26px;margin:6px 0;text-align:right;font-family:'Amiri',serif}
 
 <div class="card">
 <div class="counts">
-<div><b id="w">0</b><br><span>هذا الأسبوع</span></div>
-<div><b id="mo">0</b><br><span>هذا الشهر</span></div>
-<div><b id="y">0</b><br><span>هذه السنة</span></div>
+<div><b id="w">0</b><span>هذا الأسبوع</span></div>
+<div><b id="mo">0</b><span>هذا الشهر</span></div>
+<div><b id="y">0</b><span>هذه السنة</span></div>
 </div>
 </div>
 
@@ -102,7 +102,7 @@ function show(){
     html += '<button class="red" onclick="delTask('+i+')">🗑️ حذف</button>';
     html += '</div>';
   }
-  if(html=='') html = '<p style="text-align:center;font-size:22px;font-family:Amiri">لسه مفيش مهام، ضيفي أول مهمة 🌸</p>';
+  if(html=='') html = '<p style="text-align:center;font-size:22px">لسه مفيش مهام، ضيفي أول مهمة 🌸</p>';
   document.getElementById('list').innerHTML = html;
   var now = new Date();
   var wk=0, mn=0, yr=0;
