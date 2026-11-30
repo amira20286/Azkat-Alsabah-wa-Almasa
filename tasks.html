@@ -9,135 +9,373 @@
 *{box-sizing:border-box;font-family:'Amiri',serif !important}
 body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
 .hadith-box{background:#FFE3EC;border:2px dashed #F48FB1;border-radius:18px;padding:16px 10px;text-align:center;margin:8px 0 14px;line-height:2}
-.hadith-box .t1{font-size:28px}.hadith-box .t2{font-size:28px}.hadith-box .t3{font-size:22px}
-.how-col{display:flex;flex-direction:column;gap:10px;margin:8px 0}
-.how-card{background:#fff;border:3px solid #F48FB1;border-radius:20px;padding:16px 12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.how-card.right{border-color:#E91E63;background:#FFF0F5}
-.how-card.left{border-color:#7B1FA2;background:#F3E5F5}
-.how-card .icon{font-size:38px}
-.how-card b{font-size:25px;display:block;margin:6px 0;color:#C2185B}
-.how-card p{font-size:22px;line-height:1.9;margin:0}
-.date-bar{background:#fff;border-radius:20px;padding:10px;margin:10px 0 4px;font-size:18px;display:flex;justify-content:space-between}
-.hijri-bar{background:#fff;border-radius:20px;padding:8px;margin:0 0 10px;font-size:20px;text-align:center;color:#6A1B4D}
-.card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.hadith-box .t1{font-size:28px}
+.hadith-box .t2{font-size:28px}
+.hadith-box .t3{font-size:22px}
+.date-bar{background:#fff;border-radius:20px;padding:10px 10px;margin:10px 0 4px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap}
+.date-bar .right{flex:1;text-align:right}
+.date-bar .left{flex:1;text-align:left}
+.hijri-bar{background:#fff;border-radius:20px;padding:8px 10px;margin:0 0 10px;font-size:20px;text-align:center;color:#6A1B4D}
+.card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
 .counts{display:flex;gap:8px;flex-wrap:wrap}
-.counts div{flex:1;min-width:70px;background:#FCE4EC;border-radius:16px;padding:12px 2px;text-align:center}
-.counts b{display:block;font-size:30px;color:#D81B60;line-height:1}.counts span{font-size:18px;white-space:nowrap}
+.counts div{flex:1;min-width:70px;background:#FCE4EC;border-radius:16px;padding:12px 2px;text-align:center;min-height:90px;display:flex;flex-direction:column;justify-content:center}
+.counts b{display:block;font-size:30px;color:#D81B60;line-height:1}
+.counts span{font-size:18px;white-space:nowrap}
+.row{display:flex;gap:10px}
+.row input{flex:1}
 input,select{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;margin:6px 0;font-size:22px;text-align:center;background:#fff}
 button{padding:11px 14px;border:0;border-radius:14px;font-size:20px;cursor:pointer;font-weight:700;white-space:nowrap}
-.pink-dark{background:#E91E63;color:#fff}.pink-light{background:#F48FB1;color:#333;width:100%}
-.green{background:#81C784}.gray{background:#E0E0E0}.red{background:#EF9A9A}
-.task{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.task.done{background:#E8F5E9}.task b{font-size:26px}
+.pink-dark{background:#E91E63;color:#fff}
+.pink-light{background:#F48FB1;color:#333;width:100%}
+.green{background:#81C784}
+.gray{background:#E0E0E0}
+.red{background:#EF9A9A}
+.task{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+.task.done{background:#E8F5E9}
+.task b{font-size:26px}
 .timer{font-size:26px;font-weight:700;color:#C2185B;margin:8px 0}
-.star{font-size:26px;color:#ccc;cursor:pointer}.star.on{color:#FFC107}
-.note{text-align:center;font-size:18px;margin:10px 0}h3{font-size:26px;margin:6px 0}
+.star{font-size:26px;color:#ccc;cursor:pointer}
+.star.on{color:#FFC107}
+.note{text-align:center;font-size:18px;margin:10px 0}
+h3{font-size:26px;margin:6px 0;text-align:right}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .tabs button{flex:1;background:#FCE4EC;color:#333}
 .tabs button.active{background:#E91E63;color:#fff}
 .goal{display:flex;gap:8px;align-items:center;background:#FFF8FB;border:1px solid #F48FB1;border-radius:14px;padding:10px;margin:8px 0;font-size:22px}
 .goal.done{opacity:.6;text-decoration:line-through}
 .badge{background:#FCE4EC;border-radius:10px;padding:2px 10px;font-size:16px}
+/* الترس والنافذة */
+.gear-btn{background:#fff;border:2px solid #F48FB1;border-radius:50%;width:48px;height:48px;font-size:26px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:999;justify-content:center;align-items:center;padding:16px}
+.modal-box{background:#fff;border-radius:22px;padding:20px 16px;max-width:450px;width:100%;text-align:center;position:relative;max-height:90vh;overflow:auto}
+.modal-close{position:absolute;top:8px;left:10px;background:#FCE4EC;border:0;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
+.modal-title{font-size:26px;font-weight:700;color:#C2185B;margin:6px 0}
+.modal-card-1{background:#FFF0F5;border:2px solid #E91E63;border-radius:16px;padding:14px;margin:10px 0;font-size:20px;line-height:1.9}
+.modal-card-2{background:#F3E5F5;border:2px solid #7B1FA2;border-radius:16px;padding:14px;margin:10px 0;font-size:20px;line-height:1.9}
 </style>
 </head>
 <body>
 
-<!-- التنبيهان فوق الحديث - كل واحد في سطر -->
-<div class="how-col">
-<div class="how-card right">
-<div class="icon">🔔 ⚙️</div>
-<b>١ - آلية عمل المنبه</b>
-<p>اضغطي زر <b>تفعيل المنبه</b> مرة واحدة واسمحي بالإشعارات.<br>ثم اضغطي <b>ابدئي</b> واتركي الصفحة مفتوحة.<br>سيرن المنبه تلقائياً بالصوت والاهتزاز عند انتهاء الوقت.</p>
+<!-- زر الترس في الأعلى -->
+<div style="display:flex;justify-content:flex-end;margin:4px 0">
+<button class="gear-btn" onclick="document.getElementById('howModal').style.display='flex'" title="آلية عمل البرنامج">⚙️</button>
 </div>
-<div class="how-card left">
-<div class="icon">🎯 ✨</div>
-<b>٢ - آلية عمل الأهداف</b>
-<p>اكتبي هدفك واختاري نوعه: <b>يومي / أسبوعي / شهري / سنوي</b>.<br>حددي تاريخ ووقت التذكير.<br>سيصلك تنبيه في موعده، وتُحسب إنجازاتك تلقائياً.</p>
+
+<!-- نافذة آلية عمل البرنامج -->
+<div id="howModal" class="modal" onclick="if(event.target==this) this.style.display='none'">
+<div class="modal-box">
+<button class="modal-close" onclick="document.getElementById('howModal').style.display='none'">✕</button>
+<div style="font-size:32px">⚙️</div>
+<div class="modal-title">آلية عمل البرنامج</div>
+
+<div class="modal-card-1">
+<div style="font-size:22px"><b>🔔 ١ - آلية عمل المنبه</b></div>
+فعّلي المنبه مرة واحدة واسمحي بالإشعارات، ثم اضغطي <b>ابدئي</b> واتركي الصفحة مفتوحة. سيرن المنبه تلقائياً بالصوت والاهتزاز عند انتهاء الوقت.
+</div>
+
+<div class="modal-card-2">
+<div style="font-size:22px"><b>🎯 ٢ - آلية عمل الأهداف</b></div>
+اكتبي هدفك واختاري نوعه: <b>يومي / أسبوعي / شهري / سنوي</b>، حددي تاريخ ووقت التذكير. سيصلك تنبيه في موعده، وتُحسب إنجازاتك تلقائياً.
+</div>
+
+<button class="pink-dark" style="width:100%;margin-top:6px" onclick="document.getElementById('howModal').style.display='none'">فهمت، إغلاق</button>
 </div>
 </div>
 
-<div class="hadith-box"><div class="t1">قال رسول الله صلى الله عليه وسلم</div><div class="t2">« استعن بالله ولا تعجز »</div><div class="t3">رواه مسلم</div></div>
+<!-- الحديث -->
+<div class="hadith-box">
+<div class="t1">قال رسول الله صلى الله عليه وسلم</div>
+<div class="t2">« استعن بالله ولا تعجز »</div>
+<div class="t3">رواه مسلم</div>
+</div>
 
-<div class="date-bar"><div id="dateRight">📅 التاريخ</div><div id="timeLeft">⏰ الساعة</div></div>
+<div class="date-bar">
+<div class="right" id="dateRight">📅 التاريخ</div>
+<div class="left" id="timeLeft">⏰ الساعة</div>
+</div>
 <div class="hijri-bar" id="hijriBar">🌙 التاريخ الهجري</div>
 
-<div class="card"><h3>📊 إنجازك</h3><div class="counts">
+<!-- الإنجاز -->
+<div class="card">
+<h3>📊 إنجازك</h3>
+<div class="counts">
 <div><b id="d">0</b><span>هذا اليوم</span></div>
 <div><b id="w">0</b><span>هذا الأسبوع</span></div>
 <div><b id="mo">0</b><span>هذا الشهر</span></div>
 <div><b id="y">0</b><span>هذه السنة</span></div>
-</div><div class="note">يتم حساب المهام المنجزة تلقائياً بحسب تاريخ الإنجاز</div></div>
+</div>
+<div class="note">يتم حساب المهام المنجزة تلقائياً بحسب تاريخ الإنجاز</div>
+</div>
 
-<div class="card"><h3>🎯 أهدافي</h3>
+<!-- الأهداف -->
+<div class="card">
+<h3>🎯 أهدافي</h3>
 <input id="gName" placeholder="اكتبي هدفك هنا...">
-<select id="gType"><option value="يومي">هدف يومي</option><option value="أسبوعي">هدف أسبوعي</option><option value="شهري">هدف شهري</option><option value="سنوي">هدف سنوي</option></select>
-<label style="font-size:19px">تاريخ التذكير</label><input id="gDate" type="date">
-<label style="font-size:19px">وقت التذكير</label><input id="gTime" type="time">
+<select id="gType">
+<option value="يومي">هدف يومي</option>
+<option value="أسبوعي">هدف أسبوعي</option>
+<option value="شهري">هدف شهري</option>
+<option value="سنوي">هدف سنوي</option>
+</select>
+<label style="font-size:19px">تاريخ التذكير</label>
+<input id="gDate" type="date">
+<label style="font-size:19px">وقت التذكير</label>
+<input id="gTime" type="time">
 <button class="pink-dark" onclick="addGoal()" style="width:100%">🌸 إضافة هدف</button>
-<div class="tabs"><button class="active" onclick="setGoalFilter('الكل',this)">الكل</button><button onclick="setGoalFilter('يومي',this)">يومي</button><button onclick="setGoalFilter('أسبوعي',this)">أسبوعي</button><button onclick="setGoalFilter('شهري',this)">شهري</button><button onclick="setGoalFilter('سنوي',this)">سنوي</button></div>
-<div id="goals"></div></div>
+<div class="tabs">
+<button class="active" onclick="setGoalFilter('الكل',this)">الكل</button>
+<button onclick="setGoalFilter('يومي',this)">يومي</button>
+<button onclick="setGoalFilter('أسبوعي',this)">أسبوعي</button>
+<button onclick="setGoalFilter('شهري',this)">شهري</button>
+<button onclick="setGoalFilter('سنوي',this)">سنوي</button>
+</div>
+<div id="goals"></div>
+</div>
 
-<div class="card"><h3>✅ مهمة جديدة</h3>
+<!-- مهمة جديدة -->
+<div class="card">
+<h3>✅ مهمة جديدة</h3>
+<div class="row">
 <input id="tName" placeholder="اكتبي المهمة هنا...">
-<div style="display:flex;gap:8px"><input id="tMins" type="number" value="5" style="flex:1"><select id="tType" style="flex:1"><option value="يومي">يومي</option><option value="أسبوعي">أسبوعي</option><option value="شهري">شهري</option><option value="سنوي">سنوي</option></select></div>
-<button class="pink-dark" onclick="addTask()">🌸 إضافة مهمة</button>
-<div class="note">الرقم = عدد دقائق المهمة. عند انتهاء الوقت سيرن المنبه تلقائياً بالصوت والاهتزاز والإشعار.</div>
+<input id="tMins" type="number" value="5" placeholder="5">
+</div>
+<select id="tType">
+<option value="يومي">يومي</option>
+<option value="أسبوعي">أسبوعي</option>
+<option value="شهري">شهري</option>
+<option value="سنوي">سنوي</option>
+</select>
+<div style="text-align:left"><button class="pink-dark" onclick="addTask()">🌸 إضافة مهمة</button></div>
+<div class="note">الرقم = عدد دقائق المهمة. عند انتهاء الوقت سيرن المنبه تلقائياً بالصوت والاهتزاز والإشعار، دون الحاجة إلى الكتابة على الشاشة.</div>
 <button class="pink-light" onclick="enableAlarm()">🔔 تفعيل المنبه والإشعارات</button>
 <div class="note" id="alarmStatus">لم يتم تفعيل الإشعارات بعد. اضغطي على الزر أعلاه مرة واحدة.</div>
 </div>
 
-<div class="card"><button class="pink-light" onclick="resetAll()">إعادة تعيين الكل</button></div>
-<div class="tabs"><button class="active" onclick="setTaskFilter('الكل',this)">كل المهام</button><button onclick="setTaskFilter('يومي',this)">يومي</button><button onclick="setTaskFilter('أسبوعي',this)">أسبوعي</button><button onclick="setTaskFilter('شهري',this)">شهري</button><button onclick="setTaskFilter('سنوي',this)">سنوي</button></div>
+<div class="card">
+<button class="pink-light" onclick="resetAll()">إعادة تعيين الكل</button>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="setTaskFilter('الكل',this)">كل المهام</button>
+<button onclick="setTaskFilter('يومي',this)">يومي</button>
+<button onclick="setTaskFilter('أسبوعي',this)">أسبوعي</button>
+<button onclick="setTaskFilter('شهري',this)">شهري</button>
+<button onclick="setTaskFilter('سنوي',this)">سنوي</button>
+</div>
+
 <div id="list"></div>
 
 <script>
-var tasks=[]; try{tasks=JSON.parse(localStorage.getItem('tasks_fusha')||'[]')}catch(e){tasks=[]}
-var goals=[]; try{goals=JSON.parse(localStorage.getItem('goals_fusha')||'[]')}catch(e){goals=[]}
-var timer=null, cur=-1, endTime=0, goalFilter='الكل', taskFilter='الكل', wakeLock=null, audioCtx=null;
+var tasks = [];
+try{ tasks = JSON.parse(localStorage.getItem('tasks_fusha') || '[]'); }catch(e){ tasks = []; }
+var goals = [];
+try{ goals = JSON.parse(localStorage.getItem('goals_fusha') || '[]'); }catch(e){ goals = []; }
+var timer = null;
+var cur = -1;
+var endTime = 0;
+var goalFilter = 'الكل';
+var taskFilter = 'الكل';
+var wakeLock = null;
+var audioCtx = null;
+
 async function enableAlarm(){
-  try{ if('Notification' in window){ var p=await Notification.requestPermission(); document.getElementById('alarmStatus').innerText = p=='granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم السماح بالإشعارات. فعليها من إعدادات المتصفح.'; } }catch(e){}
-  try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
-  try{ if('wakeLock' in navigator){ wakeLock=await navigator.wakeLock.request('screen'); } }catch(e){}
+  try{
+    if('Notification' in window){
+      var p = await Notification.requestPermission();
+      document.getElementById('alarmStatus').innerText = p=='granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم السماح بالإشعارات. فعليها من إعدادات المتصفح.';
+    }
+  }catch(e){}
+  try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+  try{ if('wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); } }catch(e){}
   try{ if(navigator.vibrate) navigator.vibrate(200); }catch(e){}
   showToast('تم تفعيل المنبه');
 }
-function showToast(t){ var d=document.createElement('div'); d.innerText=t; d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#4A2A35;color:#fff;padding:10px 18px;border-radius:20px;z-index:999;font-size:20px'; document.body.appendChild(d); setTimeout(()=>d.remove(),2000); }
+
+function showToast(t){
+  var d = document.createElement('div');
+  d.innerText = t;
+  d.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#4A2A35;color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;font-size:20px';
+  document.body.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 2000);
+}
+
 function playAlarm(name){
   try{ if(navigator.vibrate) navigator.vibrate([800,200,800,200,800,200,1000,200,1000]); }catch(e){}
-  try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); for(var i=0;i<8;i++){ var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=880; o.type='sine'; var t=audioCtx.currentTime + i*1.0; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.6,t+0.05); g.gain.setValueAtTime(0.6,t+0.5); g.gain.linearRampToValueAtTime(0,t+0.7); o.start(t); o.stop(t+0.8); } }catch(e){}
-  try{ if('Notification' in window && Notification.permission=='granted'){ new Notification('⏰ انتهى وقت المهمة', {body: name + ' - أحسنتِ 🌸'}); } }catch(e){}
-  setTimeout(()=>{ alert('⏰ انتهى وقت المهمة: ' + name + '\nأحسنتِ 🌸'); }, 500);
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    for(var i=0;i<8;i++){
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.value = 880;
+      o.type = 'sine';
+      var t = audioCtx.currentTime + i*1.0;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.6, t+0.05);
+      g.gain.setValueAtTime(0.6, t+0.5);
+      g.gain.linearRampToValueAtTime(0, t+0.7);
+      o.start(t); o.stop(t+0.8);
+    }
+  }catch(e){}
+  try{
+    if('Notification' in window && Notification.permission=='granted'){
+      new Notification('⏰ انتهى وقت المهمة', {body: name + ' - أحسنتِ 🌸'});
+    }
+  }catch(e){}
+  setTimeout(function(){ alert('⏰ انتهى وقت المهمة: ' + name + '\nأحسنتِ 🌸'); }, 500);
 }
-function checkGoalReminders(){ var now=new Date(); goals.forEach((g)=>{ if(g.notified || !g.date) return; var dt=new Date(g.date + 'T' + (g.time||'09:00')); if(now>=dt){ g.notified=true; saveGoals(); try{ if(navigator.vibrate) navigator.vibrate([500,200,500]); }catch(e){} try{ if('Notification' in window && Notification.permission=='granted'){ new Notification('🎯 تذكير بهدف', {body: g.name + ' ('+g.type+')'}); } }catch(e){} alert('🎯 تذكير بهدف: ' + g.name + ' ('+g.type+')'); } }); }
+
+function checkGoalReminders(){
+  var now = new Date();
+  goals.forEach(function(g){
+    if(g.notified || !g.date) return;
+    var dt = new Date(g.date + 'T' + (g.time || '09:00'));
+    if(now >= dt){
+      g.notified = true;
+      saveGoals();
+      try{ if(navigator.vibrate) navigator.vibrate([500,200,500]); }catch(e){}
+      try{
+        if('Notification' in window && Notification.permission=='granted'){
+          new Notification('🎯 تذكير بهدف', {body: g.name + ' (' + g.type + ')'});
+        }
+      }catch(e){}
+      alert('🎯 تذكير بهدف: ' + g.name + ' (' + g.type + ')');
+    }
+  });
+}
+
 function save(){ localStorage.setItem('tasks_fusha', JSON.stringify(tasks)); show(); }
 function saveGoals(){ localStorage.setItem('goals_fusha', JSON.stringify(goals)); show(); }
+
 function show(){
-  var d=new Date();
-  document.getElementById('dateRight').innerHTML='📅 '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'});
-  document.getElementById('timeLeft').innerHTML='⏰ '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-  try{ var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d); document.getElementById('hijriBar').innerHTML='🌙 التاريخ الهجري: '+h; }catch(e){}
-  var gh=''; goals.filter(g=>goalFilter=='الكل'||g.type==goalFilter).forEach((g)=>{ var idx=goals.indexOf(g); gh+='<div class="goal '+(g.done?'done':'')+'"><input type="checkbox" style="width:26px;height:26px" '+(g.done?'checked':'')+' onclick="toggleGoal('+idx+')"><div style="flex:1">'+g.name+' <span class="badge">'+g.type+'</span>'+(g.date?'<div style="font-size:17px">⏰ '+g.date+' '+(g.time||'')+'</div>':'')+'</div><button class="red" onclick="delGoal('+idx+')">حذف</button></div>'; });
+  var d = new Date();
+  document.getElementById('dateRight').innerHTML = '📅 ' + d.toLocaleDateString('ar-EG', {day:'numeric', month:'short', year:'numeric'});
+  document.getElementById('timeLeft').innerHTML = '⏰ ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  try{
+    var hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric'}).format(d);
+    document.getElementById('hijriBar').innerHTML = '🌙 التاريخ الهجري: ' + hijri;
+  }catch(e){}
+
+  // الأهداف
+  var gh = '';
+  goals.filter(function(g){ return goalFilter=='الكل' || g.type==goalFilter; }).forEach(function(g){
+    var idx = goals.indexOf(g);
+    gh += '<div class="goal ' + (g.done?'done':'') + '">';
+    gh += '<input type="checkbox" style="width:26px;height:26px" ' + (g.done?'checked':'') + ' onclick="toggleGoal(' + idx + ')">';
+    gh += '<div style="flex:1">' + g.name + ' <span class="badge">' + g.type + '</span>' + (g.date ? '<div style="font-size:17px">⏰ ' + g.date + ' ' + (g.time||'') + '</div>' : '') + '</div>';
+    gh += '<button class="red" onclick="delGoal(' + idx + ')">حذف</button>';
+    gh += '</div>';
+  });
   document.getElementById('goals').innerHTML = gh || '<p style="text-align:center">لا توجد أهداف بعد</p>';
-  var html=''; tasks.filter(t=>taskFilter=='الكل'||t.type==taskFilter).forEach((t)=>{ var idx=tasks.indexOf(t); var mm=Math.floor(t.left/60), ss=t.left%60; var time=(mm<10?'0'+mm:mm)+':'+(ss<10?'0'+ss:ss); var stars=''; for(var s=1;s<=5;s++){ stars+= s<=t.rate ? '<span class="star on" onclick="setRate('+idx+','+s+')">★</span>' : '<span class="star" onclick="setRate('+idx+','+s+')">★</span>'; } html+='<div class="task '+(t.done?'done':'')+'"><b>🌸 '+t.name+'</b> <span class="badge">'+(t.type||'يومي')+'</span><div class="timer">⏰ '+time+'</div><div>تقييمك: '+stars+'</div><button class="pink-dark" onclick="startTimer('+idx+')">▶️ ابدئي</button> <button class="gray" onclick="pauseTimer()">⏸️ إيقاف مؤقت</button> <button class="green" onclick="doneTask('+idx+')">✅ تم</button> <button class="gray" onclick="resetOne('+idx+')">إعادة</button> <button class="red" onclick="delTask('+idx+')">🗑️ حذف</button></div>'; });
+
+  // المهام
+  var html = '';
+  tasks.filter(function(t){ return taskFilter=='الكل' || t.type==taskFilter; }).forEach(function(t){
+    var idx = tasks.indexOf(t);
+    var mm = Math.floor(t.left/60);
+    var ss = t.left % 60;
+    var time = (mm<10?'0'+mm:mm) + ':' + (ss<10?'0'+ss:ss);
+    var stars = '';
+    for(var s=1;s<=5;s++){
+      if(s<=t.rate) stars += '<span class="star on" onclick="setRate(' + idx + ',' + s + ')">★</span>';
+      else stars += '<span class="star" onclick="setRate(' + idx + ',' + s + ')">★</span>';
+    }
+    html += '<div class="task ' + (t.done?'done':'') + '">';
+    html += '<b>🌸 ' + t.name + '</b> <span class="badge">' + (t.type || 'يومي') + '</span>';
+    html += '<div class="timer">⏰ ' + time + '</div>';
+    html += '<div style="font-size:19px">تقييمك: ' + stars + '</div>';
+    html += '<button class="pink-dark" onclick="startTimer(' + idx + ')">▶️ ابدئي</button> ';
+    html += '<button class="gray" onclick="pauseTimer()">⏸️ إيقاف مؤقت</button> ';
+    html += '<button class="green" onclick="doneTask(' + idx + ')">✅ تم</button> ';
+    html += '<button class="gray" onclick="resetOne(' + idx + ')">إعادة</button> ';
+    html += '<button class="red" onclick="delTask(' + idx + ')">🗑️ حذف</button>';
+    html += '</div>';
+  });
   document.getElementById('list').innerHTML = html || '<p style="text-align:center;font-size:22px">لا توجد مهام بعد، أضيفي أول مهمة 🌸</p>';
-  var now=new Date(); var dc=0,wk=0,mn=0,yr=0; tasks.forEach(t=>{ if(!t.doneDate) return; var dd=new Date(t.doneDate); if(dd.toDateString()==now.toDateString()) dc++; var diff=(now-dd)/(1000*60*60*24); if(diff>=0 && diff<7) wk++; if(dd.getFullYear()==now.getFullYear() && dd.getMonth()==now.getMonth()) mn++; if(dd.getFullYear()==now.getFullYear()) yr++; });
-  document.getElementById('d').innerHTML=dc; document.getElementById('w').innerHTML=wk; document.getElementById('mo').innerHTML=mn; document.getElementById('y').innerHTML=yr;
+
+  // العدادات
+  var now = new Date();
+  var dc=0, wk=0, mn=0, yr=0;
+  tasks.forEach(function(t){
+    if(!t.doneDate) return;
+    var dd = new Date(t.doneDate);
+    if(dd.toDateString()==now.toDateString()) dc++;
+    var diff = (now-dd)/(1000*60*60*24);
+    if(diff>=0 && diff<7) wk++;
+    if(dd.getFullYear()==now.getFullYear() && dd.getMonth()==now.getMonth()) mn++;
+    if(dd.getFullYear()==now.getFullYear()) yr++;
+  });
+  document.getElementById('d').innerHTML = dc;
+  document.getElementById('w').innerHTML = wk;
+  document.getElementById('mo').innerHTML = mn;
+  document.getElementById('y').innerHTML = yr;
 }
-function addGoal(){ var n=document.getElementById('gName').value; if(!n.trim()) return; goals.push({name:n,type:document.getElementById('gType').value,date:document.getElementById('gDate').value,time:document.getElementById('gTime').value,done:false,notified:false}); document.getElementById('gName').value=''; saveGoals(); showToast('تمت إضافة الهدف'); }
-function toggleGoal(i){ goals[i].done=!goals[i].done; saveGoals(); }
+
+function addGoal(){
+  var n = document.getElementById('gName').value;
+  if(!n.trim()) return;
+  goals.push({name:n, type:document.getElementById('gType').value, date:document.getElementById('gDate').value, time:document.getElementById('gTime').value, done:false, notified:false});
+  document.getElementById('gName').value = '';
+  saveGoals();
+  showToast('تمت إضافة الهدف');
+}
+function toggleGoal(i){ goals[i].done = !goals[i].done; saveGoals(); }
 function delGoal(i){ goals.splice(i,1); saveGoals(); }
-function setGoalFilter(f,btn){ goalFilter=f; var btns=btn.parentElement.querySelectorAll('button'); btns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); show(); }
-function setTaskFilter(f,btn){ taskFilter=f; var btns=btn.parentElement.querySelectorAll('button'); btns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); show(); }
-function addTask(){ var n=document.getElementById('tName').value; var m=document.getElementById('tMins').value; if(!n.trim()) return; if(!m) m=5; tasks.push({name:n,mins:m,left:m*60,done:false,rate:0,doneDate:'',type:document.getElementById('tType').value}); document.getElementById('tName').value=''; save(); showToast('تمت إضافة المهمة'); }
-function startTimer(i){ pauseTimer(); cur=i; endTime=Date.now()+tasks[cur].left*1000; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){} timer=setInterval(()=>{ var remain=Math.max(0, Math.round((endTime-Date.now())/1000)); tasks[cur].left=remain; if(remain<=0){ var nm=tasks[cur].name; pauseTimer(); tasks[cur].left=0; save(); playAlarm(nm); return; } localStorage.setItem('tasks_fusha', JSON.stringify(tasks)); show(); }, 1000); }
-function pauseTimer(){ if(timer) clearInterval(timer); timer=null; }
-function doneTask(i){ tasks[i].done=true; tasks[i].doneDate=new Date().toISOString(); pauseTimer(); save(); }
-function resetOne(i){ tasks[i].left=tasks[i].mins*60; tasks[i].done=false; save(); }
-function resetAll(){ tasks.forEach(t=>{t.left=t.mins*60; t.done=false}); save(); }
+function setGoalFilter(f, btn){
+  goalFilter = f;
+  var btns = btn.parentElement.querySelectorAll('button');
+  btns.forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  show();
+}
+function setTaskFilter(f, btn){
+  taskFilter = f;
+  var btns = btn.parentElement.querySelectorAll('button');
+  btns.forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  show();
+}
+function addTask(){
+  var n = document.getElementById('tName').value;
+  var m = document.getElementById('tMins').value;
+  if(!n.trim()) return;
+  if(!m) m = 5;
+  tasks.push({name:n, mins:m, left:m*60, done:false, rate:0, doneDate:'', type:document.getElementById('tType').value});
+  document.getElementById('tName').value = '';
+  save();
+  showToast('تمت إضافة المهمة');
+}
+function startTimer(i){
+  pauseTimer();
+  cur = i;
+  endTime = Date.now() + tasks[cur].left * 1000;
+  try{ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+  timer = setInterval(function(){
+    var remain = Math.max(0, Math.round((endTime - Date.now())/1000));
+    tasks[cur].left = remain;
+    if(remain <= 0){
+      var nm = tasks[cur].name;
+      pauseTimer();
+      tasks[cur].left = 0;
+      save();
+      playAlarm(nm);
+      return;
+    }
+    localStorage.setItem('tasks_fusha', JSON.stringify(tasks));
+    show();
+  }, 1000);
+}
+function pauseTimer(){ if(timer) clearInterval(timer); timer = null; }
+function doneTask(i){ tasks[i].done = true; tasks[i].doneDate = new Date().toISOString(); pauseTimer(); save(); }
+function resetOne(i){ tasks[i].left = tasks[i].mins*60; tasks[i].done = false; save(); }
+function resetAll(){ tasks.forEach(function(t){ t.left = t.mins*60; t.done = false; }); save(); }
 function delTask(i){ tasks.splice(i,1); save(); }
-function setRate(i,s){ tasks[i].rate=s; save(); }
+function setRate(i,s){ tasks[i].rate = s; save(); }
+
 setInterval(checkGoalReminders, 30000);
-show(); checkGoalReminders();
+show();
+checkGoalReminders();
 </script>
 </body>
 </html>
