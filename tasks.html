@@ -3,273 +3,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أذكار المسلم 🌸</title>
+<title>مفكرة المهام والأهداف 🌸</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Amiri',serif !important}
-body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px;padding-bottom:90px}
-.top{text-align:center;background:#fff;border-radius:22px;padding:14px;margin:6px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.top b{font-size:28px;color:#C2185B}
-.top p{font-size:19px;margin:4px 0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:6px;z-index:10;background:#FFE9EF;padding:4px 0}
-.tabs button{flex:1;background:#fff;border:2px solid #F48FB1;border-radius:14px;padding:10px 4px;font-size:19px;font-weight:700;color:#4A2A35}
+body{background:#FFE9EF;color:#4A2A35;margin:0;padding:12px}
+.hadith-box{background:#FFE3EC;border:2px dashed #F48FB1;border-radius:18px;padding:16px 10px;text-align:center;margin:8px 0 14px;line-height:2}
+.hadith-box .t1{font-size:28px}
+.hadith-box .t2{font-size:28px}
+.hadith-box .t3{font-size:22px}
+.date-bar{background:#fff;border-radius:20px;padding:10px 10px;margin:10px 0 4px;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap}
+.date-bar .right{flex:1;text-align:right}
+.date-bar .left{flex:1;text-align:left}
+.hijri-bar{background:#fff;border-radius:20px;padding:8px 10px;margin:0 0 10px;font-size:20px;text-align:center;color:#6A1B4D}
+.card{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.counts div{flex:1;min-width:70px;background:#FCE4EC;border-radius:16px;padding:12px 2px;text-align:center;min-height:90px;display:flex;flex-direction:column;justify-content:center}
+.counts b{display:block;font-size:30px;color:#D81B60;line-height:1}
+.counts span{font-size:18px;white-space:nowrap}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+input,select{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;margin:6px 0;font-size:22px;text-align:center;background:#fff}
+button{padding:11px 14px;border:0;border-radius:14px;font-size:20px;cursor:pointer;font-weight:700;white-space:nowrap}
+.pink-dark{background:#E91E63;color:#fff}
+.pink-light{background:#F48FB1;color:#333;width:100%}
+.green{background:#81C784}
+.gray{background:#E0E0E0}
+.red{background:#EF9A9A}
+.task{background:#fff;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+.task.done{background:#E8F5E9}
+.task b{font-size:26px}
+.timer{font-size:26px;font-weight:700;color:#C2185B;margin:8px 0}
+.star{font-size:26px;color:#ccc;cursor:pointer}
+.star.on{color:#FFC107}
+.note{text-align:center;font-size:18px;margin:10px 0}
+h3{font-size:26px;margin:6px 0;text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{flex:1;background:#FCE4EC;color:#333}
 .tabs button.active{background:#E91E63;color:#fff}
-.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.card h3{font-size:26px;margin:0 0 8px;color:#C2185B;text-align:center}
-.card .virtue{background:#FFF0F5;border:1px dashed #E91E63;border-radius:14px;padding:10px;font-size:19px;line-height:1.8;text-align:center;color:#6A1B4D;margin:8px 0}
-.card .text{font-size:23px;line-height:2;text-align:center}
-.card .count{font-size:18px;color:#888;text-align:center;margin-top:6px}
-.counter-row{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0}
-.counter-row button{padding:10px 18px;font-size:22px;border-radius:14px;border:0;font-weight:700}
-.btn-pink{background:#E91E63;color:#fff}
-.btn-light{background:#FCE4EC;color:#333}
-.btn-gray{background:#E0E0E0}
-.tasbih-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tasbih-item{background:#FFF8FB;border:2px solid #F48FB1;border-radius:18px;padding:12px;text-align:center}
-.tasbih-item b{font-size:22px;display:block}
-.tasbih-item .num{font-size:32px;color:#D81B60;font-weight:700;margin:6px 0}
-.tasbih-item button{width:100%;margin-top:4px}
-.section-title{background:#E91E63;color:#fff;border-radius:16px;padding:10px;text-align:center;font-size:24px;margin:16px 0 6px}
-.note{text-align:center;font-size:18px;color:#888}
-input{width:100%;padding:12px;border:2px solid #F48FB1;border-radius:14px;font-size:21px;text-align:center;margin:6px 0}
+.goal{display:flex;gap:8px;align-items:center;background:#FFF8FB;border:1px solid #F48FB1;border-radius:14px;padding:10px;margin:8px 0;font-size:22px}
+.goal.done{opacity:.6;text-decoration:line-through}
+.badge{background:#FCE4EC;border-radius:10px;padding:2px 10px;font-size:16px}
+/* الترس والنافذة */
+.gear-btn{background:#fff;border:2px solid #F48FB1;border-radius:50%;width:48px;height:48px;font-size:26px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:999;justify-content:center;align-items:center;padding:16px}
+.modal-box{background:#fff;border-radius:22px;padding:20px 16px;max-width:450px;width:100%;text-align:center;position:relative;max-height:90vh;overflow:auto}
+.modal-close{position:absolute;top:8px;left:10px;background:#FCE4EC;border:0;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
+.modal-title{font-size:26px;font-weight:700;color:#C2185B;margin:6px 0}
+.modal-card-1{background:#FFF0F5;border:2px solid #E91E63;border-radius:16px;padding:14px;margin:10px 0;font-size:20px;line-height:1.9}
+.modal-card-2{background:#F3E5F5;border:2px solid #7B1FA2;border-radius:16px;padding:14px;margin:10px 0;font-size:20px;line-height:1.9}
 </style>
 </head>
 <body>
 
-<div class="top">
-<b>🌸 أذكار المسلم 🌸</b>
-<p>حصن المسلم - أذكار الصباح والمساء والنوم والأدعية الجامعة</p>
+<!-- زر الترس في الأعلى -->
+<div style="display:flex;justify-content:flex-end;margin:4px 0">
+<button class="gear-btn" onclick="document.getElementById('howModal').style.display='flex'" title="آلية عمل البرنامج">⚙️</button>
+</div>
+
+<!-- نافذة آلية عمل البرنامج -->
+<div id="howModal" class="modal" onclick="if(event.target==this) this.style.display='none'">
+<div class="modal-box">
+<button class="modal-close" onclick="document.getElementById('howModal').style.display='none'">✕</button>
+<div style="font-size:32px">⚙️</div>
+<div class="modal-title">آلية عمل البرنامج</div>
+
+<div class="modal-card-1">
+<div style="font-size:22px"><b>🔔 ١ - آلية عمل المنبه</b></div>
+فعّلي المنبه مرة واحدة واسمحي بالإشعارات، ثم اضغطي <b>ابدئي</b> واتركي الصفحة مفتوحة. سيرن المنبه تلقائياً بالصوت والاهتزاز عند انتهاء الوقت.
+</div>
+
+<div class="modal-card-2">
+<div style="font-size:22px"><b>🎯 ٢ - آلية عمل الأهداف</b></div>
+اكتبي هدفك واختاري نوعه: <b>يومي / أسبوعي / شهري / سنوي</b>، حددي تاريخ ووقت التذكير. سيصلك تنبيه في موعده، وتُحسب إنجازاتك تلقائياً.
+</div>
+
+<button class="pink-dark" style="width:100%;margin-top:6px" onclick="document.getElementById('howModal').style.display='none'">فهمت، إغلاق</button>
+</div>
+</div>
+
+<!-- الحديث -->
+<div class="hadith-box">
+<div class="t1">قال رسول الله صلى الله عليه وسلم</div>
+<div class="t2">« استعن بالله ولا تعجز »</div>
+<div class="t3">رواه مسلم</div>
+</div>
+
+<div class="date-bar">
+<div class="right" id="dateRight">📅 التاريخ</div>
+<div class="left" id="timeLeft">⏰ الساعة</div>
+</div>
+<div class="hijri-bar" id="hijriBar">🌙 التاريخ الهجري</div>
+
+<!-- الإنجاز -->
+<div class="card">
+<h3>📊 إنجازك</h3>
+<div class="counts">
+<div><b id="d">0</b><span>هذا اليوم</span></div>
+<div><b id="w">0</b><span>هذا الأسبوع</span></div>
+<div><b id="mo">0</b><span>هذا الشهر</span></div>
+<div><b id="y">0</b><span>هذه السنة</span></div>
+</div>
+<div class="note">يتم حساب المهام المنجزة تلقائياً بحسب تاريخ الإنجاز</div>
+</div>
+
+<!-- الأهداف -->
+<div class="card">
+<h3>🎯 أهدافي</h3>
+<input id="gName" placeholder="اكتبي هدفك هنا...">
+<select id="gType">
+<option value="يومي">هدف يومي</option>
+<option value="أسبوعي">هدف أسبوعي</option>
+<option value="شهري">هدف شهري</option>
+<option value="سنوي">هدف سنوي</option>
+</select>
+<label style="font-size:19px">تاريخ التذكير</label>
+<input id="gDate" type="date">
+<label style="font-size:19px">وقت التذكير</label>
+<input id="gTime" type="time">
+<button class="pink-dark" onclick="addGoal()" style="width:100%">🌸 إضافة هدف</button>
+<div class="tabs">
+<button class="active" onclick="setGoalFilter('الكل',this)">الكل</button>
+<button onclick="setGoalFilter('يومي',this)">يومي</button>
+<button onclick="setGoalFilter('أسبوعي',this)">أسبوعي</button>
+<button onclick="setGoalFilter('شهري',this)">شهري</button>
+<button onclick="setGoalFilter('سنوي',this)">سنوي</button>
+</div>
+<div id="goals"></div>
+</div>
+
+<!-- مهمة جديدة -->
+<div class="card">
+<h3>✅ مهمة جديدة</h3>
+<div class="row">
+<input id="tName" placeholder="اكتبي المهمة هنا...">
+<input id="tMins" type="number" value="5" placeholder="5">
+</div>
+<select id="tType">
+<option value="يومي">يومي</option>
+<option value="أسبوعي">أسبوعي</option>
+<option value="شهري">شهري</option>
+<option value="سنوي">سنوي</option>
+</select>
+<div style="text-align:left"><button class="pink-dark" onclick="addTask()">🌸 إضافة مهمة</button></div>
+<div class="note">الرقم = عدد دقائق المهمة. عند انتهاء الوقت سيرن المنبه تلقائياً بالصوت والاهتزاز والإشعار، دون الحاجة إلى الكتابة على الشاشة.</div>
+<button class="pink-light" onclick="enableAlarm()">🔔 تفعيل المنبه والإشعارات</button>
+<div class="note" id="alarmStatus">لم يتم تفعيل الإشعارات بعد. اضغطي على الزر أعلاه مرة واحدة.</div>
+</div>
+
+<div class="card">
+<button class="pink-light" onclick="resetAll()">إعادة تعيين الكل</button>
 </div>
 
 <div class="tabs">
-<button class="active" onclick="showTab('sabah',this)">🌅 الصباح</button>
-<button onclick="showTab('masa',this)">🌙 المساء</button>
-<button onclick="showTab('noom',this)">🛏️ النوم</button>
-<button onclick="showTab('jamia',this)">🤲 الجامعة</button>
-<button onclick="showTab('sebha',this)">📿 المسبحة</button>
+<button class="active" onclick="setTaskFilter('الكل',this)">كل المهام</button>
+<button onclick="setTaskFilter('يومي',this)">يومي</button>
+<button onclick="setTaskFilter('أسبوعي',this)">أسبوعي</button>
+<button onclick="setTaskFilter('شهري',this)">شهري</button>
+<button onclick="setTaskFilter('سنوي',this)">سنوي</button>
 </div>
 
-<!-- ============ الصباح ============ -->
-<div id="tab-sabah">
-<div class="section-title">🌅 أذكار الصباح - من حصن المسلم</div>
-<div class="note">تُقال من بعد الفجر حتى طلوع الشمس، ومن فاته وقتها فليقلها متى ذكرها</div>
-
-<div class="card"><h3>آية الكرسي</h3><div class="text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div><div class="virtue">💎 فضلها: من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير من الجن حتى يصبح.</div><div class="counter-row"><button class="btn-light" onclick="dec(this)">−</button><span>مرة</span><button class="btn-pink" onclick="inc(this)">+ تسبيح</button><button class="btn-gray" onclick="resetOne(this)">تصفير</button></div></div>
-
-<div class="card"><h3>الإخلاص والفلق والناس (3)</h3><div class="text">قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ</div><div class="virtue">💎 فضلها: من قالها حين يصبح وحين يمسي ثلاث مرات كفته من كل شيء.</div><div class="counter-row"><button class="btn-light" onclick="dec(this)">−</button><span class="cnum">0 / 3</span><button class="btn-pink" onclick="inc3(this,3)">+ تسبيح</button><button class="btn-gray" onclick="resetOne(this)">تصفير</button></div></div>
-
-<div class="card"><h3>أصبحنا وأصبح الملك لله</h3><div class="text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ</div></div>
-
-<div class="card"><h3>سيد الاستغفار</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div><div class="virtue">💎 فضلها: من قالها موقناً بها حين يصبح فمات من يومه دخل الجنة، ومن قالها حين يمسي فمات من ليلته دخل الجنة.</div></div>
-
-<div class="card"><h3>رضيت بالله رباً (3)</h3><div class="text">رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا</div><div class="virtue">💎 فضلها: من قالها ثلاثاً حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة.</div></div>
-
-<div class="card"><h3>اللهم إني أصبحت أشهدك (4)</h3><div class="text">اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ</div><div class="virtue">💎 فضلها: من قالها أربع مرات أعتقه الله من النار.</div></div>
-
-<div class="card"><h3>اللهم ما أصبح بي من نعمة</h3><div class="text">اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ</div><div class="virtue">💎 فضلها: من قالها حين يصبح فقد أدى شكر يومه.</div></div>
-
-<div class="card"><h3>حسبي الله (7)</h3><div class="text">حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div><div class="virtue">💎 فضلها: من قالها سبع مرات حين يصبح وحين يمسي كفاه الله ما أهمه من أمر الدنيا والآخرة.</div></div>
-
-<div class="card"><h3>بسم الله الذي لا يضر (3)</h3><div class="text">بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div><div class="virtue">💎 فضلها: من قالها ثلاثاً حين يصبح وحين يمسي لم تضره شيء.</div></div>
-
-<div class="card"><h3>اللهم بك أصبحنا</h3><div class="text">اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ</div></div>
-
-<div class="card"><h3>أصبحنا على فطرة الإسلام</h3><div class="text">أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ</div></div>
-
-<div class="card"><h3>سبحان الله وبحمده عدد خلقه (3)</h3><div class="text">سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ</div></div>
-
-<div class="card"><h3>اللهم عافني (3)</h3><div class="text">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ<br>اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ</div></div>
-
-<div class="card"><h3>اللهم إني أسألك العفو والعافية</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي</div></div>
-
-<div class="card"><h3>يا حي يا قيوم (3)</h3><div class="text">يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</div></div>
-
-<div class="card"><h3>أصبحنا وأصبح الملك لله رب العالمين</h3><div class="text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ</div></div>
-
-<div class="card"><h3>اللهم عالم الغيب والشهادة</h3><div class="text">اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ</div></div>
-
-<div class="card"><h3>أعوذ بكلمات الله التامات (3)</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div></div>
-
-<div class="card"><h3>اللهم صل على نبينا محمد (10)</h3><div class="text">اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ</div><div class="virtue">💎 فضلها: من صلى علي حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة.</div></div>
-
-<div class="card"><h3>اللهم إنا نعوذ بك من أن نشرك (3)</h3><div class="text">اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ</div></div>
-
-<div class="card"><h3>اللهم إني أعوذ بك من الهم والحزن (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ</div></div>
-
-<div class="card"><h3>أستغفر الله (3) + يا رب لك الحمد (3)</h3><div class="text">أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ<br><br>يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ</div></div>
-
-<div class="card"><h3>لا إله إلا الله (10) / (100)</h3><div class="text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div><div class="virtue">💎 فضلها: من قالها مئة مرة في يوم كانت له عدل عشر رقاب، وكُتبت له مئة حسنة، ومُحيت عنه مئة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي.</div></div>
-
-<div class="card"><h3>اللهم أنت ربي عليك توكلت</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ</div></div>
-</div>
-
-<!-- ============ المساء ============ -->
-<div id="tab-masa" style="display:none">
-<div class="section-title">🌙 أذكار المساء - من حصن المسلم</div>
-<div class="note">تُقال من بعد العصر حتى غروب الشمس، ومن فاته وقتها فليقلها متى ذكرها</div>
-<div id="masaContent"></div>
-</div>
-
-<!-- ============ النوم ============ -->
-<div id="tab-noom" style="display:none">
-<div class="section-title">🛏️ أذكار النوم - من حصن المسلم</div>
-
-<div class="card"><h3>🌙 التنبيه قبل النوم: الوضوء</h3>
-<div class="virtue">💎 فضل النوم على وضوء: قال ﷺ: «من بات طاهراً بات في شعاره ملك، فلا يستيقظ إلا قال الملك: اللهم اغفر لعبدك فلان، فإنه بات طاهراً»<br>وقال ﷺ: «إذا أتيت مضجعك فتوضأ وضوءك للصلاة»</div>
-<div class="text">✅ توضئي قبل النوم كما تتوضئين للصلاة<br>✅ نامي على جنبك الأيمن<br>✅ انفضي فراشك ثلاثاً</div>
-</div>
-
-<div class="card"><h3>📖 التنبيه: سورة الملك - تبارك</h3>
-<div class="virtue">💎 فضلها: قال ﷺ: «سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي: تبارك الذي بيده الملك»<br>وقال ﷺ: «وددت أنها في قلب كل مؤمن»</div>
-<div class="text">اقرئي سورة الملك كاملة قبل النوم<br>«تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ»</div>
-<div class="counter-row"><button class="btn-pink" onclick="alert('فتحي المصحف على سورة الملك - الجزء 29')">📖 افتحي سورة الملك</button></div>
-</div>
-
-<div class="card"><h3>📖 التنبيه: سورة السجدة</h3>
-<div class="virtue">💎 فضلها: كان النبي ﷺ لا ينام حتى يقرأ «الم تنزيل السجدة» و «تبارك الذي بيده الملك»<br>وهما تشفعان لصاحبهما يوم القيامة</div>
-<div class="text">اقرئي سورة السجدة كاملة قبل النوم<br>«الم ۞ تَنزِيلُ الْكِتَابِ لَا رَيْبَ فِيهِ مِن رَّبِّ الْعَالَمِينَ»</div>
-</div>
-
-<div class="card"><h3>آمن الرسول - خواتيم البقرة</h3>
-<div class="virtue">💎 فضلها: قال ﷺ: «من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه» أي: كفتاه من كل سوء، وكفتاه من قيام الليل</div>
-<div class="text">آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ</div>
-</div>
-
-<div class="card"><h3>آية الكرسي</h3><div class="text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ</div><div class="virtue">💎 فضلها: من قرأها عند نومه لا يزال عليه من الله حافظ، ولا يقربه شيطان حتى يصبح.</div></div>
-
-<div class="card"><h3>الإخلاص والفلق والناس (3) مع المسح</h3><div class="text">اجمعي كفيك ثم انفثي فيهما واقرئي الإخلاص والفلق والناس، ثم امسحي بهما ما استطعتِ من جسدك، تبدئين بالرأس والوجه وما أقبل من الجسد، تفعلي ذلك ثلاث مرات</div><div class="virtue">💎 فضلها: كان النبي ﷺ إذا أوى إلى فراشه فعل ذلك كل ليلة.</div></div>
-
-<div class="card"><h3>باسمك ربي وضعت جنبي</h3><div class="text">بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ</div></div>
-
-<div class="card"><h3>اللهم قني عذابك</h3><div class="text">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ (3)</div></div>
-
-<div class="card"><h3>باسمك اللهم أموت وأحيا</h3><div class="text">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div></div>
-
-<div class="card"><h3>سبحان الله (33) الحمد لله (33) الله أكبر (34)</h3><div class="text">سُبْحَانَ اللهِ (33) - الْحَمْدُ للهِ (33) - اللهُ أَكْبَرُ (34)</div><div class="virtue">💎 فضلها: قال ﷺ لفاطمة وعلي: «ألا أدلكما على خير مما سألتما؟ إذا أخذتما مضاجعكما فسبحا ثلاثاً وثلاثين، واحمدا ثلاثاً وثلاثين، وكبرا أربعاً وثلاثين، فهو خير لكما من خادم»</div><div class="counter-row"><button class="btn-pink" onclick="showTab('sebha',document.querySelectorAll('.tabs button')[4])">📿 افتحي المسبحة</button></div></div>
-
-<div class="card"><h3>اللهم أسلمت نفسي إليك</h3><div class="text">اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ</div><div class="virtue">💎 فضلها: من قالها ثم مات من ليلته مات على الفطرة.</div></div>
-
-<div class="card"><h3>قراءة الكافرون</h3><div class="text">قُلْ يَا أَيُّهَا الْكَافِرُونَ ۞ لَا أَعْبُدُ مَا تَعْبُدُونَ ... لَكُمْ دِينُكُمْ وَلِيَ دِينِ</div><div class="virtue">💎 فضلها: قال ﷺ: «اقرأ قل يا أيها الكافرون ثم نم على خاتمتها، فإنها براءة من الشرك»</div></div>
-
-<div class="card"><h3>الحمد لله الذي أطعمنا وسقانا</h3><div class="text">الْحَمْدُ للهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ</div></div>
-</div>
-
-<!-- ============ الأدعية الجامعة ============ -->
-<div id="tab-jamia" style="display:none">
-<div class="section-title">🤲 الأدعية الجامعة</div>
-<div class="note">قسم مستقل - أدعية شاملة للدنيا والآخرة</div>
-
-<div class="card"><h3>🤲 اللهم إني أسألك من الخير كله</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ عَبْدُكَ وَنَبِيُّكَ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا عَاذَ بِهِ عَبْدُكَ وَنَبِيُّكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَسْأَلُكَ أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا</div></div>
-
-<div class="card"><h3>🤲 اللهم آتنا في الدنيا حسنة</h3><div class="text">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div></div>
-
-<div class="card"><h3>🤲 اللهم إني أسألك الهدى والتقى</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى</div></div>
-
-<div class="card"><h3>🤲 يا مقلب القلوب</h3><div class="text">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ</div></div>
-
-<div class="card"><h3>🤲 اللهم أعني على ذكرك</h3><div class="text">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</div></div>
-
-<div class="card"><h3>🤲 اللهم إنك عفو تحب العفو</h3><div class="text">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div></div>
-
-<div class="card"><h3>🤲 اللهم إني أسألك حبك</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَحُبَّ عَمَلٍ يُقَرِّبُنِي إِلَى حُبِّكَ</div></div>
-
-<div class="card"><h3>🤲 اللهم اغفر لي وارحمني</h3><div class="text">اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي</div></div>
-
-<div class="card"><h3>🤲 اللهم إني أعوذ بك من زوال نعمتك</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ</div></div>
-
-<div class="card"><h3>🤲 اللهم إني أسألك الجنة وأعوذ بك من النار (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ (3) - اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ (3)</div></div>
-
-<div class="card"><h3>🤲 ربنا هب لنا من أزواجنا وذرياتنا قرة أعين</h3><div class="text">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</div></div>
-
-<div class="card"><h3>🤲 اللهم اهدني وسددني</h3><div class="text">اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ</div></div>
-</div>
-
-<!-- ============ المسبحة ============ -->
-<div id="tab-sebha" style="display:none">
-<div class="section-title">📿 المسبحة الإلكترونية</div>
-<div class="note">اضغطي على الذكر للعد، وزر تصفير لتصفير العداد الواحد، وزر تصفير الكل لتصفير كل العدادات</div>
-<div style="text-align:center;margin:10px 0"><button class="btn-gray" onclick="resetAllSebha()" style="padding:12px 24px;font-size:21px;border:0;border-radius:14px;font-weight:700">🔄 تصفير كل العدادات</button></div>
-<div class="tasbih-grid">
-<div class="tasbih-item"><b>سُبْحَانَ اللهِ</b><div class="num" id="c1">0</div><button class="btn-pink" onclick="addCount('c1')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c1')">تصفير</button></div>
-<div class="tasbih-item"><b>الْحَمْدُ للهِ</b><div class="num" id="c2">0</div><button class="btn-pink" onclick="addCount('c2')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c2')">تصفير</button></div>
-<div class="tasbih-item"><b>اللهُ أَكْبَرُ</b><div class="num" id="c3">0</div><button class="btn-pink" onclick="addCount('c3')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c3')">تصفير</button></div>
-<div class="tasbih-item"><b>لَا إِلَهَ إِلَّا اللهُ</b><div class="num" id="c4">0</div><button class="btn-pink" onclick="addCount('c4')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c4')">تصفير</button></div>
-<div class="tasbih-item"><b>أَسْتَغْفِرُ اللهَ</b><div class="num" id="c5">0</div><button class="btn-pink" onclick="addCount('c5')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c5')">تصفير</button></div>
-<div class="tasbih-item"><b>سُبْحَانَ اللهِ وَبِحَمْدِهِ</b><div class="num" id="c6">0</div><button class="btn-pink" onclick="addCount('c6')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c6')">تصفير</button></div>
-<div class="tasbih-item"><b>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</b><div class="num" id="c7">0</div><button class="btn-pink" onclick="addCount('c7')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c7')">تصفير</button></div>
-<div class="tasbih-item"><b>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</b><div class="num" id="c8">0</div><button class="btn-pink" onclick="addCount('c8')">+ اضغطي</button><button class="btn-gray" onclick="resetCount('c8')">تصفير</button></div>
-</div>
-<div class="card"><h3>عداد حر</h3><div class="text" style="font-size:32px" id="freeCount">0</div><input id="freeName" placeholder="اكتبي الذكر هنا..."><div class="counter-row"><button class="btn-pink" onclick="freeInc()">+ اضغطي</button><button class="btn-gray" onclick="freeReset()">تصفير</button></div></div>
-</div>
-
-<div style="text-align:center;margin:20px 0;font-size:19px">🪥 تذكير السواك مع كل صلاة - قال ﷺ: «لولا أن أشق على أمتي لأمرتهم بالسواك مع كل صلاة»</div>
+<div id="list"></div>
 
 <script>
-// التبويبات
-function showTab(name, btn){
-  ['sabah','masa','noom','jamia','sebha'].forEach(function(t){
-    document.getElementById('tab-'+t).style.display = t==name ? 'block' : 'none';
-  });
-  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); });
-  if(btn) btn.classList.add('active');
-  window.scrollTo(0,0);
-}
-// نسخ أذكار الصباح للمساء مع تبديل أصبحنا / أمسينا
-function buildMasa(){
-  var sabah = document.getElementById('tab-sabah').innerHTML;
-  var masa = sabah.replaceAll('أَصْبَحْنَا','أَمْسَيْنَا').replaceAll('أصبحنا','أمسينا').replaceAll('أَصْبَحَ','أَمْسَى').replaceAll('أصبح','أمسى').replaceAll('هَذَا الْيَوْمِ','هَذِهِ اللَّيْلَةِ').replaceAll('هذا اليوم','هذه الليلة').replaceAll('النُّشُورُ','الْمَصِيرُ').replaceAll('الصباح','المساء');
-  document.getElementById('masaContent').innerHTML = masa;
-}
-buildMasa();
+var tasks = [];
+try{ tasks = JSON.parse(localStorage.getItem('tasks_fusha') || '[]'); }catch(e){ tasks = []; }
+var goals = [];
+try{ goals = JSON.parse(localStorage.getItem('goals_fusha') || '[]'); }catch(e){ goals = []; }
+var timer = null;
+var cur = -1;
+var endTime = 0;
+var goalFilter = 'الكل';
+var taskFilter = 'الكل';
+var wakeLock = null;
+var audioCtx = null;
 
-// عدادات الأذكار الصغيرة
-function inc(btn){
-  var card = btn.closest('.card');
-  var span = card.querySelector('span');
-  if(!span) return;
-  var v = parseInt(span.dataset.v||'0')+1;
-  span.dataset.v=v; span.innerText = v+' مرة';
-  if(v>=1){ card.style.background='#E8F5E9'; }
+async function enableAlarm(){
+  try{
+    if('Notification' in window){
+      var p = await Notification.requestPermission();
+      document.getElementById('alarmStatus').innerText = p=='granted' ? 'تم تفعيل الإشعارات بنجاح ✅' : 'لم يتم السماح بالإشعارات. فعليها من إعدادات المتصفح.';
+    }
+  }catch(e){}
+  try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+  try{ if('wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); } }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(200); }catch(e){}
+  showToast('تم تفعيل المنبه');
 }
-function inc3(btn, max){
-  var card = btn.closest('.card');
-  var span = card.querySelector('.cnum');
-  var v = parseInt(span.dataset.v||'0')+1;
-  if(v>max) v=max;
-  span.dataset.v=v; span.innerText = v+' / '+max;
-  if(v>=max){ card.style.background='#E8F5E9'; }
+
+function showToast(t){
+  var d = document.createElement('div');
+  d.innerText = t;
+  d.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#4A2A35;color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;font-size:20px';
+  document.body.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 2000);
 }
-function dec(btn){
-  var card = btn.closest('.card');
-  var span = card.querySelector('span') || card.querySelector('.cnum');
-  if(!span) return;
-  var v = Math.max(0, parseInt(span.dataset.v||'0')-1);
-  span.dataset.v=v;
-  if(span.classList.contains('cnum')) span.innerText = v+' / 3'; else span.innerText = v+' مرة';
-  if(v==0) card.style.background='#fff';
+
+function playAlarm(name){
+  try{ if(navigator.vibrate) navigator.vibrate([800,200,800,200,800,200,1000,200,1000]); }catch(e){}
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    for(var i=0;i<8;i++){
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.frequency.value = 880;
+      o.type = 'sine';
+      var t = audioCtx.currentTime + i*1.0;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.6, t+0.05);
+      g.gain.setValueAtTime(0.6, t+0.5);
+      g.gain.linearRampToValueAtTime(0, t+0.7);
+      o.start(t); o.stop(t+0.8);
+    }
+  }catch(e){}
+  try{
+    if('Notification' in window && Notification.permission=='granted'){
+      new Notification('⏰ انتهى وقت المهمة', {body: name + ' - أحسنتِ 🌸'});
+    }
+  }catch(e){}
+  setTimeout(function(){ alert('⏰ انتهى وقت المهمة: ' + name + '\nأحسنتِ 🌸'); }, 500);
 }
-function resetOne(btn){
-  var card = btn.closest('.card');
-  var span = card.querySelector('span') || card.querySelector('.cnum');
-  if(span){ span.dataset.v=0; if(span.classList.contains('cnum')) span.innerText='0 / 3'; else span.innerText='0 مرة'; }
-  card.style.background='#fff';
+
+function checkGoalReminders(){
+  var now = new Date();
+  goals.forEach(function(g){
+    if(g.notified || !g.date) return;
+    var dt = new Date(g.date + 'T' + (g.time || '09:00'));
+    if(now >= dt){
+      g.notified = true;
+      saveGoals();
+      try{ if(navigator.vibrate) navigator.vibrate([500,200,500]); }catch(e){}
+      try{
+        if('Notification' in window && Notification.permission=='granted'){
+          new Notification('🎯 تذكير بهدف', {body: g.name + ' (' + g.type + ')'});
+        }
+      }catch(e){}
+      alert('🎯 تذكير بهدف: ' + g.name + ' (' + g.type + ')');
+    }
+  });
 }
-// المسبحة
-var counts = {c1:0,c2:0,c3:0,c4:0,c5:0,c6:0,c7:0,c8:0};
-function addCount(id){
-  counts[id]++;
-  document.getElementById(id).innerText = counts[id];
-  try{ if(navigator.vibrate) navigator.vibrate(30); }catch(e){}
+
+function save(){ localStorage.setItem('tasks_fusha', JSON.stringify(tasks)); show(); }
+function saveGoals(){ localStorage.setItem('goals_fusha', JSON.stringify(goals)); show(); }
+
+function show(){
+  var d = new Date();
+  document.getElementById('dateRight').innerHTML = '📅 ' + d.toLocaleDateString('ar-EG', {day:'numeric', month:'short', year:'numeric'});
+  document.getElementById('timeLeft').innerHTML = '⏰ ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  try{
+    var hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric'}).format(d);
+    document.getElementById('hijriBar').innerHTML = '🌙 التاريخ الهجري: ' + hijri;
+  }catch(e){}
+
+  // الأهداف
+  var gh = '';
+  goals.filter(function(g){ return goalFilter=='الكل' || g.type==goalFilter; }).forEach(function(g){
+    var idx = goals.indexOf(g);
+    gh += '<div class="goal ' + (g.done?'done':'') + '">';
+    gh += '<input type="checkbox" style="width:26px;height:26px" ' + (g.done?'checked':'') + ' onclick="toggleGoal(' + idx + ')">';
+    gh += '<div style="flex:1">' + g.name + ' <span class="badge">' + g.type + '</span>' + (g.date ? '<div style="font-size:17px">⏰ ' + g.date + ' ' + (g.time||'') + '</div>' : '') + '</div>';
+    gh += '<button class="red" onclick="delGoal(' + idx + ')">حذف</button>';
+    gh += '</div>';
+  });
+  document.getElementById('goals').innerHTML = gh || '<p style="text-align:center">لا توجد أهداف بعد</p>';
+
+  // المهام
+  var html = '';
+  tasks.filter(function(t){ return taskFilter=='الكل' || t.type==taskFilter; }).forEach(function(t){
+    var idx = tasks.indexOf(t);
+    var mm = Math.floor(t.left/60);
+    var ss = t.left % 60;
+    var time = (mm<10?'0'+mm:mm) + ':' + (ss<10?'0'+ss:ss);
+    var stars = '';
+    for(var s=1;s<=5;s++){
+      if(s<=t.rate) stars += '<span class="star on" onclick="setRate(' + idx + ',' + s + ')">★</span>';
+      else stars += '<span class="star" onclick="setRate(' + idx + ',' + s + ')">★</span>';
+    }
+    html += '<div class="task ' + (t.done?'done':'') + '">';
+    html += '<b>🌸 ' + t.name + '</b> <span class="badge">' + (t.type || 'يومي') + '</span>';
+    html += '<div class="timer">⏰ ' + time + '</div>';
+    html += '<div style="font-size:19px">تقييمك: ' + stars + '</div>';
+    html += '<button class="pink-dark" onclick="startTimer(' + idx + ')">▶️ ابدئي</button> ';
+    html += '<button class="gray" onclick="pauseTimer()">⏸️ إيقاف مؤقت</button> ';
+    html += '<button class="green" onclick="doneTask(' + idx + ')">✅ تم</button> ';
+    html += '<button class="gray" onclick="resetOne(' + idx + ')">إعادة</button> ';
+    html += '<button class="red" onclick="delTask(' + idx + ')">🗑️ حذف</button>';
+    html += '</div>';
+  });
+  document.getElementById('list').innerHTML = html || '<p style="text-align:center;font-size:22px">لا توجد مهام بعد، أضيفي أول مهمة 🌸</p>';
+
+  // العدادات
+  var now = new Date();
+  var dc=0, wk=0, mn=0, yr=0;
+  tasks.forEach(function(t){
+    if(!t.doneDate) return;
+    var dd = new Date(t.doneDate);
+    if(dd.toDateString()==now.toDateString()) dc++;
+    var diff = (now-dd)/(1000*60*60*24);
+    if(diff>=0 && diff<7) wk++;
+    if(dd.getFullYear()==now.getFullYear() && dd.getMonth()==now.getMonth()) mn++;
+    if(dd.getFullYear()==now.getFullYear()) yr++;
+  });
+  document.getElementById('d').innerHTML = dc;
+  document.getElementById('w').innerHTML = wk;
+  document.getElementById('mo').innerHTML = mn;
+  document.getElementById('y').innerHTML = yr;
 }
-function resetCount(id){ counts[id]=0; document.getElementById(id).innerText='0'; }
-function resetAllSebha(){
-  Object.keys(counts).forEach(function(k){ counts[k]=0; document.getElementById(k).innerText='0'; });
-  freeReset();
-  alert('تم تصفير كل العدادات ✅');
+
+function addGoal(){
+  var n = document.getElementById('gName').value;
+  if(!n.trim()) return;
+  goals.push({name:n, type:document.getElementById('gType').value, date:document.getElementById('gDate').value, time:document.getElementById('gTime').value, done:false, notified:false});
+  document.getElementById('gName').value = '';
+  saveGoals();
+  showToast('تمت إضافة الهدف');
 }
-var free=0;
-function freeInc(){ free++; document.getElementById('freeCount').innerText=free; }
-function freeReset(){ free=0; document.getElementById('freeCount').innerText='0'; }
+function toggleGoal(i){ goals[i].done = !goals[i].done; saveGoals(); }
+function delGoal(i){ goals.splice(i,1); saveGoals(); }
+function setGoalFilter(f, btn){
+  goalFilter = f;
+  var btns = btn.parentElement.querySelectorAll('button');
+  btns.forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  show();
+}
+function setTaskFilter(f, btn){
+  taskFilter = f;
+  var btns = btn.parentElement.querySelectorAll('button');
+  btns.forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  show();
+}
+function addTask(){
+  var n = document.getElementById('tName').value;
+  var m = document.getElementById('tMins').value;
+  if(!n.trim()) return;
+  if(!m) m = 5;
+  tasks.push({name:n, mins:m, left:m*60, done:false, rate:0, doneDate:'', type:document.getElementById('tType').value});
+  document.getElementById('tName').value = '';
+  save();
+  showToast('تمت إضافة المهمة');
+}
+function startTimer(i){
+  pauseTimer();
+  cur = i;
+  endTime = Date.now() + tasks[cur].left * 1000;
+  try{ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+  timer = setInterval(function(){
+    var remain = Math.max(0, Math.round((endTime - Date.now())/1000));
+    tasks[cur].left = remain;
+    if(remain <= 0){
+      var nm = tasks[cur].name;
+      pauseTimer();
+      tasks[cur].left = 0;
+      save();
+      playAlarm(nm);
+      return;
+    }
+    localStorage.setItem('tasks_fusha', JSON.stringify(tasks));
+    show();
+  }, 1000);
+}
+function pauseTimer(){ if(timer) clearInterval(timer); timer = null; }
+function doneTask(i){ tasks[i].done = true; tasks[i].doneDate = new Date().toISOString(); pauseTimer(); save(); }
+function resetOne(i){ tasks[i].left = tasks[i].mins*60; tasks[i].done = false; save(); }
+function resetAll(){ tasks.forEach(function(t){ t.left = t.mins*60; t.done = false; }); save(); }
+function delTask(i){ tasks.splice(i,1); save(); }
+function setRate(i,s){ tasks[i].rate = s; save(); }
+
+setInterval(checkGoalReminders, 30000);
+show();
+checkGoalReminders();
 </script>
 </body>
 </html>
