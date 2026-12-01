@@ -6,249 +6,63 @@
 <title>أذكار المسلم 🌸</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Amiri',serif !important}
-body{background:#FEF6DF;color:#222;margin:0;padding:12px;padding-bottom:90px}
-.top{text-align:center;background:#fff;border-radius:22px;padding:14px;margin:6px 0}
+*{box-sizing:border-box;font-family:'Amiri',serif}
+body{background:#FEF6DF;margin:0;padding:12px;padding-bottom:90px}
+.top{text-align:center;background:#fff;border-radius:22px;padding:14px}
 .top b{font-size:28px;color:#1E4D2B}
-.top p{font-size:19px;margin:4px 0;line-height:1.8}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{flex:1;background:#fff;border:2px solid #1E4D2B;border-radius:16px;padding:10px 2px;font-size:19px;font-weight:700;color:#1E4D2B;line-height:1.4;min-width:80px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs button{flex:1;background:#fff;border:2px solid #1E4D2B;border-radius:16px;padding:10px 2px;font-size:19px;font-weight:700;color:#1E4D2B;min-width:80px}
 .tabs button.active{background:#1E4D2B;color:#fff}
-.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0;position:relative}
-.card.done{background:#EAF7EA !important;border:2px solid #1E4D2B}
-.card h3{font-size:26px;margin:0 0 8px;color:#111;text-align:center}
-.card .virtue{background:#FFF9D1;border-radius:14px;padding:10px;font-size:20px;line-height:1.9;text-align:center;color:#111;margin:8px 0}
-.card .text{font-size:24px;line-height:2.1;text-align:center;color:#111}
+.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0}
+.card.done{background:#EAF7EA!important;border:2px solid #1E4D2B}
+.card h3{font-size:26px;margin:0 0 8px;text-align:center}
+.card .virtue{background:#FFF9D1;border-radius:14px;padding:10px;font-size:20px;line-height:1.9;text-align:center;margin:8px 0}
+.card .text{font-size:24px;line-height:2.1;text-align:center}
 .progress{height:12px;background:#E8E4D0;border-radius:20px;overflow:hidden;margin:12px 0 6px}
-.progress-fill{height:100%;width:0%;background:#1E4D2B;transition:width .3s}
+.progress-fill{height:100%;width:0%;background:#1E4D2B}
 .count-txt{text-align:center;font-size:20px;color:#1E4D2B;font-weight:700;margin:4px 0 8px}
 .btn-row{display:flex;gap:8px}
 .btn-row button{flex:1;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700}
 .done-btn{background:#1E4D2B;color:#fff;flex:2}
-.minus-btn{background:#F1EEDD;color:#333;flex:0.6}
-.reset-btn{background:#E8E4D0;color:#333;flex:0.6}
-.card.done .done-btn{background:#8BAF8B}
+.minus-btn{background:#F1EEDD;flex:.6}
+.reset-btn{background:#E8E4D0;flex:.6}
 .section-title{background:#1E4D2B;color:#fff;border-radius:16px;padding:10px;text-align:center;font-size:24px;margin:16px 0 6px}
-.note{text-align:center;font-size:18px;color:#777}
-.tasbih-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tasbih-item{background:#fff;border:2px solid #E8E4D0;border-radius:18px;padding:12px;text-align:center}
-.tasbih-item b{font-size:22px;display:block}
-.tasbih-item .num{font-size:32px;color:#1E4D2B;font-weight:700;margin:6px 0}
-.tasbih-item button{width:100%;margin-top:4px;padding:12px;font-size:20px;border:0;border-radius:12px;font-weight:700}
-.btn-pink{background:#1E4D2B;color:#fff}
-.btn-gray{background:#E8E4D0;color:#333}
-input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14px;font-size:21px;text-align:center;margin:6px 0;font-family:'Amiri',serif}
-/* زرار أضف ذكر فوق - أخضر */
-.add-top-btn{width:100%;padding:15px;background:#1E4D2B;color:#fff;border:0;border-radius:18px;font-size:23px;font-weight:700;cursor:pointer;margin:10px 0;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
-.add-top-btn:active{background:#14502A}
+.add-top-btn{width:100%;padding:12px;background:#1E4D2B;color:#fff;border:0;border-radius:14px;font-size:21px;font-weight:700;margin:8px 0}
 .add-form{background:#fff;border-radius:18px;padding:14px;margin:10px 0;display:none;border:2px solid #1E4D2B}
 .add-form button{width:100%;padding:13px;font-size:21px;border:0;border-radius:14px;background:#1E4D2B;color:#fff;font-weight:700;margin-top:6px}
-.del-btn{background:#ffdddd !important;color:#a00 !important;font-size:16px !important;padding:6px !important;margin-top:8px}
-.edit-btn{background:#FFF9D1 !important;color:#1E4D2B !important;border:1px solid #E8E4D0 !important;font-size:17px !important;padding:7px 12px !important;border-radius:10px !important;cursor:pointer;margin-top:8px;width:auto !important;flex:none !important}
-.card-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.tasbih-num{font-size:44px;font-weight:700;color:#1E4D2B;text-align:center;margin:8px 0}
-.tasbih-status{text-align:center;font-size:20px;color:#1E4D2B;font-weight:700}
-.tasbih-total{text-align:center;font-size:18px;color:#777}
-.edit-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
-.edit-modal.open{display:flex}
-.edit-box{background:#fff;border-radius:20px;padding:18px;width:100%;max-width:500px;max-height:90vh;overflow:auto}
-.edit-box h3{text-align:center;font-size:24px;margin:0 0 10px}
-.edit-box button{width:100%;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700;margin-top:8px}
-.btn-save{background:#1E4D2B;color:#fff}
-.btn-cancel{background:#E8E4D0;color:#333}
+input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14px;font-size:21px;text-align:center;margin:6px 0;font-family:'Amiri',serif}
+.edit-btn{background:#FFF9D1;border:1px solid #E8E4D0;border-radius:10px;padding:7px 12px;font-size:17px;margin-top:8px}
+.tasbih-num{font-size:44px;font-weight:700;color:#1E4D2B;text-align:center}
+.tasbih-status,.tasbih-total{text-align:center;font-size:19px;color:#1E4D2B;font-weight:700}
+.tasbih-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tasbih-item{background:#fff;border:2px solid #E8E4D0;border-radius:18px;padding:12px;text-align:center}
+.tasbih-item .num{font-size:32px;color:#1E4D2B;font-weight:700}
+.tasbih-item button{width:100%;margin-top:4px;padding:12px;font-size:20px;border:0;border-radius:12px;font-weight:700}
+.btn-pink{background:#1E4D2B;color:#fff}
+.btn-gray{background:#E8E4D0}
 </style>
 </head>
 <body>
-<div class="top"><b>🌸 أذكار المسلم 🌸</b><p>حصن المسلم - الصباح والمساء والنوم وبعد الصلاة<br>والأذكار الجامعة والرقى الشرعية</p></div>
+<div class="top"><b>🌸 أذكار المسلم 🌸</b><p>حصن المسلم - الصباح والمساء والنوم وبعد الصلاة والأذكار الجامعة والرقى الشرعية</p></div>
 <div class="tabs">
 <button class="active" onclick="showTab('sabah',this)">🌅<br>الصباح</button>
 <button onclick="showTab('masa',this)">🌙<br>المساء</button>
 <button onclick="showTab('noom',this)">🛏️<br>النوم</button>
-<button onclick="showTab('salah',this)">🕌<br>بعد<br>الصلاة</button>
-<button onclick="showTab('jamia',this)">🤲<br>أذكار<br>جامعة</button>
-<button onclick="showTab('ruqya',this)">🛡️<br>رقى<br>شرعية</button>
+<button onclick="showTab('salah',this)">🕌<br>بعد الصلاة</button>
+<button onclick="showTab('jamia',this)">🤲<br>جامعة</button>
+<button onclick="showTab('ruqya',this)">🛡️<br>رقى شرعية</button>
 <button onclick="showTab('sebha',this)">📿<br>المسبحة</button>
 </div>
 
-<!-- ===== الصباح ===== -->
-<div id="tab-sabah">
-<div class="section-title">🌅 أذكار الصباح - من حصن المسلم</div>
-<button class="add-top-btn" onclick="toggleAddForm('sabah')">➕ أضف ذكر</button>
-<div class="add-form" id="form-sabah"><input id="title-sabah" placeholder="عنوان الذكر"><textarea id="text-sabah" placeholder="نص الذكر"></textarea><input id="count-sabah" type="number" value="1" placeholder="عدد المرات"><button onclick="addDhikr('sabah')">حفظ الذكر ✅</button></div>
-<div id="sabah-list">
-<div class="card"><h3>آية الكرسي</h3><div class="text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div><div class="virtue">💎 من قالها حين يصبح أُجير من الجن حتى يمسي.</div></div>
-<div class="card"><h3>الإخلاص والفلق والناس (3)</h3><div class="text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ</div><div class="virtue">💎 من قالها حين يصبح وحين يمسي ثلاث مرات كفته من كل شيء.</div></div>
-<div class="card"><h3>أصبحنا وأصبح الملك لله</h3><div class="text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ</div></div>
-<div class="card"><h3>سيد الاستغفار</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div></div>
-<div class="card"><h3>رضيت بالله رباً (3)</h3><div class="text">رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا</div></div>
-<div class="card"><h3>اللهم إني أصبحت أشهدك (4)</h3><div class="text">اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ</div></div>
-<div class="card"><h3>اللهم ما أصبح بي من نعمة</h3><div class="text">اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ</div></div>
-<div class="card"><h3>حسبي الله (7)</h3><div class="text">حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div></div>
-<div class="card"><h3>بسم الله الذي لا يضر (3)</h3><div class="text">بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div></div>
-<div class="card"><h3>اللهم بك أصبحنا</h3><div class="text">اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ</div></div>
-<div class="card"><h3>أصبحنا على فطرة الإسلام</h3><div class="text">أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ</div></div>
-<div class="card"><h3>سبحان الله وبحمده عدد خلقه (3)</h3><div class="text">سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ</div></div>
-<div class="card"><h3>اللهم عافني (3)</h3><div class="text">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ</div></div>
-<div class="card"><h3>اللهم إني أعوذ بك من الكفر والفقر (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ</div></div>
-<div class="card"><h3>اللهم إني أسألك العفو والعافية</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي</div></div>
-<div class="card"><h3>يا حي يا قيوم (3)</h3><div class="text">يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</div></div>
-<div class="card"><h3>أصبحنا وأصبح الملك لله رب العالمين</h3><div class="text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ</div></div>
-<div class="card"><h3>اللهم عالم الغيب والشهادة</h3><div class="text">اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ</div></div>
-<div class="card"><h3>أعوذ بكلمات الله التامات (3)</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div></div>
-<div class="card"><h3>اللهم صل على نبينا محمد (10)</h3><div class="text">اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ</div></div>
-<div class="card"><h3>اللهم إنا نعوذ بك من أن نشرك (3)</h3><div class="text">اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ</div></div>
-<div class="card"><h3>اللهم إني أعوذ بك من الهم والحزن (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ</div><div class="virtue">💎 تُقال 3 مرات صباحاً ومساءً.</div></div>
-<div class="card"><h3>أستغفر الله (3)</h3><div class="text">أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ</div></div>
-<div class="card"><h3>يا رب لك الحمد (3)</h3><div class="text">يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ</div></div>
-<div class="card"><h3>لا إله إلا الله (10)</h3><div class="text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div></div>
-<div class="card"><h3>اللهم أنت ربي عليك توكلت</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ</div></div>
-</div>
-</div>
+<div id="tab-sabah"><div class="section-title">🌅 أذكار الصباح</div><button class="add-top-btn" onclick="toggleAddForm('sabah')">➕ أضف ذكر</button><div class="add-form" id="form-sabah"><input id="title-sabah" placeholder="عنوان الذكر"><textarea id="text-sabah" placeholder="نص الذكر"></textarea><input id="count-sabah" type="number" value="1"><button onclick="addDhikr('sabah')">حفظ ✅</button></div><div id="sabah-list"></div></div>
+<div id="tab-masa" style="display:none"><div class="section-title">🌙 أذكار المساء</div><button class="add-top-btn" onclick="toggleAddForm('masa')">➕ أضف ذكر</button><div class="add-form" id="form-masa"><input id="title-masa" placeholder="عنوان الذكر"><textarea id="text-masa" placeholder="نص الذكر"></textarea><input id="count-masa" type="number" value="1"><button onclick="addDhikr('masa')">حفظ ✅</button></div><div id="masa-list"></div></div>
+<div id="tab-noom" style="display:none"><div class="section-title">🛏️ أذكار النوم</div><button class="add-top-btn" onclick="toggleAddForm('noom')">➕ أضف ذكر</button><div class="add-form" id="form-noom"><input id="title-noom" placeholder="عنوان الذكر"><textarea id="text-noom" placeholder="نص الذكر"></textarea><input id="count-noom" type="number" value="1"><button onclick="addDhikr('noom')">حفظ ✅</button></div><div id="noom-list"></div></div>
+<div id="tab-salah" style="display:none"><div class="section-title">🕌 أذكار بعد الصلاة</div><button class="add-top-btn" onclick="toggleAddForm('salah')">➕ أضف ذكر</button><div class="add-form" id="form-salah"><input id="title-salah" placeholder="عنوان الذكر"><textarea id="text-salah" placeholder="نص الذكر"></textarea><input id="count-salah" type="number" value="1"><button onclick="addDhikr('salah')">حفظ ✅</button></div><div id="salah-list"></div></div>
+<div id="tab-jamia" style="display:none"><div class="section-title">🤲 أذكار جامعة</div><div style="text-align:center;font-size:18px;color:#777">من جوامع دعاء النبي ﷺ</div><button class="add-top-btn" onclick="toggleAddForm('jamia')">➕ أضف ذكر</button><div class="add-form" id="form-jamia"><input id="title-jamia" placeholder="عنوان الذكر"><textarea id="text-jamia" placeholder="نص الذكر"></textarea><input id="count-jamia" type="number" value="1"><button onclick="addDhikr('jamia')">حفظ ✅</button></div><div id="jamia-list"></div></div>
+<div id="tab-ruqya" style="display:none"><div class="section-title">🛡️ الرقى الشرعية</div><div style="text-align:center;font-size:18px;color:#777">من زاد المعاد - ابن القيم</div><button class="add-top-btn" onclick="toggleAddForm('ruqya')">➕ أضف ذكر</button><div class="add-form" id="form-ruqya"><input id="title-ruqya" placeholder="عنوان الذكر"><textarea id="text-ruqya" placeholder="نص الذكر"></textarea><input id="count-ruqya" type="number" value="1"><button onclick="addDhikr('ruqya')">حفظ ✅</button></div><div id="ruqya-list"></div></div>
 
-<!-- ===== المساء ===== -->
-<div id="tab-masa" style="display:none">
-<div class="section-title">🌙 أذكار المساء - من حصن المسلم</div>
-<button class="add-top-btn" onclick="toggleAddForm('masa')">➕ أضف ذكر</button>
-<div class="add-form" id="form-masa"><input id="title-masa" placeholder="عنوان الذكر"><textarea id="text-masa" placeholder="نص الذكر"></textarea><input id="count-masa" type="number" value="1" placeholder="عدد المرات"><button onclick="addDhikr('masa')">حفظ الذكر ✅</button></div>
-<div id="masa-list">
-<div class="card"><h3>آية الكرسي</h3><div class="text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div><div class="virtue">💎 من قالها حين يمسي أُجير من الجن حتى يصبح.</div></div>
-<div class="card"><h3>الإخلاص والفلق والناس (3)</h3><div class="text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ</div></div>
-<div class="card"><h3>أمسينا وأمسى الملك لله</h3><div class="text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ</div></div>
-<div class="card"><h3>سيد الاستغفار</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div></div>
-<div class="card"><h3>رضيت بالله رباً (3)</h3><div class="text">رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا</div></div>
-<div class="card"><h3>اللهم إني أمسيت أشهدك (4)</h3><div class="text">اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ</div></div>
-<div class="card"><h3>اللهم ما أمسى بي من نعمة</h3><div class="text">اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ</div></div>
-<div class="card"><h3>حسبي الله (7)</h3><div class="text">حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div></div>
-<div class="card"><h3>بسم الله الذي لا يضر (3)</h3><div class="text">بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div></div>
-<div class="card"><h3>اللهم بك أمسينا</h3><div class="text">اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ</div></div>
-<div class="card"><h3>أمسينا على فطرة الإسلام</h3><div class="text">أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ</div></div>
-<div class="card"><h3>سبحان الله وبحمده عدد خلقه (3)</h3><div class="text">سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ</div></div>
-<div class="card"><h3>اللهم عافني (3)</h3><div class="text">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ</div></div>
-<div class="card"><h3>اللهم إني أعوذ بك من الكفر والفقر (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ</div></div>
-<div class="card"><h3>اللهم إني أسألك العفو والعافية</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي</div></div>
-<div class="card"><h3>يا حي يا قيوم (3)</h3><div class="text">يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</div></div>
-<div class="card"><h3>أمسينا وأمسى الملك لله رب العالمين</h3><div class="text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا</div></div>
-<div class="card"><h3>اللهم عالم الغيب والشهادة</h3><div class="text">اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ</div></div>
-<div class="card"><h3>أعوذ بكلمات الله التامات (3)</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div></div>
-<div class="card"><h3>اللهم صل على نبينا محمد (10)</h3><div class="text">اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ</div></div>
-<div class="card"><h3>اللهم إنا نعوذ بك من أن نشرك (3)</h3><div class="text">اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ</div></div>
-<div class="card"><h3>اللهم إني أعوذ بك من الهم والحزن (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ</div></div>
-<div class="card"><h3>أستغفر الله (3)</h3><div class="text">أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ</div></div>
-<div class="card"><h3>يا رب لك الحمد (3)</h3><div class="text">يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ</div></div>
-<div class="card"><h3>لا إله إلا الله (10)</h3><div class="text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div></div>
-<div class="card"><h3>اللهم أنت ربي عليك توكلت</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ</div></div>
-</div>
-</div>
-
-<!-- ===== النوم ===== -->
-<div id="tab-noom" style="display:none">
-<div class="section-title">🛏️ أذكار النوم - من حصن المسلم</div>
-<button class="add-top-btn" onclick="toggleAddForm('noom')">➕ أضف ذكر</button>
-<div class="add-form" id="form-noom"><input id="title-noom" placeholder="عنوان الذكر"><textarea id="text-noom" placeholder="نص الذكر"></textarea><input id="count-noom" type="number" value="1"><button onclick="addDhikr('noom')">حفظ الذكر ✅</button></div>
-<div id="noom-list">
-<div class="card"><h3>🌙 النوم على وضوء</h3><div class="virtue">💎 من بات طاهراً بات في شعاره ملك، فلا يستيقظ إلا قال الملك: اللهم اغفر لعبدك فلان، فإنه بات طاهراً</div><div class="text">✅ توضئي قبل النوم<br>✅ نامي على جنبك الأيمن<br>✅ انفضي فراشك ثلاثاً</div></div>
-<div class="card"><h3>📖 سورة الملك - تبارك</h3><div class="virtue">💎 سورة من القرآن ثلاثون آية شفعت لرجل حتى غُفر له، وهي: تبارك الذي بيده الملك</div><div class="text">اقرئي سورة الملك كاملة قبل النوم</div></div>
-<div class="card"><h3>📖 سورة السجدة</h3><div class="virtue">💎 كان النبي ﷺ لا ينام حتى يقرأ الم تنزيل السجدة وتبارك الذي بيده الملك</div><div class="text">اقرئي سورة السجدة كاملة قبل النوم</div></div>
-<div class="card"><h3>آمن الرسول - خواتيم البقرة</h3><div class="virtue">💎 من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه</div><div class="text">آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ</div></div>
-<div class="card"><h3>آية الكرسي</h3><div class="text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ</div></div>
-<div class="card"><h3>الإخلاص والفلق والناس (3) مع المسح</h3><div class="text">اجمعي كفيك ثم انفثي فيهما واقرئي، ثم امسحي بهما ما استطعتِ من جسدك، ثلاث مرات<br><br>قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ</div></div>
-<div class="card"><h3>باسمك ربي وضعت جنبي</h3><div class="text">بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ</div></div>
-<div class="card"><h3>اللهم قني عذابك (3)</h3><div class="text">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ</div></div>
-<div class="card"><h3>باسمك اللهم أموت وأحيا</h3><div class="text">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div></div>
-<div class="card"><h3>سبحان الله (33) الحمد لله (33) الله أكبر (34)</h3><div class="text">سُبْحَانَ اللهِ (33) - الْحَمْدُ للهِ (33) - اللهُ أَكْبَرُ (34)</div></div>
-<div class="card"><h3>اللهم أسلمت نفسي إليك</h3><div class="text">اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ</div></div>
-<div class="card"><h3>قراءة الكافرون</h3><div class="text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ يَا أَيُّهَا الْكَافِرُونَ ۞ لَا أَعْبُدُ مَا تَعْبُدُونَ ۞ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۞ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۞ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۞ لَكُمْ دِينُكُمْ وَلِيَ دِينِ</div></div>
-<div class="card"><h3>الحمد لله الذي أطعمنا وسقانا</h3><div class="text">الْحَمْدُ للهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ</div></div>
-</div>
-</div>
-
-<!-- ===== بعد الصلاة ===== -->
-<div id="tab-salah" style="display:none">
-<div class="section-title">🕌 أذكار بعد الصلاة - من حصن المسلم</div>
-<button class="add-top-btn" onclick="toggleAddForm('salah')">➕ أضف ذكر</button>
-<div class="add-form" id="form-salah"><input id="title-salah" placeholder="عنوان الذكر"><textarea id="text-salah" placeholder="نص الذكر"></textarea><input id="count-salah" type="number" value="1"><button onclick="addDhikr('salah')">حفظ الذكر ✅</button></div>
-<div id="salah-list">
-<div class="card"><h3>أستغفر الله (3)</h3><div class="text">أَسْتَغْفِرُ اللهَ (3)</div></div>
-<div class="card"><h3>اللهم أنت السلام</h3><div class="text">اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</div></div>
-<div class="card"><h3>آية الكرسي</h3><div class="text">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ</div></div>
-<div class="card"><h3>الإخلاص والفلق والناس</h3><div class="text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ</div></div>
-<div class="card"><h3>سبحان الله (33) الحمد لله (33) الله أكبر (33)</h3><div class="text">سُبْحَانَ اللهِ (33) - الْحَمْدُ للهِ (33) - اللهُ أَكْبَرُ (33)</div></div>
-<div class="card"><h3>لا إله إلا الله وحده</h3><div class="text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div></div>
-<div class="card"><h3>اللهم أعني على ذكرك</h3><div class="text">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</div></div>
-<div class="card"><h3>🪥 تذكير السواك</h3><div class="text">لا تنسي السواك قبل كل صلاة مفروضة، وقبل الوضوء، وعند الاستيقاظ، وعند دخول البيت، وعند قراءة القرآن.</div><div class="virtue">قال ﷺ: «لولا أن أشق على أمتي لأمرتهم بالسواك مع كل صلاة»</div></div>
-</div>
-</div>
-
-<!-- ===== أذكار جامعة ===== -->
-<div id="tab-jamia" style="display:none">
-<div class="section-title">🤲 أذكار جامعة</div>
-<div class="note">من كتاب من جوامع دعاء النبي ﷺ</div>
-<button class="add-top-btn" onclick="toggleAddForm('jamia')">➕ أضف ذكر</button>
-<div class="add-form" id="form-jamia"><input id="title-jamia" placeholder="عنوان الذكر"><textarea id="text-jamia" placeholder="نص الذكر"></textarea><input id="count-jamia" type="number" value="1"><button onclick="addDhikr('jamia')">حفظ الذكر ✅</button></div>
-<div id="jamia-list">
-<div class="card"><h3>1 - ربنا آتنا في الدنيا حسنة</h3><div class="text">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div></div>
-<div class="card"><h3>2 - لا إله إلا أنت سبحانك</h3><div class="text">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</div></div>
-<div class="card"><h3>3 - اللهم اغفر لي وارحمني وعافني وارزقني</h3><div class="text">اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي</div></div>
-<div class="card"><h3>4 - اللهم أعني على ذكرك</h3><div class="text">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</div></div>
-<div class="card"><h3>5 - اللهم إني أسألك المعافاة</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْمُعَافَاةَ فِي الدُّنْيَا وَالْآخِرَةِ</div></div>
-<div class="card"><h3>6 - اللهم أصلح لي ديني ودنياي وآخرتي</h3><div class="text">اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ</div></div>
-<div class="card"><h3>7 - اللهم إني أسألك الهدى والتقى</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى</div></div>
-<div class="card"><h3>8 - يا مقلب القلوب ثبت قلبي</h3><div class="text">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ</div></div>
-<div class="card"><h3>9 - يا مصرف القلوب</h3><div class="text">يَا مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ</div></div>
-<div class="card"><h3>10 - اللهم اهدني وسددني</h3><div class="text">اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ</div></div>
-<div class="card"><h3>11 - اللهم إنك عفو تحب العفو</h3><div class="text">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div></div>
-<div class="card"><h3>12 - اللهم إني أسألك العفو والعافية</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</div></div>
-<div class="card"><h3>13 - اللهم اكفني بحلالك عن حرامك</h3><div class="text">اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ</div></div>
-<div class="card"><h3>14 - اللهم إني أعوذ بك من شر سمعي</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَبَصَرِي وَلِسَانِي وَقَلْبِي وَمَنِيِّي</div></div>
-<div class="card"><h3>15 - اللهم إني أعوذ بك من البرص</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ وَالْجُذَامِ وَمِنْ سَيِّئِ الْأَسْقَامِ</div></div>
-<div class="card"><h3>16 - اللهم إني أعوذ بك من جار السوء</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَارِ السُّوءِ فِي دَارِ الْمُقَامَةِ، فَإِنَّ جَارَ الْبَادِيَةِ يَتَحَوَّلُ</div></div>
-<div class="card"><h3>17 - اللهم إني أعوذ بك من الكسل</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ وَالْمَأْثَمِ وَالْمَغْرَمِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ وَعَذَابِ النَّارِ</div></div>
-<div class="card"><h3>18 - اللهم إني أسألك من الخير كله</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ عَبْدُكَ وَنَبِيُّكَ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا عَاذَ بِهِ عَبْدُكَ وَنَبِيُّكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَسْأَلُكَ أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا</div></div>
-<div class="card"><h3>19 - اللهم إني أسألك الثبات</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الثَّبَاتَ فِي الْأَمْرِ، وَالْعَزِيمَةَ عَلَى الرُّشْدِ، وَأَسْأَلُكَ مُوجِبَاتِ رَحْمَتِكَ، وَعَزَائِمَ مَغْفِرَتِكَ، وَأَسْأَلُكَ شُكْرَ نِعْمَتِكَ، وَحُسْنَ عِبَادَتِكَ، وَأَسْأَلُكَ قَلْبًا سَلِيمًا، وَلِسَانًا صَادِقًا، وَأَسْأَلُكَ مِنْ خَيْرِ مَا تَعْلَمُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا تَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا تَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ</div></div>
-<div class="card"><h3>20 - اللهم اقسم لنا من خشيتك</h3><div class="text">اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا يَحُولُ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ، وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ، وَمِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مُصِيبَاتِ الدُّنْيَا، وَمَتِّعْنَا بِأَسْمَاعِنَا وَأَبْصَارِنَا وَقُوَّتِنَا مَا أَحْيَيْتَنَا، وَاجْعَلْهُ الْوَارِثَ مِنَّا، وَاجْعَلْ ثَأْرَنَا عَلَى مَنْ ظَلَمَنَا، وَانْصُرْنَا عَلَى مَنْ عَادَانَا، وَلَا تَجْعَلْ مُصِيبَتَنَا فِي دِينِنَا، وَلَا تَجْعَلِ الدُّنْيَا أَكْبَرَ هَمِّنَا وَلَا مَبْلَغَ عِلْمِنَا، وَلَا تُسَلِّطْ عَلَيْنَا مَنْ لَا يَرْحَمُنَا</div></div>
-<div class="card"><h3>21 - اللهم احفظني بالإسلام</h3><div class="text">اللَّهُمَّ احْفَظْنِي بِالْإِسْلَامِ قَائِمًا، وَاحْفَظْنِي بِالْإِسْلَامِ قَاعِدًا، وَاحْفَظْنِي بِالْإِسْلَامِ رَاقِدًا، وَلَا تُشْمِتْ بِي عَدُوًّا وَلَا حَاسِدًا، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ كُلِّ خَيْرٍ خَزَائِنُهُ بِيَدِكَ، وَأَعُوذُ بِكَ مِنْ كُلِّ شَرٍّ خَزَائِنُهُ بِيَدِكَ</div></div>
-<div class="card"><h3>22 - اللهم بعلمك الغيب</h3><div class="text">اللَّهُمَّ بِعِلْمِكَ الْغَيْبَ وَقُدْرَتِكَ عَلَى الْخَلْقِ أَحْيِنِي مَا عَلِمْتَ الْحَيَاةَ خَيْرًا لِي، وَتَوَفَّنِي إِذَا عَلِمْتَ الْوَفَاةَ خَيْرًا لِي، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَشْيَتَكَ فِي الْغَيْبِ وَالشَّهَادَةِ، وَأَسْأَلُكَ كَلِمَةَ الْحَقِّ فِي الرِّضَا وَالْغَضَبِ، وَأَسْأَلُكَ الْقَصْدَ فِي الْفَقْرِ وَالْغِنَى، وَأَسْأَلُكَ نَعِيمًا لَا يَنْفَدُ، وَأَسْأَلُكَ قُرَّةَ عَيْنٍ لَا تَنْقَطِعُ، وَأَسْأَلُكَ الرِّضَى بَعْدَ الْقَضَاءِ، وَأَسْأَلُكَ بَرْدَ الْعَيْشِ بَعْدَ الْمَوْتِ، وَأَسْأَلُكَ لَذَّةَ النَّظَرِ إِلَى وَجْهِكَ، وَالشَّوْقَ إِلَى لِقَائِكَ فِي غَيْرِ ضَرَّاءَ مُضِرَّةٍ وَلَا فِتْنَةٍ مُضِلَّةٍ، اللَّهُمَّ زَيِّنَّا بِزِينَةِ الْإِيمَانِ، وَاجْعَلْنَا هُدَاةً مُهْتَدِينَ</div></div>
-<div class="card"><h3>23 - رب أعني ولا تعن علي</h3><div class="text">رَبِّ أَعِنِّي وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي وَلَا تَنْصُرْ عَلَيَّ، وَامْكُرْ لِي وَلَا تَمْكُرْ عَلَيَّ، وَاهْدِنِي وَيَسِّرِ الْهُدَى لِي، وَانْصُرْنِي عَلَى مَنْ بَغَى عَلَيَّ، رَبِّ اجْعَلْنِي لَكَ شَكَّارًا، لَكَ ذَكَّارًا، لَكَ رَهَّابًا، لَكَ مِطْوَاعًا، لَكَ مُخْبِتًا، إِلَيْكَ أَوَّاهًا مُنِيبًا، رَبِّ تَقَبَّلْ تَوْبَتِي، وَاغْسِلْ حَوْبَتِي، وَأَجِبْ دَعْوَتِي، وَثَبِّتْ حُجَّتِي، وَسَدِّدْ لِسَانِي، وَاهْدِ قَلْبِي، وَاسْلُلْ سَخِيمَةَ صَدْرِي</div></div>
-<div class="card"><h3>24 - اللهم حاسبني حساباً يسيراً</h3><div class="text">اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا</div></div>
-<div class="card"><h3>25 - اللهم إني أسألك فعل الخيرات</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ، وَتَرْكَ الْمُنْكَرَاتِ، وَحُبَّ الْمَسَاكِينِ، وَإِذَا أَرَدْتَ بِعِبَادِكَ فِتْنَةً فَاقْبِضْنِي إِلَيْكَ غَيْرَ مَفْتُونٍ</div></div>
-<div class="card"><h3>26 - اللهم إني عبدك ابن عبدك</h3><div class="text">اللَّهُمَّ إِنِّي عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ، أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجِلَاءَ حُزْنِي، وَذَهَابَ هَمِّي</div></div>
-<div class="card"><h3>27 - اللهم مالك الملك</h3><div class="text">اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ، وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الْخَيْرُ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَحْمَانَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا، تُعْطِيهِمَا مَنْ تَشَاءُ، وَتَمْنَعُ مِنْهُمَا مَنْ تَشَاءُ، ارْحَمْنِي رَحْمَةً تُغْنِينِي بِهَا عَنْ رَحْمَةِ مَنْ سِوَاكَ</div></div>
-<div class="card"><h3>28 - اللهم رب السماوات السبع</h3><div class="text">اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنِّي الدَّيْنَ وَأَغْنِنِي مِنَ الْفَقْرِ</div></div>
-<div class="card"><h3>29 - اللهم إني أسألك إيماناً لا يرتد</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ إِيمَانًا لَا يَرْتَدُّ، وَنَعِيمًا لَا يَنْفَدُ، وَمُرَافَقَةَ مُحَمَّدٍ ﷺ فِي أَعْلَى جَنَّةِ الْخُلْدِ</div></div>
-<div class="card"><h3>30 - اللهم انفعني بما علمتني</h3><div class="text">اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَارْزُقْنِي عِلْمًا تَنْفَعُنِي بِهِ</div></div>
-<div class="card"><h3>31 - اللهم اجعل في قلبي نوراً</h3><div class="text">اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي بَصَرِي نُورًا، وَفِي سَمْعِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ يَسَارِي نُورًا، وَفَوْقِي نُورًا، وَتَحْتِي نُورًا، وَأَمَامِي نُورًا، وَخَلْفِي نُورًا، وَاجْعَلْ لِي نُورًا</div></div>
-<div class="card"><h3>32 - اللهم إني أعوذ بك من الهم والحزن</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ</div></div>
-<div class="card"><h3>33 - اللهم إني أسألك حبك</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَحُبَّ عَمَلٍ يُقَرِّبُنِي إِلَى حُبِّكَ</div></div>
-<div class="card"><h3>34 - ربنا هب لنا من أزواجنا قرة أعين</h3><div class="text">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</div></div>
-<div class="card"><h3>35 - اللهم إني أعوذ بك من زوال نعمتك</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ</div></div>
-<div class="card"><h3>36 - اللهم إني أسألك الجنة (3)</h3><div class="text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ (3) - اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ (3)</div></div>
-</div>
-</div>
-
-<!-- ===== الرقى الشرعية ===== -->
-<div id="tab-ruqya" style="display:none">
-<div class="section-title">🛡️ الرقى الشرعية - التعوذات</div>
-<div class="note">من زاد المعاد - ابن القيم رحمه الله</div>
-<button class="add-top-btn" onclick="toggleAddForm('ruqya')">➕ أضف ذكر</button>
-<div class="add-form" id="form-ruqya"><input id="title-ruqya" placeholder="عنوان الذكر"><textarea id="text-ruqya" placeholder="نص الذكر"></textarea><input id="count-ruqya" type="number" value="1"><button onclick="addDhikr('ruqya')">حفظ الذكر ✅</button></div>
-<div id="ruqya-list">
-<div class="card"><h3>مقدمة التعوذات</h3><div class="text">فَمِنَ التَّعَوُّذَاتِ وَالرُّقَى الْإِكْثَارُ مِنْ قِرَاءَةِ الْمُعَوِّذَتَيْنِ، وَفَاتِحَةِ الْكِتَابِ، وَآيَةِ الْكُرْسِيِّ، وَمِنْهَا التَّعَوُّذَاتُ النَّبَوِيَّةُ.</div><div class="virtue">💎 وَمَنْ جَرَّبَ هَذِهِ الدَّعَوَاتِ وَالْعُوَذَ؛ عَرَفَ مِقْدَارَ مَنْفَعَتِهَا، وَشِدَّةَ الْحَاجَةِ إِلَيْهَا وَهِيَ تَمْنَعُ وُصُولَ أَثَرِ الْعَائِنِ، وَتَدْفَعُهُ بَعْدَ وُصُولِهِ بِحَسَبِ قُوَّةِ إِيمَانِ قَائِلِهَا، وَقُوَّةِ نَفْسِهِ، وَاسْتِعْدَادِهِ، وَقُوَّةِ تَوَكُّلِهِ، وَثَبَاتِ قَلْبِهِ، فَإِنَّهَا سِلَاحٌ وَالسِّلَاحُ بِضَارِبِهِ.</div></div>
-<div class="card"><h3>1 - أعوذ بكلمات الله التامات</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div></div>
-<div class="card"><h3>2 - أعوذ بكلمات الله التامة من كل شيطان</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ</div></div>
-<div class="card"><h3>3 - أعوذ بكلمات الله التامات التي لا يجاوزهن</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، مِنْ شَرِّ مَا خَلَقَ وَذَرَأَ وَبَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ طَوَارِقِ اللَّيْلِ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ</div></div>
-<div class="card"><h3>4 - أعوذ بكلمات الله التامة من غضبه</h3><div class="text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَمِنْ شَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ</div></div>
-<div class="card"><h3>5 - اللهم إني أعوذ بوجهك الكريم</h3><div class="text">اللَّهُمَّ إِنِّي أَعُوذُ بِوَجْهِكَ الْكَرِيمِ، وَكَلِمَاتِكَ التَّامَّاتِ مِنْ شَرِّ مَا أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ تَكْشِفُ الْمَأْثَمَ وَالْمَغْرَمَ، اللَّهُمَّ إِنَّهُ لَا يُهْزَمُ جُنْدُكَ، وَلَا يُخْلَفُ وَعْدُكُ، سُبْحَانَكَ وَبِحَمْدِكَ</div></div>
-<div class="card"><h3>6 - أعوذ بوجه الله العظيم</h3><div class="text">أَعُوذُ بِوَجْهِ اللَّهِ الْعَظِيمِ الَّذِي لَا شَيْءَ أَعْظَمُ مِنْهُ، وَبِكَلِمَاتِهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، وَأَسْمَاءِ اللَّهِ الْحُسْنَى مَا عَلِمْتُ مِنْهَا، وَمَا لَمْ أَعْلَمْ، مِنْ شَرِّ مَا خَلَقَ، وَذَرَأَ، وَبَرَأَ، وَمِنْ شَرِّ كُلِّ ذِي شَرٍّ لَا أُطِيقُ شَرَّهُ، وَمِنْ شَرِّ كُلِّ ذِي شَرٍّ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ</div></div>
-<div class="card"><h3>7 - اللهم أنت ربي لا إله إلا أنت عليك توكلت</h3><div class="text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، وَأَحْصَى كُلَّ شَيْءٍ عَدَدًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ</div></div>
-<div class="card"><h3>8 - تحصنت بالله الذي لا إله إلا هو</h3><div class="text">تَحَصَّنْتُ بِاللَّهِ الَّذِي لَا إِلَهَ إِلَّا هُوَ، إِلَهِي وَإِلَهِ كُلِّ شَيْءٍ، وَاعْتَصَمْتُ بِرَبِّي وَرَبِّ كُلِّ شَيْءٍ، وَتَوَكَّلْتُ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ، وَاسْتَدْفَعْتُ الشَّرَّ بِلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ، حَسْبِيَ الرَّبُّ مِنَ الْعِبَادِ، حَسَبِيَ الْخَالِقُ مِنَ الْمَخْلُوقِ، حَسَبِيَ الرَّازِقُ مِنَ الْمَرْزُوقِ، حَسَبِيَ الَّذِي هُوَ حَسْبِي، حَسَبِيَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ، وَهُوَ يُجِيرُ وَلَا يُجَارُ عَلَيْهِ، حَسْبِيَ اللَّهُ وَكَفَى، سَمِعَ اللَّهُ لِمَنْ دَعَا، لَيْسَ وَرَاءَ اللَّهِ مَرْمَى، حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div></div>
-</div>
-<div class="note">ابن القيم | زاد المعاد</div>
-</div>
-
-<!-- ===== المسبحة ===== -->
 <div id="tab-sebha" style="display:none">
-<div class="section-title">📿 المسبحة الإلكترونية</div>
-<div style="text-align:center;margin:10px 0"><button class="btn-gray" onclick="resetAllSebha()" style="padding:12px 24px;font-size:21px;border:0;border-radius:14px;font-weight:700">🔄 تصفير كل العدادات</button></div>
+<div class="section-title">📿 المسبحة</div>
 <div class="tasbih-grid">
 <div class="tasbih-item"><b>سُبْحَانَ اللهِ</b><div class="num" id="c1">0</div><button class="btn-pink" onclick="addCount('c1')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c1')">تصفير</button></div>
 <div class="tasbih-item"><b>الْحَمْدُ للهِ</b><div class="num" id="c2">0</div><button class="btn-pink" onclick="addCount('c2')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c2')">تصفير</button></div>
@@ -256,260 +70,266 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 <div class="tasbih-item"><b>لَا إِلَهَ إِلَّا اللهُ</b><div class="num" id="c4">0</div><button class="btn-pink" onclick="addCount('c4')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c4')">تصفير</button></div>
 <div class="tasbih-item"><b>أَسْتَغْفِرُ اللهَ</b><div class="num" id="c5">0</div><button class="btn-pink" onclick="addCount('c5')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c5')">تصفير</button></div>
 <div class="tasbih-item"><b>سُبْحَانَ اللهِ وَبِحَمْدِهِ</b><div class="num" id="c6">0</div><button class="btn-pink" onclick="addCount('c6')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c6')">تصفير</button></div>
-<div class="tasbih-item"><b>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</b><div class="num" id="c7">0</div><button class="btn-pink" onclick="addCount('c7')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c7')">تصفير</button></div>
-<div class="tasbih-item"><b>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</b><div class="num" id="c8">0</div><button class="btn-pink" onclick="addCount('c8')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c8')">تصفير</button></div>
-</div>
-<div class="card"><h3>عداد حر</h3><div class="text" style="font-size:32px" id="freeCount">0</div><input id="freeName" placeholder="اكتبي الذكر هنا..."><div style="display:flex;gap:8px;margin-top:8px"><button class="btn-pink" style="flex:1;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700" onclick="freeInc()">✓ اضغط هنا</button><button class="btn-gray" style="flex:1;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700" onclick="freeReset()">تصفير</button></div></div>
-</div>
-
-<!-- نافذة التعديل -->
-<div class="edit-modal" id="editModal">
-<div class="edit-box">
-<h3>✏️ تعديل الذكر</h3>
-<input id="editTitle" placeholder="عنوان الذكر">
-<textarea id="editText" rows="5" placeholder="نص الذكر"></textarea>
-<input id="editCount" type="number" placeholder="عدد المرات">
-<button class="btn-save" onclick="saveEdit()">حفظ التعديل ✅</button>
-<button class="btn-cancel" onclick="closeEdit()">إلغاء</button>
-<button class="btn-cancel" style="background:#ffdddd;color:#a00" onclick="deleteCurrentCard()">🗑️ حذف الذكر ده</button>
 </div>
 </div>
 
 <script>
-var currentEditCard=null;
 function showTab(n,b){['sabah','masa','noom','salah','jamia','ruqya','sebha'].forEach(function(t){document.getElementById('tab-'+t).style.display=t==n?'block':'none'});document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('active')});if(b)b.classList.add('active');window.scrollTo(0,0)}
+function toggleAddForm(g){var f=document.getElementById('form-'+g);f.style.display=f.style.display==='block'?'none':'block'}
 
-// ===== تعديل أي ذكر =====
-function openEdit(card){
-  currentEditCard=card;
-  var h=card.querySelector('h3');
-  var t=card.querySelector('.text');
-  var title=h?h.textContent:'';
-  // شيل الرقم اللي بين قوسين من العنوان عشان يتعدل لوحده
-  var m=title.match(/^(.*)\s*\((\d+)\)\s*$/);
-  var cleanTitle=m?m[1].trim():title;
-  var count=m?m[2]:'1';
-  // لو كان عداد مسبحة جديد خد الهدف من data-target
-  if(card.getAttribute('data-target')) count=card.getAttribute('data-target');
-  document.getElementById('editTitle').value=cleanTitle;
-  document.getElementById('editText').value=t?t.innerText.replace(/\n/g,' '):'';
-  document.getElementById('editCount').value=count;
-  document.getElementById('editModal').classList.add('open');
-}
-function closeEdit(){document.getElementById('editModal').classList.remove('open');currentEditCard=null;}
-function saveEdit(){
-  if(!currentEditCard) return;
-  var newTitle=document.getElementById('editTitle').value.trim();
-  var newText=document.getElementById('editText').value.trim();
-  var newCount=parseInt(document.getElementById('editCount').value)||1);
-  if(!newTitle||!newText){alert('اكتبي العنوان والنص');return;}
-  var h=currentEditCard.querySelector('h3');
-  var t=currentEditCard.querySelector('.text');
-  // لو العدد 1 منكتبوش بين قوسين
-  h.textContent = newCount>1 ? newTitle+' ('+newCount+')' : newTitle;
-  t.textContent=newText;
-  // لو كان ذكر مسبحة جديد حدث الهدف
-  if(currentEditCard.classList.contains('custom-dhikr')){
-    currentEditCard.setAttribute('data-target',newCount);
-    // أعيد بناء عداد المسبحة بالهدف الجديد
-    var oldWrap=currentEditCard.querySelector('.tasbih-count-wrap');
-    if(oldWrap) oldWrap.remove();
-    initTasbihCard(currentEditCard,newCount);
-  } else {
-    // لو كان ذكر أصلي أعيد بناء عداد باقي بالعدد الجديد
-    var oldProg=currentEditCard.querySelector('.progress');
-    if(oldProg){
-      // امسح العداد القديم كله واعمله من جديد
-      var wrap=oldProg.parentElement;
-      if(wrap) wrap.remove();
-      initCard(currentEditCard,newCount);
-    }
-    // حفظ التعديلات الأصلية
-    saveEditedOriginals();
-  }
-  saveCustom();
-  closeEdit();
-  alert('تم حفظ التعديل ✅');
-}
-function deleteCurrentCard(){
-  if(!currentEditCard) return;
-  if(!confirm('متأكدة تحذفي الذكر ده؟')) return;
-  var group=currentEditCard.closest('[id$="-list"]');
-  currentEditCard.remove();
-  saveCustom(); saveEditedOriginals();
-  closeEdit();
-}
-function addEditButtonToCard(card){
-  if(card.querySelector('.edit-btn')) return;
-  if(card.closest('#tab-sebha')) return;
-  var div=document.createElement('div');
-  div.className='card-actions';
-  div.innerHTML='<button class="edit-btn" onclick="openEdit(this.closest(\'.card\'))">✏️ تعديل</button>';
-  card.appendChild(div);
-}
+var SABAH=[
+["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"من قالها حين يصبح أُجير من الجن حتى يمسي."],
+["الإخلاص والفلق والناس","قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"من قالها 3 مرات كفته من كل شيء."],
+["أصبحنا وأصبح الملك لله","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,""],
+["سيد الاستغفار","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",1,""],
+["رضيت بالله رباً","رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,""],
+["اللهم إني أصبحت أشهدك","اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",4,""],
+["اللهم ما أصبح بي من نعمة","اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,""],
+["حسبي الله","حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,""],
+["بسم الله الذي لا يضر","بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",3,""],
+["اللهم بك أصبحنا","اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",1,""],
+["أصبحنا على فطرة الإسلام","أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",1,""],
+["سبحان الله وبحمده عدد خلقه","سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",3,""],
+["اللهم عافني","اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",3,""],
+["اللهم إني أعوذ بك من الكفر والفقر","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",3,""],
+["اللهم إني أسألك العفو والعافية","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",1,""],
+["يا حي يا قيوم","يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",3,""],
+["أصبحنا وأصبح الملك لله رب العالمين","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",1,""],
+["اللهم عالم الغيب والشهادة","اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",1,""],
+["أعوذ بكلمات الله التامات","أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",3,""],
+["اللهم صل على نبينا محمد","اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",10,""],
+["اللهم إنا نعوذ بك من أن نشرك","اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ",3,""],
+["اللهم إني أعوذ بك من الهم والحزن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",3,""],
+["أستغفر الله","أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",3,""],
+["يا رب لك الحمد","يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ",3,""],
+["لا إله إلا الله","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",10,""],
+["اللهم أنت ربي عليك توكلت","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""]
+];
 
-// حفظ تعديلات الأذكار الأصلية
-function saveEditedOriginals(){
-  var data={};
-  ['sabah','masa','noom','salah','jamia','ruqya'].forEach(function(g){
-    var list=document.getElementById(g+'-list');
-    if(!list) return;
-    var arr=[];
-    list.querySelectorAll('.card:not(.custom-dhikr)').forEach(function(c){
-      var h=c.querySelector('h3')?c.querySelector('h3').textContent:'';
-      var t=c.querySelector('.text')?c.querySelector('.text').textContent:'';
-      var v=c.querySelector('.virtue')?c.querySelector('.virtue').textContent:'';
-      arr.push({h:h,t:t,v:v});
-    });
-    data[g]=arr;
+var NOOM=[
+["النوم على وضوء","✅ توضئي قبل النوم<br>✅ نامي على جنبك الأيمن<br>✅ انفضي فراشك ثلاثاً",1,"من بات طاهراً بات في شعاره ملك"],
+["سورة الملك","اقرئي سورة الملك كاملة قبل النوم",1,"ثلاثون آية شفعت لرجل حتى غُفر له"],
+["سورة السجدة","اقرئي سورة السجدة كاملة قبل النوم",1,"كان النبي ﷺ لا ينام حتى يقرأها"],
+["آمن الرسول","آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",1,"من قرأها في ليلة كفتاه"],
+["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,""],
+["الإخلاص والفلق والناس مع المسح","اجمعي كفيك ثم انفثي فيهما واقرئي ثم امسحي بهما ما استطعتِ من جسدك، ثلاث مرات",3,""],
+["باسمك ربي وضعت جنبي","بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",1,""],
+["اللهم قني عذابك","اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",3,""],
+["باسمك اللهم أموت وأحيا","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",1,""],
+["سبحان الله والحمد لله والله أكبر","سُبْحَانَ اللهِ (33) - الْحَمْدُ للهِ (33) - اللهُ أَكْبَرُ (34)",1,""],
+["اللهم أسلمت نفسي إليك","اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",1,""],
+["قراءة الكافرون","قُلْ يَا أَيُّهَا الْكَافِرُونَ ۞ لَا أَعْبُدُ مَا تَعْبُدُونَ ۞ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۞ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۞ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۞ لَكُمْ دِينُكُمْ وَلِيَ دِينِ",1,""],
+["الحمد لله الذي أطعمنا","الْحَمْدُ للهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ",1,""]
+];
+
+var SALAH=[
+["أستغفر الله","أَسْتَغْفِرُ اللهَ",3,""],
+["اللهم أنت السلام","اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",1,""],
+["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,""],
+["الإخلاص والفلق والناس","قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ",1,""],
+["سبحان الله والحمد لله والله أكبر","سُبْحَانَ اللهِ (33) - الْحَمْدُ للهِ (33) - اللهُ أَكْبَرُ (33)",1,""],
+["لا إله إلا الله وحده","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",1,""],
+["اللهم أعني على ذكرك","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",1,""]
+];
+
+var JAMIA=[
+["ربنا آتنا في الدنيا حسنة","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",1,""],
+["لا إله إلا أنت سبحانك","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",1,""],
+["اللهم اغفر لي وارحمني","اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",1,""],
+["اللهم أعني على ذكرك","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",1,""],
+["اللهم إني أسألك المعافاة","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْمُعَافَاةَ فِي الدُّنْيَا وَالْآخِرَةِ",1,""],
+["اللهم أصلح لي ديني","اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي",1,""],
+["اللهم إني أسألك الهدى والتقى","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",1,""],
+["يا مقلب القلوب","يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",1,""],
+["يا مصرف القلوب","يَا مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",1,""],
+["اللهم اهدني وسددني","اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",1,""],
+["اللهم إنك عفو","اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",1,""],
+["اللهم اكفني بحلالك","اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",1,""],
+["اللهم إني أعوذ بك من زوال نعمتك","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",1,""],
+["اللهم إني أسألك الجنة","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ - اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",3,""],
+["اللهم إني أسألك من الخير كله","اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ",1,""],
+["اللهم إني أسألك الثبات","اللَّهُمَّ إِنِّي أَسْأَلُكَ الثَّبَاتَ فِي الْأَمْرِ، وَالْعَزِيمَةَ عَلَى الرُّشْدِ، وَأَسْأَلُكَ شُكْرَ نِعْمَتِكَ، وَحُسْنَ عِبَادَتِكَ، وَأَسْأَلُكَ قَلْبًا سَلِيمًا، وَلِسَانًا صَادِقًا",1,""],
+["اللهم اقسم لنا من خشيتك","اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا يَحُولُ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ، وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ",1,""],
+["اللهم احفظني بالإسلام","اللَّهُمَّ احْفَظْنِي بِالْإِسْلَامِ قَائِمًا، وَاحْفَظْنِي بِالْإِسْلَامِ قَاعِدًا، وَاحْفَظْنِي بِالْإِسْلَامِ رَاقِدًا، وَلَا تُشْمِتْ بِي عَدُوًّا وَلَا حَاسِدًا",1,""],
+["اللهم بعلمك الغيب","اللَّهُمَّ بِعِلْمِكَ الْغَيْبَ وَقُدْرَتِكَ عَلَى الْخَلْقِ أَحْيِنِي مَا عَلِمْتَ الْحَيَاةَ خَيْرًا لِي، وَتَوَفَّنِي إِذَا عَلِمْتَ الْوَفَاةَ خَيْرًا لِي",1,""],
+["رب أعني ولا تعن علي","رَبِّ أَعِنِّي وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي وَلَا تَنْصُرْ عَلَيَّ، وَامْكُرْ لِي وَلَا تَمْكُرْ عَلَيَّ، وَاهْدِنِي وَيَسِّرِ الْهُدَى لِي",1,""],
+["اللهم حاسبني حسابا يسيرا","اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا",1,""],
+["اللهم إني أسألك فعل الخيرات","اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ، وَتَرْكَ الْمُنْكَرَاتِ، وَحُبَّ الْمَسَاكِينِ",1,""],
+["اللهم إني عبدك ابن عبدك","اللَّهُمَّ إِنِّي عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي",1,""],
+["اللهم مالك الملك","اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ، وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الْخَيْرُ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",1,""],
+["اللهم رب السماوات السبع","اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، اقْضِ عَنِّي الدَّيْنَ وَأَغْنِنِي مِنَ الْفَقْرِ",1,""],
+["اللهم إني أسألك إيمانا لا يرتد","اللَّهُمَّ إِنِّي أَسْأَلُكَ إِيمَانًا لَا يَرْتَدُّ، وَنَعِيمًا لَا يَنْفَدُ، وَمُرَافَقَةَ مُحَمَّدٍ ﷺ فِي أَعْلَى جَنَّةِ الْخُلْدِ",1,""],
+["اللهم انفعني بما علمتني","اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَارْزُقْنِي عِلْمًا تَنْفَعُنِي بِهِ",1,""],
+["اللهم اجعل في قلبي نورا","اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي بَصَرِي نُورًا، وَفِي سَمْعِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ يَسَارِي نُورًا، وَفَوْقِي نُورًا، وَتَحْتِي نُورًا، وَأَمَامِي نُورًا، وَخَلْفِي نُورًا، وَاجْعَلْ لِي نُورًا",1,""],
+["اللهم إني أعوذ بك من الهم والحزن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",1,""],
+["اللهم إني أسألك حبك","اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَحُبَّ عَمَلٍ يُقَرِّبُنِي إِلَى حُبِّكَ",1,""],
+["ربنا هب لنا من أزواجنا","رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",1,""],
+["اللهم إني أعوذ بك من شر سمعي","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَبَصَرِي وَلِسَانِي وَقَلْبِي",1,""],
+["اللهم إني أعوذ بك من البرص","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ وَالْجُذَامِ وَمِنْ سَيِّئِ الْأَسْقَامِ",1,""],
+["اللهم إني أعوذ بك من جار السوء","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَارِ السُّوءِ فِي دَارِ الْمُقَامَةِ، فَإِنَّ جَارَ الْبَادِيَةِ يَتَحَوَّلُ",1,""],
+["اللهم إني أعوذ بك من الكسل","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ وَالْمَأْثَمِ وَالْمَغْرَمِ",1,""]
+];
+
+var RUQYA=[
+["مقدمة التعوذات","فَمِنَ التَّعَوُّذَاتِ وَالرُّقَى الْإِكْثَارُ مِنْ قِرَاءَةِ الْمُعَوِّذَتَيْنِ، وَفَاتِحَةِ الْكِتَابِ، وَآيَةِ الْكُرْسِيِّ، وَمِنْهَا التَّعَوُّذَاتُ النَّبَوِيَّةُ.",1,"وَمَنْ جَرَّبَ هَذِهِ الدَّعَوَاتِ عَرَفَ مِقْدَارَ مَنْفَعَتِهَا، فَإِنَّهَا سِلَاحٌ وَالسِّلَاحُ بِضَارِبِهِ. - ابن القيم | زاد المعاد"],
+["أعوذ بكلمات الله التامات","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",1,""],
+["أعوذ بكلمات الله التامة من كل شيطان","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",1,""],
+["أعوذ بكلمات الله التامات التي لا يجاوزهن","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، مِنْ شَرِّ مَا خَلَقَ وَذَرَأَ وَبَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ طَوَارِقِ اللَّيْلِ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ",1,""],
+["أعوذ بكلمات الله التامة من غضبه","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَمِنْ شَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",1,""],
+["اللهم إني أعوذ بوجهك الكريم","اللَّهُمَّ إِنِّي أَعُوذُ بِوَجْهِكَ الْكَرِيمِ، وَكَلِمَاتِكَ التَّامَّاتِ مِنْ شَرِّ مَا أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ تَكْشِفُ الْمَأْثَمَ وَالْمَغْرَمَ، اللَّهُمَّ إِنَّهُ لَا يُهْزَمُ جُنْدُكَ، وَلَا يُخْلَفُ وَعْدُكُ، سُبْحَانَكَ وَبِحَمْدِكَ",1,""],
+["أعوذ بوجه الله العظيم","أَعُوذُ بِوَجْهِ اللَّهِ الْعَظِيمِ الَّذِي لَا شَيْءَ أَعْظَمُ مِنْهُ، وَبِكَلِمَاتِهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، وَأَسْمَاءِ اللَّهِ الْحُسْنَى مَا عَلِمْتُ مِنْهَا، وَمَا لَمْ أَعْلَمْ، مِنْ شَرِّ مَا خَلَقَ، وَذَرَأَ، وَبَرَأَ، وَمِنْ شَرِّ كُلِّ ذِي شَرٍّ لَا أُطِيقُ شَرَّهُ، وَمِنْ شَرِّ كُلِّ ذِي شَرٍّ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""],
+["اللهم أنت ربي عليك توكلت","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، وَأَحْصَى كُلَّ شَيْءٍ عَدَدًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""],
+["تحصنت بالله","تَحَصَّنْتُ بِاللَّهِ الَّذِي لَا إِلَهَ إِلَّا هُوَ، إِلَهِي وَإِلَهِ كُلِّ شَيْءٍ، وَاعْتَصَمْتُ بِرَبِّي وَرَبِّ كُلِّ شَيْءٍ، وَتَوَكَّلْتُ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ، وَاسْتَدْفَعْتُ الشَّرَّ بِلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ، حَسْبِيَ الرَّبُّ مِنَ الْعِبَادِ، حَسَبِيَ الْخَالِقُ مِنَ الْمَخْلُوقِ، حَسْبِيَ الرَّازِقُ مِنَ الْمَرْزُوقِ، حَسْبِيَ الَّذِي هُوَ حَسْبِي، حَسْبِيَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ، وَهُوَ يُجِيرُ وَلَا يُجَارُ عَلَيْهِ، حَسْبِيَ اللَّهُ وَكَفَى، سَمِعَ اللَّهُ لِمَنْ دَعَا، لَيْسَ وَرَاءَ اللَّهِ مَرْمَى، حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",1,""]
+];
+
+function toMasa(arr){
+  return arr.map(function(it){
+    var t=it[0], x=it[1], v=it[3]||"";
+    t=t.replace(/أصبحت/g,"أمسيت").replace(/أصبحنا/g,"أمسينا").replace(/أصبح/g,"أمسى");
+    x=x.replace(/أَصْبَحْتُ/g,"أَمْسَيْتُ").replace(/أَصْبَحْنَا/g,"أَمْسَيْنَا").replace(/أَصْبَحَ/g,"أَمْسَى").replace(/هَذَا الْيَوْمِ/g,"هَذِهِ اللَّيْلَةِ").replace(/هَذَا الْيَوْم/g,"هَذِهِ اللَّيْلَة").replace(/النُّشُورُ/g,"الْمَصِيرُ").replace(/أصبحنا/g,"أمسينا").replace(/أصبحت/g,"أمسيت").replace(/أصبح/g,"أمسى");
+    x=x.replace(/خَيْرَ هَذَا الْيَوْمِ/g,"خَيْرَ هَذِهِ اللَّيْلَةِ");
+    if(v.indexOf("يصبح")>-1) v="من قالها حين يمسي أُجير من الجن حتى يصبح.";
+    return [t,x,it[2],v];
   });
-  localStorage.setItem('editedOriginals',JSON.stringify(data));
 }
-function loadEditedOriginals(){
-  try{
-    var data=JSON.parse(localStorage.getItem('editedOriginals')||'{}');
-    Object.keys(data).forEach(function(g){
-      var list=document.getElementById(g+'-list');
-      if(!list) return;
-      var cards=list.querySelectorAll('.card:not(.custom-dhikr)');
-      // لو عدد الكروت مختلف (اتحذف واحد) نطابق بالترتيب بس اللي موجود
-      data[g].forEach(function(item,i){
-        if(cards[i]){
-          // لو العنوان اتمسح في التعديل (اتحذف) سيبه
-          if(item.h==='__DELETED__'){cards[i].style.display='none';return;}
-          if(cards[i].querySelector('h3')) cards[i].querySelector('h3').textContent=item.h;
-          if(cards[i].querySelector('.text')) cards[i].querySelector('.text').textContent=item.t;
-          if(item.v && cards[i].querySelector('.virtue')) cards[i].querySelector('.virtue').textContent=item.v;
-        }
-      });
-    });
-  }catch(e){}
-}
+var MASA=toMasa(SABAH);
 
-// ===== إضافة ذكر جديد - عداد زي المسبحة =====
-function toggleAddForm(group){var f=document.getElementById('form-'+group);f.style.display=f.style.display==='block'?'none':'block';}
-function addDhikr(group){
-  var title=document.getElementById('title-'+group).value.trim();
-  var text=document.getElementById('text-'+group).value.trim();
-  var target=parseInt(document.getElementById('count-'+group).value)||1;
-  if(!title||!text){alert('اكتبي العنوان والنص الأول');return;}
-  var card=document.createElement('div');
-  card.className='card custom-dhikr';
-  card.setAttribute('data-target',target);
-  card.innerHTML='<h3>'+(target>1?title+' ('+target+')':title)+'</h3><div class="text">'+text+'</div>';
-  document.getElementById(group+'-list').appendChild(card);
-  initTasbihCard(card,target);
-  addEditButtonToCard(card);
-  // زرار حذف للذكر الجديد
-  var del=document.createElement('div');
-  del.className='card-actions';
-  del.innerHTML='<button class="del-btn" style="width:100%" onclick="this.closest(\'.card\').remove();saveCustom()">حذف الذكر</button>';
-  card.appendChild(del);
-  saveCustom();
-  document.getElementById('title-'+group).value='';
-  document.getElementById('text-'+group).value='';
-  document.getElementById('form-'+group).style.display='none';
-  alert('تمت إضافة الذكر ✅');
-}
-function saveCustom(){
-  var data={};
-  ['sabah','masa','noom','salah','jamia','ruqya'].forEach(function(g){
-    var arr=[];
-    document.querySelectorAll('#'+g+'-list .custom-dhikr').forEach(function(c){
-      var h=c.querySelector('h3')?c.querySelector('h3').textContent:'';
-      var t=c.querySelector('.text')?c.querySelector('.text').textContent:'';
-      var tg=c.getAttribute('data-target')||'1';
-      arr.push({h:h,t:t,tg:tg});
-    });
-    data[g]=arr;
+function renderList(listId, data){
+  var box=document.getElementById(listId);
+  box.innerHTML="";
+  data.forEach(function(it){
+    var card=document.createElement("div");
+    card.className="card";
+    var title=it[0] + (it[2]>1 ? " ("+it[2]+")" : "");
+    card.innerHTML="<h3>"+title+"</h3><div class='text'>"+it[1]+"</div>"+(it[3]?"<div class='virtue'>💎 "+it[3]+"</div>":"");
+    box.appendChild(card);
+    initCard(card, it[2]);
+    var eb=document.createElement("button");
+    eb.className="edit-btn"; eb.textContent="✏️ تعديل";
+    eb.onclick=function(){ openEdit(card); };
+    card.appendChild(eb);
   });
-  localStorage.setItem('customDhikr',JSON.stringify(data));
 }
-function loadCustom(){
-  try{
-    var data=JSON.parse(localStorage.getItem('customDhikr')||'{}');
-    Object.keys(data).forEach(function(g){
-      if(!document.getElementById(g+'-list'))return;
-      data[g].forEach(function(item){
-        var card=document.createElement('div');
-        card.className='card custom-dhikr';
-        var tg=item.tg||'1';
-        card.setAttribute('data-target',tg);
-        if(typeof item==='string'){card.innerHTML=item;}
-        else{card.innerHTML='<h3>'+item.h+'</h3><div class="text">'+item.t+'</div>';}
-        document.getElementById(g+'-list').appendChild(card);
-        initTasbihCard(card,parseInt(tg)||1);
-        addEditButtonToCard(card);
-        var del=document.createElement('div');
-        del.className='card-actions';
-        del.innerHTML='<button class="del-btn" style="width:100%" onclick="this.closest(\'.card\').remove();saveCustom()">حذف الذكر</button>';
-        card.appendChild(del);
-      });
-    });
-  }catch(e){}
-}
-
-// ===== عداد الذكر الجديد - زي المسبحة =====
-function initTasbihCard(card,target){
-  if(card.querySelector('.tasbih-count-wrap'))return;
-  var count=0, total=0, cycles=0;
-  var wrap=document.createElement('div');
-  wrap.className='tasbih-count-wrap';
-  wrap.innerHTML='<div class="tasbih-num">0</div><div class="tasbih-status">0 / '+target+'</div><div class="tasbih-total">الإجمالي: 0 | دورة: 0</div><div class="btn-row" style="margin-top:10px"><button class="done-btn">✓ اضغط هنا</button><button class="reset-btn">↺ تصفير</button></div>';
-  card.appendChild(wrap);
-  var numEl=wrap.querySelector('.tasbih-num');
-  var statusEl=wrap.querySelector('.tasbih-status');
-  var totalEl=wrap.querySelector('.tasbih-total');
-  var btn=wrap.querySelector('.done-btn');
-  function update(){numEl.textContent=count;statusEl.textContent=count+' / '+target;totalEl.textContent='الإجمالي: '+total+' | دورة: '+cycles;}
-  btn.onclick=function(){
-    count++; total++;
-    if(count>=target){
-      cycles++;
-      statusEl.textContent='✓ تم دورة '+cycles+' ✅';
-      totalEl.textContent='الإجمالي: '+total+' | دورة: '+cycles;
-      numEl.textContent=count;
-      card.classList.add('done');
-      setTimeout(function(){card.classList.remove('done'); count=0; update();},700);
-    }else{update();}
-  };
-  wrap.querySelector('.reset-btn').onclick=function(){count=0; total=0; cycles=0; card.classList.remove('done'); update();};
-  update();
-}
-
-// ===== عداد الأذكار الأصلية =====
-function initCard(card,total){
-  if(card.querySelector('.progress'))return;
+function initCard(card, total){
   var left=total;
-  var wrap=document.createElement('div');
+  var wrap=document.createElement("div");
   wrap.innerHTML='<div class="progress"><div class="progress-fill"></div></div><div class="count-txt">باقي: '+left+' / '+total+'</div><div class="btn-row"><button class="done-btn">✓ اضغط هنا</button><button class="minus-btn">−</button><button class="reset-btn">↺</button></div>';
   card.appendChild(wrap);
-  var fill=wrap.querySelector('.progress-fill');var txt=wrap.querySelector('.count-txt');var mainBtn=wrap.querySelector('.done-btn');
-  function update(){var done=total-left;fill.style.width=Math.round(done/total*100)+'%';if(left<=0){card.classList.add('done');txt.textContent='✓ تم ✅';mainBtn.textContent='✓ تم ✅';}else{card.classList.remove('done');txt.textContent='باقي: '+left+' / '+total;mainBtn.textContent='✓ اضغط هنا';}}
-  mainBtn.onclick=function(){if(left>0){left--;update();}};
-  wrap.querySelector('.minus-btn').onclick=function(){if(left<total){left++;update();}};
-  wrap.querySelector('.reset-btn').onclick=function(){left=total;update();};
-  update();
+  var fill=wrap.querySelector(".progress-fill"), txt=wrap.querySelector(".count-txt"), btn=wrap.querySelector(".done-btn");
+  function upd(){ var done=total-left; fill.style.width=Math.round(done/total*100)+"%"; if(left<=0){card.classList.add("done"); txt.textContent="✓ تم ✅"; btn.textContent="✓ تم ✅";} else {card.classList.remove("done"); txt.textContent="باقي: "+left+" / "+total; btn.textContent="✓ اضغط هنا";} }
+  btn.onclick=function(){ if(left>0){left--; upd();} };
+  wrap.querySelector(".minus-btn").onclick=function(){ if(left<total){left++; upd();} };
+  wrap.querySelector(".reset-btn").onclick=function(){ left=total; upd(); };
+  upd();
 }
-loadEditedOriginals();
-document.querySelectorAll('.card').forEach(function(card){
-  if(card.closest('#tab-sebha'))return;
-  if(card.classList.contains('custom-dhikr'))return;
-  var h=card.querySelector('h3');var total=1;
-  if(h){var mt=h.textContent.match(/\((\d+)\)/);if(mt)total=parseInt(mt[1]);}
-  initCard(card,total);
-  addEditButtonToCard(card);
-});
-loadCustom();
-
-// ===== المسبحة =====
-var counts={c1:0,c2:0,c3:0,c4:0,c5:0,c6:0,c7:0,c8:0};
+function initTasbihCard(card, target){
+  var count=0, total=0, cycles=0;
+  var wrap=document.createElement("div");
+  wrap.className="tasbih-count-wrap";
+  wrap.innerHTML='<div class="tasbih-num">0</div><div class="tasbih-status">0 / '+target+'</div><div class="tasbih-total">الإجمالي: 0 | دورة: 0</div><div class="btn-row" style="margin-top:10px"><button class="done-btn">✓ اضغط هنا</button><button class="reset-btn">↺ تصفير</button></div>';
+  card.appendChild(wrap);
+  var nEl=wrap.querySelector(".tasbih-num"), sEl=wrap.querySelector(".tasbih-status"), tEl=wrap.querySelector(".tasbih-total");
+  function upd(){ nEl.textContent=count; sEl.textContent=count+" / "+target; tEl.textContent="الإجمالي: "+total+" | دورة: "+cycles; }
+  wrap.querySelector(".done-btn").onclick=function(){ count++; total++; if(count>=target){ cycles++; sEl.textContent="✓ تم دورة "+cycles+" ✅"; tEl.textContent="الإجمالي: "+total+" | دورة: "+cycles; nEl.textContent=count; card.classList.add("done"); setTimeout(function(){card.classList.remove("done"); count=0; upd();},700);} else {upd();} };
+  wrap.querySelector(".reset-btn").onclick=function(){ count=0; total=0; cycles=0; card.classList.remove("done"); upd(); };
+  upd();
+}
+var curCard=null;
+function openEdit(card){
+  curCard=card;
+  var h=card.querySelector("h3").textContent;
+  var m=h.match(/^(.*)\s*\((\d+)\)\s*$/);
+  var title=m?m[1]:h;
+  var cnt=m?m[2]:"1";
+  var nt=prompt("عدّلي العنوان:", title);
+  if(nt===null) return;
+  var nx=prompt("عدّلي النص:", card.querySelector(".text").innerText);
+  if(nx===null) return;
+  var nc=prompt("عدّلي العدد:", cnt);
+  if(nc===null) return;
+  var nCount=parseInt(nc)||1;
+  card.querySelector("h3").textContent = nCount>1 ? nt+" ("+nCount+")" : nt;
+  card.querySelector(".text").textContent=nx;
+  var old=card.querySelector(".progress");
+  if(old) old.parentElement.remove();
+  var old2=card.querySelector(".tasbih-count-wrap");
+  if(old2) old2.remove();
+  if(card.classList.contains("custom-tasbih")){ initTasbihCard(card,nCount); }
+  else { initCard(card,nCount); }
+  saveAll();
+  alert("تم حفظ التعديل ✅");
+}
+function addDhikr(group){
+  var title=document.getElementById("title-"+group).value.trim();
+  var text=document.getElementById("text-"+group).value.trim();
+  var target=parseInt(document.getElementById("count-"+group).value)||1;
+  if(!title||!text){alert("اكتبي العنوان والنص الأول");return;}
+  var card=document.createElement("div");
+  card.className="card custom-tasbih";
+  card.setAttribute("data-title",title);
+  card.setAttribute("data-text",text);
+  card.setAttribute("data-target",target);
+  card.innerHTML="<h3>"+(target>1?title+" ("+target+")":title)+"</h3><div class='text'>"+text+"</div>";
+  document.getElementById(group+"-list").appendChild(card);
+  initTasbihCard(card,target);
+  var eb=document.createElement("button"); eb.className="edit-btn"; eb.textContent="✏️ تعديل"; eb.onclick=function(){openEdit(card);}; card.appendChild(eb);
+  var del=document.createElement("button"); del.className="edit-btn"; del.textContent="🗑️ حذف"; del.onclick=function(){card.remove(); saveAll();}; card.appendChild(del);
+  saveAll();
+  document.getElementById("title-"+group).value=""; document.getElementById("text-"+group).value="";
+  document.getElementById("form-"+group).style.display="none";
+  alert("تمت إضافة الذكر ✅");
+}
+function saveAll(){
+  try{
+    var data={};
+    ["sabah","masa","noom","salah","jamia","ruqya"].forEach(function(g){
+      var arr=[];
+      document.querySelectorAll("#"+g+"-list .custom-tasbih").forEach(function(c){ arr.push([c.getAttribute("data-title"), c.getAttribute("data-text"), c.getAttribute("data-target")]); });
+      data[g]=arr;
+    });
+    localStorage.setItem("customDhikr2", JSON.stringify(data));
+    var edited={};
+    ["sabah","masa","noom","salah","jamia","ruqya"].forEach(function(g){
+      var arr=[];
+      document.querySelectorAll("#"+g+"-list .card:not(.custom-tasbih)").forEach(function(c){ arr.push([c.querySelector("h3").textContent, c.querySelector(".text").textContent]); });
+      edited[g]=arr;
+    });
+    localStorage.setItem("editedOriginals2", JSON.stringify(edited));
+  }catch(e){}
+}
+function loadAll(){
+  try{
+    var edited=JSON.parse(localStorage.getItem("editedOriginals2")||"{}");
+    Object.keys(edited).forEach(function(g){
+      var cards=document.querySelectorAll("#"+g+"-list .card:not(.custom-tasbih)");
+      edited[g].forEach(function(it,i){ if(cards[i]){ cards[i].querySelector("h3").textContent=it[0]; cards[i].querySelector(".text").textContent=it[1]; } });
+    });
+    var custom=JSON.parse(localStorage.getItem("customDhikr2")||"{}");
+    Object.keys(custom).forEach(function(g){
+      if(!document.getElementById(g+"-list")) return;
+      custom[g].forEach(function(it){
+        var title=it[0], text=it[1], target=parseInt(it[2])||1;
+        var card=document.createElement("div"); card.className="card custom-tasbih";
+        card.setAttribute("data-title",title); card.setAttribute("data-text",text); card.setAttribute("data-target",target);
+        card.innerHTML="<h3>"+(target>1?title+" ("+target+")":title)+"</h3><div class='text'>"+text+"</div>";
+        document.getElementById(g+"-list").appendChild(card);
+        initTasbihCard(card,target);
+        var eb=document.createElement("button"); eb.className="edit-btn"; eb.textContent="✏️ تعديل"; eb.onclick=function(){openEdit(card);}; card.appendChild(eb);
+        var del=document.createElement("button"); del.className="edit-btn"; del.textContent="🗑️ حذف"; del.onclick=function(){card.remove(); saveAll();}; card.appendChild(del);
+      });
+    });
+  }catch(e){}
+}
+renderList("sabah-list", SABAH);
+renderList("masa-list", MASA);
+renderList("noom-list", NOOM);
+renderList("salah-list", SALAH);
+renderList("jamia-list", JAMIA);
+renderList("ruqya-list", RUQYA);
+loadAll();
+var counts={c1:0,c2:0,c3:0,c4:0,c5:0,c6:0};
 function addCount(id){counts[id]++;document.getElementById(id).innerText=counts[id]}
-function resetCount(id){counts[id]=0;document.getElementById(id).innerText='0'}
-function resetAllSebha(){Object.keys(counts).forEach(function(k){counts[k]=0;document.getElementById(k).innerText='0'});freeReset();alert('تم تصفير كل العدادات ✅')}
-var free=0;
-function freeInc(){free++;document.getElementById('freeCount').innerText=free}
-function freeReset(){free=0;document.getElementById('freeCount').innerText='0'}
+function resetCount(id){counts[id]=0;document.getElementById(id).innerText="0"}
 </script>
 </body>
 </html>
