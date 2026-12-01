@@ -42,6 +42,9 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 .add-form{background:#fff;border-radius:18px;padding:14px;margin:10px 0;display:none}
 .add-form button{width:100%;padding:13px;font-size:21px;border:0;border-radius:14px;background:#1E4D2B;color:#fff;font-weight:700;margin-top:6px}
 .del-btn{background:#ffdddd !important;color:#a00 !important;font-size:16px !important;padding:6px !important;margin-top:8px}
+.tasbih-num{font-size:44px;font-weight:700;color:#1E4D2B;text-align:center;margin:8px 0}
+.tasbih-status{text-align:center;font-size:20px;color:#1E4D2B;font-weight:700}
+.tasbih-total{text-align:center;font-size:18px;color:#777}
 </style>
 </head>
 <body>
@@ -91,7 +94,7 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 <div class="add-form" id="form-sabah"><input id="title-sabah" placeholder="عنوان الذكر"><textarea id="text-sabah" placeholder="نص الذكر"></textarea><input id="count-sabah" type="number" value="1" placeholder="عدد المرات"><button onclick="addDhikr('sabah')">حفظ الذكر ✅</button></div>
 </div>
 
-<!-- ===== المساء - مكتوب صح لوحده ===== -->
+<!-- ===== المساء ===== -->
 <div id="tab-masa" style="display:none">
 <div class="section-title">🌙 أذكار المساء - من حصن المسلم</div>
 <div id="masa-list">
@@ -211,7 +214,7 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 <div class="add-form" id="form-jamia"><input id="title-jamia" placeholder="عنوان الذكر"><textarea id="text-jamia" placeholder="نص الذكر"></textarea><input id="count-jamia" type="number" value="1"><button onclick="addDhikr('jamia')">حفظ الذكر ✅</button></div>
 </div>
 
-<!-- ===== الرقى الشرعية - جديد ===== -->
+<!-- ===== الرقى الشرعية ===== -->
 <div id="tab-ruqya" style="display:none">
 <div class="section-title">🛡️ الرقى الشرعية - التعوذات</div>
 <div class="note">من زاد المعاد - ابن القيم رحمه الله</div>
@@ -250,48 +253,100 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 
 <script>
 function showTab(n,b){['sabah','masa','noom','salah','jamia','ruqya','sebha'].forEach(function(t){document.getElementById('tab-'+t).style.display=t==n?'block':'none'});document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('active')});if(b)b.classList.add('active');window.scrollTo(0,0)}
+
+// ===== إضافة ذكر جديد - عداد زي المسبحة =====
 function toggleAddForm(group){var f=document.getElementById('form-'+group);f.style.display=f.style.display==='block'?'none':'block';}
+
 function addDhikr(group){
   var title=document.getElementById('title-'+group).value.trim();
   var text=document.getElementById('text-'+group).value.trim();
-  var count=parseInt(document.getElementById('count-'+group).value)||1;
+  var target=parseInt(document.getElementById('count-'+group).value)||1;
   if(!title||!text){alert('اكتبي العنوان والنص الأول');return;}
   var card=document.createElement('div');
   card.className='card custom-dhikr';
-  card.innerHTML='<h3>'+title+' ('+count+')</h3><div class="text">'+text+'</div><button class="del-btn" onclick="this.parentElement.remove();saveCustom()">حذف الذكر</button>';
+  card.setAttribute('data-target',target);
+  card.innerHTML='<h3>'+title+' ('+target+')</h3><div class="text">'+text+'</div><button class="del-btn" onclick="this.parentElement.remove();saveCustom()">حذف الذكر</button>';
   document.getElementById(group+'-list').appendChild(card);
-  initCard(card,count);
+  initTasbihCard(card,target);
   saveCustom();
   document.getElementById('title-'+group).value='';
   document.getElementById('text-'+group).value='';
   document.getElementById('form-'+group).style.display='none';
   alert('تمت إضافة الذكر ✅');
 }
+
 function saveCustom(){
   var data={};
   ['sabah','masa','noom','salah','jamia','ruqya'].forEach(function(g){
     var arr=[];
-    document.querySelectorAll('#'+g+'-list .custom-dhikr').forEach(function(c){arr.push(c.innerHTML);});
+    document.querySelectorAll('#'+g+'-list .custom-dhikr').forEach(function(c){
+      // نحفظ العنوان والنص والهدف بس من غير العداد عشان ميتكررش
+      var h=c.querySelector('h3')?c.querySelector('h3').outerHTML:'';
+      var t=c.querySelector('.text')?c.querySelector('.text').outerHTML:'';
+      var tg=c.getAttribute('data-target')||'1';
+      arr.push({h:h,t:t,tg:tg});
+    });
     data[g]=arr;
   });
   localStorage.setItem('customDhikr',JSON.stringify(data));
 }
+
 function loadCustom(){
   try{
     var data=JSON.parse(localStorage.getItem('customDhikr')||'{}');
     Object.keys(data).forEach(function(g){
       if(!document.getElementById(g+'-list'))return;
-      data[g].forEach(function(html){
+      data[g].forEach(function(item){
         var card=document.createElement('div');
         card.className='card custom-dhikr';
-        card.innerHTML=html;
+        var tg=item.tg||'1';
+        card.setAttribute('data-target',tg);
+        if(typeof item==='string'){card.innerHTML=item;}
+        else{card.innerHTML=item.h+item.t+'<button class="del-btn" onclick="this.parentElement.remove();saveCustom()">حذف الذكر</button>';}
         document.getElementById(g+'-list').appendChild(card);
-        var m=card.querySelector('h3').textContent.match(/\((\d+)\)/);
-        initCard(card,m?parseInt(m[1]):1);
+        initTasbihCard(card,parseInt(tg)||1);
       });
     });
   }catch(e){}
 }
+
+// ===== عداد الذكر الجديد - زي المسبحة =====
+function initTasbihCard(card,target){
+  if(card.querySelector('.tasbih-count-wrap'))return;
+  var count=0, total=0, cycles=0;
+  var wrap=document.createElement('div');
+  wrap.className='tasbih-count-wrap';
+  wrap.innerHTML='<div class="tasbih-num">0</div><div class="tasbih-status">0 / '+target+'</div><div class="tasbih-total">الإجمالي: 0 | دورة: 0</div><div class="btn-row" style="margin-top:10px"><button class="done-btn">✓ اضغط هنا</button><button class="reset-btn">↺ تصفير</button></div>';
+  card.appendChild(wrap);
+  var numEl=wrap.querySelector('.tasbih-num');
+  var statusEl=wrap.querySelector('.tasbih-status');
+  var totalEl=wrap.querySelector('.tasbih-total');
+  var btn=wrap.querySelector('.done-btn');
+  function update(){
+    numEl.textContent=count;
+    statusEl.textContent=count+' / '+target;
+    totalEl.textContent='الإجمالي: '+total+' | دورة: '+cycles;
+  }
+  btn.onclick=function(){
+    count++; total++;
+    if(count>=target){
+      cycles++;
+      statusEl.textContent='✓ تم دورة '+cycles+' ✅';
+      totalEl.textContent='الإجمالي: '+total+' | دورة: '+cycles;
+      numEl.textContent=count;
+      card.classList.add('done');
+      setTimeout(function(){card.classList.remove('done'); count=0; update();},700);
+    }else{
+      update();
+    }
+  };
+  wrap.querySelector('.reset-btn').onclick=function(){
+    count=0; total=0; cycles=0; card.classList.remove('done'); update();
+  };
+  update();
+}
+
+// ===== عداد الأذكار الأصلية - زي ما كان باقي =====
 function initCard(card,total){
   if(card.querySelector('.progress'))return;
   var left=total;
@@ -307,11 +362,14 @@ function initCard(card,total){
 }
 document.querySelectorAll('.card').forEach(function(card){
   if(card.closest('#tab-sebha'))return;
+  if(card.classList.contains('custom-dhikr'))return;
   var h=card.querySelector('h3');var total=1;
   if(h){var mt=h.textContent.match(/\((\d+)\)/);if(mt)total=parseInt(mt[1]);}
   initCard(card,total);
 });
 loadCustom();
+
+// ===== المسبحة =====
 var counts={c1:0,c2:0,c3:0,c4:0,c5:0,c6:0,c7:0,c8:0};
 function addCount(id){counts[id]++;document.getElementById(id).innerText=counts[id]}
 function resetCount(id){counts[id]=0;document.getElementById(id).innerText='0'}
