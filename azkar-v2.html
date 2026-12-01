@@ -21,7 +21,7 @@ body{background:#FEF6DF;margin:0;padding:12px;padding-bottom:90px}
 .progress{height:12px;background:#E8E4D0;border-radius:20px;overflow:hidden;margin:12px 0 6px}
 .progress-fill{height:100%;width:0%;background:#1E4D2B}
 .count-txt{text-align:center;font-size:20px;color:#1E4D2B;font-weight:700;margin:4px 0 8px}
-.btn-row{display:flex;gap:8px}
+.btn-row{display:flex;gap:8px;direction:rtl}
 .btn-row button{flex:1;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700}
 .done-btn{background:#1E4D2B;color:#fff;flex:2}
 .minus-btn{background:#F1EEDD;flex:.6}
@@ -40,6 +40,16 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 .tasbih-item button{width:100%;margin-top:4px;padding:12px;font-size:20px;border:0;border-radius:12px;font-weight:700}
 .btn-pink{background:#1E4D2B;color:#fff}
 .btn-gray{background:#E8E4D0}
+.edit-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:999}
+.edit-modal.open{display:flex}
+.edit-box{background:#fff;border-radius:22px 22px 0 0;padding:18px;width:100%;max-height:92vh;overflow:auto}
+.edit-box h3{text-align:center;font-size:24px;margin:0 0 10px}
+.edit-box label{display:block;text-align:right;font-size:19px;font-weight:700;color:#1E4D2B;margin:8px 4px 0}
+.edit-box textarea{min-height:150px;text-align:right;line-height:1.9}
+.edit-box button{width:100%;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700;margin-top:8px}
+.btn-save{background:#1E4D2B;color:#fff}
+.btn-cancel{background:#E8E4D0;color:#333}
+.btn-del{background:#ffdddd;color:#a00}
 </style>
 </head>
 <body>
@@ -54,22 +64,36 @@ input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14
 <button onclick="showTab('sebha',this)">📿<br>المسبحة</button>
 </div>
 
-<div id="tab-sabah"><div class="section-title">🌅 أذكار الصباح</div><button class="add-top-btn" onclick="toggleAddForm('sabah')">➕ أضف ذكر</button><div class="add-form" id="form-sabah"><input id="title-sabah" placeholder="عنوان الذكر"><textarea id="text-sabah" placeholder="نص الذكر"></textarea><input id="count-sabah" type="number" value="1"><button onclick="addDhikr('sabah')">حفظ ✅</button></div><div id="sabah-list"></div></div>
-<div id="tab-masa" style="display:none"><div class="section-title">🌙 أذكار المساء</div><button class="add-top-btn" onclick="toggleAddForm('masa')">➕ أضف ذكر</button><div class="add-form" id="form-masa"><input id="title-masa" placeholder="عنوان الذكر"><textarea id="text-masa" placeholder="نص الذكر"></textarea><input id="count-masa" type="number" value="1"><button onclick="addDhikr('masa')">حفظ ✅</button></div><div id="masa-list"></div></div>
-<div id="tab-noom" style="display:none"><div class="section-title">🛏️ أذكار النوم</div><button class="add-top-btn" onclick="toggleAddForm('noom')">➕ أضف ذكر</button><div class="add-form" id="form-noom"><input id="title-noom" placeholder="عنوان الذكر"><textarea id="text-noom" placeholder="نص الذكر"></textarea><input id="count-noom" type="number" value="1"><button onclick="addDhikr('noom')">حفظ ✅</button></div><div id="noom-list"></div></div>
-<div id="tab-salah" style="display:none"><div class="section-title">🕌 أذكار بعد الصلاة</div><button class="add-top-btn" onclick="toggleAddForm('salah')">➕ أضف ذكر</button><div class="add-form" id="form-salah"><input id="title-salah" placeholder="عنوان الذكر"><textarea id="text-salah" placeholder="نص الذكر"></textarea><input id="count-salah" type="number" value="1"><button onclick="addDhikr('salah')">حفظ ✅</button></div><div id="salah-list"></div></div>
-<div id="tab-jamia" style="display:none"><div class="section-title">🤲 أذكار جامعة</div><div style="text-align:center;font-size:18px;color:#777">من جوامع دعاء النبي ﷺ</div><button class="add-top-btn" onclick="toggleAddForm('jamia')">➕ أضف ذكر</button><div class="add-form" id="form-jamia"><input id="title-jamia" placeholder="عنوان الذكر"><textarea id="text-jamia" placeholder="نص الذكر"></textarea><input id="count-jamia" type="number" value="1"><button onclick="addDhikr('jamia')">حفظ ✅</button></div><div id="jamia-list"></div></div>
-<div id="tab-ruqya" style="display:none"><div class="section-title">🛡️ الرقى الشرعية</div><div style="text-align:center;font-size:18px;color:#777">من زاد المعاد - ابن القيم</div><button class="add-top-btn" onclick="toggleAddForm('ruqya')">➕ أضف ذكر</button><div class="add-form" id="form-ruqya"><input id="title-ruqya" placeholder="عنوان الذكر"><textarea id="text-ruqya" placeholder="نص الذكر"></textarea><input id="count-ruqya" type="number" value="1"><button onclick="addDhikr('ruqya')">حفظ ✅</button></div><div id="ruqya-list"></div></div>
+<div id="tab-sabah"><div class="section-title">🌅 أذكار الصباح</div><button class="add-top-btn" onclick="toggleAddForm('sabah')">➕ أضف ذكر</button><div class="add-form" id="form-sabah"><textarea id="text-sabah" placeholder="اكتبي نص الذكر هنا... مثال: يا ذا الجلال والإكرام"></textarea><input id="count-sabah" type="number" value="100"><button onclick="addDhikr('sabah')">حفظ ✅</button></div><div id="sabah-list"></div></div>
+<div id="tab-masa" style="display:none"><div class="section-title">🌙 أذكار المساء</div><button class="add-top-btn" onclick="toggleAddForm('masa')">➕ أضف ذكر</button><div class="add-form" id="form-masa"><textarea id="text-masa" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-masa" type="number" value="100"><button onclick="addDhikr('masa')">حفظ ✅</button></div><div id="masa-list"></div></div>
+<div id="tab-noom" style="display:none"><div class="section-title">🛏️ أذكار النوم</div><button class="add-top-btn" onclick="toggleAddForm('noom')">➕ أضف ذكر</button><div class="add-form" id="form-noom"><textarea id="text-noom" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-noom" type="number" value="100"><button onclick="addDhikr('noom')">حفظ ✅</button></div><div id="noom-list"></div></div>
+<div id="tab-salah" style="display:none"><div class="section-title">🕌 أذكار بعد الصلاة</div><button class="add-top-btn" onclick="toggleAddForm('salah')">➕ أضف ذكر</button><div class="add-form" id="form-salah"><textarea id="text-salah" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-salah" type="number" value="100"><button onclick="addDhikr('salah')">حفظ ✅</button></div><div id="salah-list"></div></div>
+<div id="tab-jamia" style="display:none"><div class="section-title">🤲 أذكار جامعة</div><div style="text-align:center;font-size:18px;color:#777">من جوامع دعاء النبي ﷺ</div><button class="add-top-btn" onclick="toggleAddForm('jamia')">➕ أضف ذكر</button><div class="add-form" id="form-jamia"><textarea id="text-jamia" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-jamia" type="number" value="100"><button onclick="addDhikr('jamia')">حفظ ✅</button></div><div id="jamia-list"></div></div>
+<div id="tab-ruqya" style="display:none"><div class="section-title">🛡️ الرقى الشرعية</div><div style="text-align:center;font-size:18px;color:#777">من زاد المعاد - ابن القيم</div><button class="add-top-btn" onclick="toggleAddForm('ruqya')">➕ أضف ذكر</button><div class="add-form" id="form-ruqya"><textarea id="text-ruqya" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-ruqya" type="number" value="100"><button onclick="addDhikr('ruqya')">حفظ ✅</button></div><div id="ruqya-list"></div></div>
 
 <div id="tab-sebha" style="display:none">
 <div class="section-title">📿 المسبحة</div>
 <div class="tasbih-grid">
-<div class="tasbih-item"><b>سُبْحَانَ اللهِ</b><div class="num" id="c1">0</div><button class="btn-pink" onclick="addCount('c1')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c1')">تصفير</button></div>
-<div class="tasbih-item"><b>الْحَمْدُ للهِ</b><div class="num" id="c2">0</div><button class="btn-pink" onclick="addCount('c2')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c2')">تصفير</button></div>
-<div class="tasbih-item"><b>اللهُ أَكْبَرُ</b><div class="num" id="c3">0</div><button class="btn-pink" onclick="addCount('c3')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c3')">تصفير</button></div>
-<div class="tasbih-item"><b>لَا إِلَهَ إِلَّا اللهُ</b><div class="num" id="c4">0</div><button class="btn-pink" onclick="addCount('c4')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c4')">تصفير</button></div>
-<div class="tasbih-item"><b>أَسْتَغْفِرُ اللهَ</b><div class="num" id="c5">0</div><button class="btn-pink" onclick="addCount('c5')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c5')">تصفير</button></div>
-<div class="tasbih-item"><b>سُبْحَانَ اللهِ وَبِحَمْدِهِ</b><div class="num" id="c6">0</div><button class="btn-pink" onclick="addCount('c6')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c6')">تصفير</button></div>
+<div class="tasbih-item"><b>سُبْحَانَ اللهِ وَالْحَمْدُ للهِ وَلَا إِلَهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ</b><div class="num" id="c1">0</div><button class="btn-pink" onclick="addCount('c1')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c1')">تصفير</button></div>
+<div class="tasbih-item"><b>سُبْحَانَ اللهِ وَبِحَمْدِهِ</b><div class="num" id="c2">0</div><button class="btn-pink" onclick="addCount('c2')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c2')">تصفير</button></div>
+<div class="tasbih-item"><b>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</b><div class="num" id="c3">0</div><button class="btn-pink" onclick="addCount('c3')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c3')">تصفير</button></div>
+<div class="tasbih-item"><b>أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ</b><div class="num" id="c4">0</div><button class="btn-pink" onclick="addCount('c4')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c4')">تصفير</button></div>
+<div class="tasbih-item"><b>لَا إِلَهَ إِلَّا اللهُ</b><div class="num" id="c5">0</div><button class="btn-pink" onclick="addCount('c5')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c5')">تصفير</button></div>
+<div class="tasbih-item"><b>اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ</b><div class="num" id="c6">0</div><button class="btn-pink" onclick="addCount('c6')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c6')">تصفير</button></div>
+</div>
+</div>
+
+<!-- نافذة التعديل: نص + عدد بس، من غير عنوان -->
+<div class="edit-modal" id="editModal">
+<div class="edit-box">
+<h3>✏️ تعديل الذكر</h3>
+<label>نص الذكر</label>
+<textarea id="editText" placeholder="نص الذكر"></textarea>
+<label>عدد المرات</label>
+<input id="editCount" type="number" value="1">
+<button class="btn-save" onclick="saveEdit()">حفظ التعديل ✅</button>
+<button class="btn-cancel" onclick="closeEdit()">إلغاء</button>
+<button class="btn-del" onclick="deleteCurrent()">🗑️ حذف الذكر ده</button>
 </div>
 </div>
 
@@ -79,31 +103,7 @@ function toggleAddForm(g){var f=document.getElementById('form-'+g);f.style.displ
 
 var SABAH=[
 ["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"من قالها حين يصبح أُجير من الجن حتى يمسي."],
-["الإخلاص والفلق والناس","قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"من قالها 3 مرات كفته من كل شيء."],
-["أصبحنا وأصبح الملك لله","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,""],
-["سيد الاستغفار","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",1,""],
-["رضيت بالله رباً","رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,""],
-["اللهم إني أصبحت أشهدك","اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",4,""],
-["اللهم ما أصبح بي من نعمة","اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,""],
-["حسبي الله","حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,""],
-["بسم الله الذي لا يضر","بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",3,""],
-["اللهم بك أصبحنا","اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",1,""],
-["أصبحنا على فطرة الإسلام","أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",1,""],
-["سبحان الله وبحمده عدد خلقه","سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",3,""],
-["اللهم عافني","اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",3,""],
-["اللهم إني أعوذ بك من الكفر والفقر","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",3,""],
-["اللهم إني أسألك العفو والعافية","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",1,""],
-["يا حي يا قيوم","يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",3,""],
-["أصبحنا وأصبح الملك لله رب العالمين","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",1,""],
-["اللهم عالم الغيب والشهادة","اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",1,""],
-["أعوذ بكلمات الله التامات","أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",3,""],
-["اللهم صل على نبينا محمد","اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",10,""],
-["اللهم إنا نعوذ بك من أن نشرك","اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ",3,""],
-["اللهم إني أعوذ بك من الهم والحزن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",3,""],
-["أستغفر الله","أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",3,""],
-["يا رب لك الحمد","يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ",3,""],
-["لا إله إلا الله","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",10,""],
-["اللهم أنت ربي عليك توكلت","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""]
+["الإخلاص والمعوذات","قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"من قالها 3 مرات كفته من كل شيء."]
 ];
 
 var NOOM=[
@@ -234,36 +234,53 @@ function initTasbihCard(card, target){
   wrap.querySelector(".reset-btn").onclick=function(){ count=0; total=0; cycles=0; card.classList.remove("done"); upd(); };
   upd();
 }
-var curCard=null;
+
+var curCard=null, curTitle="";
 function openEdit(card){
   curCard=card;
   var h=card.querySelector("h3").textContent;
   var m=h.match(/^(.*)\s*\((\d+)\)\s*$/);
-  var title=m?m[1]:h;
+  curTitle=m?m[1].trim():h;
   var cnt=m?m[2]:"1";
-  var nt=prompt("عدّلي العنوان:", title);
-  if(nt===null) return;
-  var nx=prompt("عدّلي النص:", card.querySelector(".text").innerText);
-  if(nx===null) return;
-  var nc=prompt("عدّلي العدد:", cnt);
-  if(nc===null) return;
-  var nCount=parseInt(nc)||1;
-  card.querySelector("h3").textContent = nCount>1 ? nt+" ("+nCount+")" : nt;
-  card.querySelector(".text").textContent=nx;
-  var old=card.querySelector(".progress");
-  if(old) old.parentElement.remove();
-  var old2=card.querySelector(".tasbih-count-wrap");
-  if(old2) old2.remove();
-  if(card.classList.contains("custom-tasbih")){ initTasbihCard(card,nCount); }
-  else { initCard(card,nCount); }
-  saveAll();
-  alert("تم حفظ التعديل ✅");
+  var rawText=card.querySelector(".text").innerHTML.replace(/<br\s*\/?>/gi,"\n");
+  var tmp=document.createElement("div"); tmp.innerHTML=rawText; var cleanText=tmp.textContent;
+  document.getElementById("editText").value=cleanText;
+  document.getElementById("editCount").value=cnt;
+  document.getElementById("editModal").classList.add("open");
 }
+function closeEdit(){ document.getElementById("editModal").classList.remove("open"); curCard=null; }
+function saveEdit(){
+  if(!curCard) return;
+  var nx=document.getElementById("editText").value.trim();
+  var nCount=parseInt(document.getElementById("editCount").value)||1;
+  if(!nx){ alert("اكتبي نص الذكر"); return; }
+  // العنوان بيفضل زي ما هو، بنعدل النص والعدد بس
+  curCard.querySelector("h3").textContent = nCount>1 ? curTitle+" ("+nCount+")" : curTitle;
+  curCard.querySelector(".text").textContent=nx;
+  var old=curCard.querySelector(".progress");
+  if(old) old.parentElement.remove();
+  var old2=curCard.querySelector(".tasbih-count-wrap");
+  if(old2) old2.remove();
+  if(curCard.classList.contains("custom-tasbih")){ initTasbihCard(curCard,nCount); }
+  else { initCard(curCard,nCount); }
+  saveAll();
+  closeEdit();
+}
+function deleteCurrent(){
+  if(!curCard) return;
+  if(!confirm("متأكدة تحذفي الذكر ده؟")) return;
+  curCard.remove();
+  saveAll();
+  closeEdit();
+}
+document.getElementById("editModal").addEventListener("click", function(e){ if(e.target===this) closeEdit(); });
+
 function addDhikr(group){
-  var title=document.getElementById("title-"+group).value.trim();
   var text=document.getElementById("text-"+group).value.trim();
   var target=parseInt(document.getElementById("count-"+group).value)||1;
-  if(!title||!text){alert("اكتبي العنوان والنص الأول");return;}
+  if(!text){alert("اكتبي نص الذكر الأول");return;}
+  // العنوان = أول سطر من النص نفسه، من غير خانة منفصلة
+  var title=text.split("\n")[0].slice(0,50);
   var card=document.createElement("div");
   card.className="card custom-tasbih";
   card.setAttribute("data-title",title);
@@ -275,7 +292,7 @@ function addDhikr(group){
   var eb=document.createElement("button"); eb.className="edit-btn"; eb.textContent="✏️ تعديل"; eb.onclick=function(){openEdit(card);}; card.appendChild(eb);
   var del=document.createElement("button"); del.className="edit-btn"; del.textContent="🗑️ حذف"; del.onclick=function(){card.remove(); saveAll();}; card.appendChild(del);
   saveAll();
-  document.getElementById("title-"+group).value=""; document.getElementById("text-"+group).value="";
+  document.getElementById("text-"+group).value="";
   document.getElementById("form-"+group).style.display="none";
   alert("تمت إضافة الذكر ✅");
 }
@@ -299,6 +316,11 @@ function saveAll(){
 }
 function loadAll(){
   try{
+    if(!localStorage.getItem("v3_cleaned")){
+      localStorage.removeItem("editedOriginals2");
+      localStorage.removeItem("customDhikr2");
+      localStorage.setItem("v3_cleaned","1");
+    }
     var edited=JSON.parse(localStorage.getItem("editedOriginals2")||"{}");
     Object.keys(edited).forEach(function(g){
       var cards=document.querySelectorAll("#"+g+"-list .card:not(.custom-tasbih)");
