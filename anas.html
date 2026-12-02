@@ -3,67 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لعبة أنس - Wer ist das?</title>
+<title>لعبة أنس الصعبة - Hangman</title>
 <style>
-body{font-family:Arial;background:#FFF3CD;text-align:center;padding:15px;margin:0}
-h1{color:#2b6cb0;font-size:28px}
-.card{background:white;border-radius:20px;padding:20px;max-width:480px;margin:15px auto;box-shadow:0 4px 15px #0002;min-height:250px}
-.person{font-size:80px}
-.btn{display:block;width:100%;padding:14px;margin:10px 0;border:2px solid #BEE3F8;border-radius:12px;background:#EBF8FF;font-size:20px;cursor:pointer}
-.btn:active{background:#90CDF4}
+body{font-family:Arial;background:#FFF3CD;text-align:center;padding:12px;margin:0}
+h1{color:#2b6cb0;font-size:26px}
+.card{background:white;border-radius:20px;padding:18px;max-width:500px;margin:12px auto;box-shadow:0 4px 15px #0002;min-height:300px}
+.person{font-size:70px}
+.btn{display:block;width:100%;padding:13px;margin:8px 0;border:2px solid #BEE3F8;border-radius:12px;background:#EBF8FF;font-size:20px;cursor:pointer}
 .ok{background:#C6F6D5!important}
 .no{background:#FED7D7!important}
 #score{font-size:22px;font-weight:bold;color:#2F855A}
-.small{color:#718096;font-size:15px}
-.next{padding:14px 30px;border-radius:12px;border:0;background:#2b6cb0;color:white;font-size:20px;margin-top:10px}
+.small{color:#718096;font-size:14px}
+.next{padding:14px 30px;border-radius:12px;border:0;background:#2b6cb0;color:white;font-size:20px}
+.hangman{font-family:monospace;font-size:22px;line-height:1.2;background:#F7FAFC;border-radius:12px;padding:10px;white-space:pre}
+.word{font-size:32px;letter-spacing:8px;font-weight:bold;margin:15px 0}
+.letters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.letter{width:42px;height:42px;border-radius:10px;border:0;background:#2b6cb0;color:white;font-size:20px}
+.letter:disabled{background:#CBD5E0}
+.hint{background:#FEFCBF;padding:10px;border-radius:10px;font-size:17px}
 </style>
 </head>
 <body>
-<h1>🎮 Wer ist das? من هذا؟</h1>
-<p>لعبة أنس - وصف الشخص بالألماني 🇩🇪</p>
-<div id="score">⭐ النقاط: 0</div>
-<div class="card" id="game"><p>جاري التحميل...</p></div>
+<h1>🎮 Wer ist das? لعبة أنس الصعبة</h1>
+<p>المرحلة 1: اختيارات - المرحلة 2: هانج مان 😈</p>
+<div id="score">⭐ النقاط: 0 | ❤️ المحاولات: 6</div>
+<div class="card" id="game"></div>
 <button class="next" onclick="nextQ()">التالي ▶️ Weiter</button>
 
 <script>
-var score = 0;
-var step = 0;
-var levels = [
-  {q:"من هو الطويل؟ Wer ist groß?", p:"🧍‍♂️", a:["Er ist groß. - هو طويل","Er ist klein. - هو قصير","Sie ist klein. - هي قصيرة"], c:0},
-  {q:"من هي الصغيرة؟ Wer ist klein?", p:"👧", a:["Sie ist groß. - هي طويلة","Sie ist klein. - هي قصيرة","Er ist groß. - هو طويل"], c:1},
-  {q:"الرجل السعيد؟ Der fröhliche Mann", p:"😄👨", a:["Er ist traurig. - هو حزين","Er ist fröhlich. - هو سعيد","Er ist müde. - هو تعبان"], c:1},
-  {q:"البنت شعرها طويل", p:"👩", a:["Sie hat lange Haare. - عندها شعر طويل","Sie hat kurze Haare. - عندها شعر قصير","Er hat lange Haare. - عنده شعر طويل"], c:0},
-  {q:"أكمل: Der Mann ist ...", p:"👴", a:["alt - كبير في السن","jung - صغير في السن","klein - قصير"], c:0}
+var score=0, step=0, phase=1;
+var quiz=[
+ {q:"من هو الطويل؟ Wer ist groß?",p:"🧍‍♂️",a:["Er ist groß. - هو طويل","Er ist klein. - هو قصير","Sie ist klein. - هي قصيرة"],c:0},
+ {q:"الرجل السعيد؟",p:"😄👨",a:["Er ist traurig. - حزين","Er ist fröhlich. - سعيد","Er ist müde. - تعبان"],c:1},
+ {q:"البنت شعرها أشقر؟",p:"👱‍♀️",a:["Sie hat schwarze Haare.","Sie hat blonde Haare. - شعر أشقر","Er hat blonde Haare."],c:1},
+ {q:"أكمل: Der Mann ist ...",p:"👴",a:["alt - كبير","jung - صغير","klein - قصير"],c:0}
+];
+// كلمات الهانج مان: الكلمة - الجملة - التلميح بالعربي
+var hang=[
+ {word:"GROSS", sentence:"Er ist _____ .", hint:"👨 عكس كلمة قصير - هو ...", emoji:"🧍‍♂️"},
+ {word:"KLEIN", sentence:"Sie ist _____ .", hint:"👧 البنت ... صغيرة", emoji:"👧"},
+ {word:"BLOND", sentence:"Sie hat _____ Haare.", hint:"👱‍♀️ لون الشعر أصفر - أشقر", emoji:"👱‍♀️"},
+ {word:"BRAUN", sentence:"Er hat _____ Augen.", hint:"👀 لون العينين بني", emoji:"👀"},
+ {word:"FROEHLICH", sentence:"Er ist _____ .", hint:"😄 يعني سعيد ومبسوط", emoji:"😄"}
+];
+var hIndex=0, guessed=[], wrong=0;
+var stages=[
+"  +---+\n  |   |\n      |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n      |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n  |   |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|   |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n=========",
+"  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n=========",
+"  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n========= 💀"
 ];
 
-function render(){
-  var l = levels[step];
-  var h = '<div class="person">'+l.p+'</div><h2>'+l.q+'</h2>';
-  for(var i=0;i<l.a.length;i++){
-    h += '<button class="btn" onclick="check(this,'+i+')">'+l.a[i]+'</button>';
-  }
-  h += '<p class="small">السؤال '+(step+1)+' من '+levels.length+'</p>';
-  document.getElementById("game").innerHTML = h;
+function renderQuiz(){
+  var l=quiz[step];
+  var h='<div class="person">'+l.p+'</div><h2>'+l.q+'</h2>';
+  for(var i=0;i<l.a.length;i++) h+='<button class="btn" onclick="checkQuiz(this,'+i+')">'+l.a[i]+'</button>';
+  h+='<p class="small">المرحلة 1 - السؤال '+(step+1)+' من '+quiz.length+'</p>';
+  document.getElementById("game").innerHTML=h;
 }
-function check(btn,i){
-  var l = levels[step];
-  if(i===l.c){
-    btn.className = "btn ok";
-    score += 10;
-    document.getElementById("score").innerHTML = "⭐ النقاط: "+score+" - Bravo! 🎉";
-    try{var u=new SpeechSynthesisUtterance(l.a[i]); u.lang='de-DE'; speechSynthesis.speak(u);}catch(e){}
+function checkQuiz(btn,i){
+  if(i===quiz[step].c){btn.className="btn ok";score+=10;updateScore("Bravo! 🎉");}
+  else{btn.className="btn no";updateScore("حاول تاني!");}
+}
+function updateScore(msg){
+  document.getElementById("score").innerHTML="⭐ النقاط: "+score+" | ❤️ المحاولات: "+(6-wrong)+" - "+msg;
+}
+function renderHang(){
+  var cur=hang[hIndex];
+  var display="";
+  for(var i=0;i<cur.word.length;i++){
+    var ch=cur.word[i];
+    display += (guessed.indexOf(ch)>=0 ? ch : "_")+" ";
+  }
+  var letters="ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß";
+  var btns="";
+  for(var j=0;j<letters.length;j++){
+    var L=letters[j];
+    var dis = guessed.indexOf(L)>=0 ? "disabled" : "";
+    btns+='<button class="letter" '+dis+' onclick="guessLetter(\''+L+'\')">'+L+'</button>';
+  }
+  document.getElementById("game").innerHTML=
+  '<h2>😈 مرحلة الهانج مان - '+ (hIndex+1) +' من '+hang.length+'</h2>'+
+  '<div class="person">'+cur.emoji+'</div>'+
+  '<div class="hangman">'+stages[wrong]+'</div>'+
+  '<div class="hint">'+cur.hint+'</div>'+
+  '<p style="font-size:22px"><b>'+cur.sentence+'</b></p>'+
+  '<div class="word">'+display+'</div>'+
+  '<div class="letters">'+btns+'</div>'+
+  '<p class="small">خمن حرف من الكلمة! كل غلطة = خط في الهانج مان</p>';
+  updateScore("خمن!");
+}
+function guessLetter(L){
+  var cur=hang[hIndex];
+  // تحويل ß و الفروق البسيطة
+  var word=cur.word;
+  guessed.push(L);
+  if(word.indexOf(L)<0){
+    wrong++;
+    if(wrong>=6){
+      document.getElementById("game").innerHTML='<h2>💀 خسرت المرة دي!</h2><p>الكلمة كانت: <b>'+word+'</b></p><p>'+cur.sentence.replace("_____",word)+'</p><p>دوس التالي عشان تكمل</p>';
+      updateScore("الكلمة كانت "+word);
+      return;
+    }
   } else {
-    btn.className = "btn no";
-    document.getElementById("score").innerHTML = "⭐ النقاط: "+score+" - حاول تاني!";
-  }
-}
-function nextQ(){
-  step++;
-  if(step>=levels.length){
-    document.getElementById("game").innerHTML = '<h2>🎉 Super, Anas!</h2><p style="font-size:60px">🏆</p><p>خلصت اللعبة! نقاطك: '+score+'</p><p><b>كلمات النهاردة:</b><br>groß = طويل<br>klein = قصير<br>fröhlich = سعيد<br>lange Haare = شعر طويل<br>alt = كبير / jung = صغير</p><button class="btn" onclick="location.reload()">العب تاني 🔄</button>';
-  } else { render(); }
-}
-render();
-</script>
-</body>
-</html>
+    score+=5;
+    // هل
