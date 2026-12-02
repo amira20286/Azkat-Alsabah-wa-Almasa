@@ -1,71 +1,69 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spiel: Wer ist das? - لعبة أنس</title>
+<title>لعبة أنس - Wer ist das?</title>
 <style>
-  body{font-family:Arial,sans-serif;background:#FFF3CD;text-align:center;padding:15px;direction:rtl}
-  h1{color:#2b6cb0}
-  .card{background:white;border-radius:20px;padding:20px;max-width:480px;margin:auto;box-shadow:0 4px 15px #0002}
-  .person{font-size:90px;margin:10px}
-  .btn{display:block;width:100%;padding:12px;margin:8px 0;border:0;border-radius:12px;background:#EBF8FF;font-size:18px;cursor:pointer}
-  .btn:hover{background:#BEE3F8}
-  .correct{background:#C6F6D5!important}
-  .wrong{background:#FED7D7!important}
-  #score{font-size:20px;font-weight:bold;color:#2F855A}
-  .arabic{color:#718096;font-size:14px}
-  input{padding:10px;width:80%;border-radius:10px;border:2px solid #ddd;font-size:18px;text-align:center}
+body{font-family:Arial;background:#FFF3CD;text-align:center;padding:15px;margin:0}
+h1{color:#2b6cb0;font-size:28px}
+.card{background:white;border-radius:20px;padding:20px;max-width:480px;margin:15px auto;box-shadow:0 4px 15px #0002;min-height:250px}
+.person{font-size:80px}
+.btn{display:block;width:100%;padding:14px;margin:10px 0;border:2px solid #BEE3F8;border-radius:12px;background:#EBF8FF;font-size:20px;cursor:pointer}
+.btn:active{background:#90CDF4}
+.ok{background:#C6F6D5!important}
+.no{background:#FED7D7!important}
+#score{font-size:22px;font-weight:bold;color:#2F855A}
+.small{color:#718096;font-size:15px}
+.next{padding:14px 30px;border-radius:12px;border:0;background:#2b6cb0;color:white;font-size:20px;margin-top:10px}
 </style>
 </head>
 <body>
 <h1>🎮 Wer ist das? من هذا؟</h1>
 <p>لعبة أنس - وصف الشخص بالألماني 🇩🇪</p>
 <div id="score">⭐ النقاط: 0</div>
-<br>
-<div class="card" id="game"></div>
-<button onclick="next()" style="padding:12px 25px;border-radius:12px;border:0;background:#2b6cb0;color:white;font-size:18px;margin-top:15px">التالي ▶️ Weiter</button>
+<div class="card" id="game"><p>جاري التحميل...</p></div>
+<button class="next" onclick="nextQ()">التالي ▶️ Weiter</button>
 
 <script>
-let score = 0;
-let step = 0;
+var score = 0;
+var step = 0;
+var levels = [
+  {q:"من هو الطويل؟ Wer ist groß?", p:"🧍‍♂️", a:["Er ist groß. - هو طويل","Er ist klein. - هو قصير","Sie ist klein. - هي قصيرة"], c:0},
+  {q:"من هي الصغيرة؟ Wer ist klein?", p:"👧", a:["Sie ist groß. - هي طويلة","Sie ist klein. - هي قصيرة","Er ist groß. - هو طويل"], c:1},
+  {q:"الرجل السعيد؟ Der fröhliche Mann", p:"😄👨", a:["Er ist traurig. - هو حزين","Er ist fröhlich. - هو سعيد","Er ist müde. - هو تعبان"], c:1},
+  {q:"البنت شعرها طويل", p:"👩", a:["Sie hat lange Haare. - عندها شعر طويل","Sie hat kurze Haare. - عندها شعر قصير","Er hat lange Haare. - عنده شعر طويل"], c:0},
+  {q:"أكمل: Der Mann ist ...", p:"👴", a:["alt - كبير في السن","jung - صغير في السن","klein - قصير"], c:0}
+];
 
-const levels = [
-  {
-    q: "من هو الطويل؟ Wer ist groß?",
-    person: "🧍‍♂️🧍‍♀️",
-    options: [
-      { text: "Er ist groß.", ar: "هو طويل", ok: true },
-      { text: "Er ist klein.", ar: "هو قصير", ok: false },
-      { text: "Sie ist klein.", ar: "هي قصيرة", ok: false },
-    ]
-  },
-  {
-    q: "من هي الصغيرة؟ Wer ist klein?",
-    person: "👧",
-    options: [
-      { text: "Sie ist groß.", ar: "هي طويلة", ok: false },
-      { text: "Sie ist klein.", ar: "هي قصيرة", ok: true },
-      { text: "Er ist groß.", ar: "هو طويل", ok: false },
-    ]
-  },
-  {
-    q: "كيف نصف الرجل السعيد؟",
-    person: "😄👨",
-    options: [
-      { text: "Er ist traurig.", ar: "هو حزين", ok: false },
-      { text: "Er ist fröhlich.", ar: "هو سعيد / فرحان", ok: true },
-      { text: "Er ist müde.", ar: "هو تعبان", ok: false },
-    ]
-  },
-  {
-    q: "البنت شعرها طويل. كيف نقولها؟",
-    person: "👩‍🦰",
-    options: [
-      { text: "Sie hat lange Haare.", ar: "عندها شعر طويل", ok: true },
-      { text: "Sie hat kurze Haare.", ar: "عندها شعر قصير", ok: false },
-      { text: "Er hat lange Haare.", ar: "عنده شعر طويل", ok: false },
-    ]
-  },
-  {
-    q: "أكمل: Der
+function render(){
+  var l = levels[step];
+  var h = '<div class="person">'+l.p+'</div><h2>'+l.q+'</h2>';
+  for(var i=0;i<l.a.length;i++){
+    h += '<button class="btn" onclick="check(this,'+i+')">'+l.a[i]+'</button>';
+  }
+  h += '<p class="small">السؤال '+(step+1)+' من '+levels.length+'</p>';
+  document.getElementById("game").innerHTML = h;
+}
+function check(btn,i){
+  var l = levels[step];
+  if(i===l.c){
+    btn.className = "btn ok";
+    score += 10;
+    document.getElementById("score").innerHTML = "⭐ النقاط: "+score+" - Bravo! 🎉";
+    try{var u=new SpeechSynthesisUtterance(l.a[i]); u.lang='de-DE'; speechSynthesis.speak(u);}catch(e){}
+  } else {
+    btn.className = "btn no";
+    document.getElementById("score").innerHTML = "⭐ النقاط: "+score+" - حاول تاني!";
+  }
+}
+function nextQ(){
+  step++;
+  if(step>=levels.length){
+    document.getElementById("game").innerHTML = '<h2>🎉 Super, Anas!</h2><p style="font-size:60px">🏆</p><p>خلصت اللعبة! نقاطك: '+score+'</p><p><b>كلمات النهاردة:</b><br>groß = طويل<br>klein = قصير<br>fröhlich = سعيد<br>lange Haare = شعر طويل<br>alt = كبير / jung = صغير</p><button class="btn" onclick="location.reload()">العب تاني 🔄</button>';
+  } else { render(); }
+}
+render();
+</script>
+</body>
+</html>
