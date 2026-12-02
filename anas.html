@@ -7,17 +7,14 @@
 <style>
 body{font-family:Arial;background:#FFF3CD;text-align:center;padding:12px}
 h1{color:#2b6cb0;font-size:26px}
-.card{background:white;border-radius:20px;padding:18px;max-width:500px;margin:12px auto;box-shadow:0 4px 15px #0002}
+.card{background:white;border-radius:20px;padding:18px;max-width:500px;margin:12px auto}
 .person{font-size:70px}
 .btn{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #BEE3F8;border-radius:12px;background:#EBF8FF;font-size:20px;cursor:pointer}
-.ok{background:#C6F6D5!important}
-.no{background:#FED7D7!important}
 #score{font-size:22px;font-weight:bold;color:#2F855A}
 .next{padding:14px 30px;border-radius:12px;border:0;background:#2b6cb0;color:white;font-size:20px;margin-top:10px}
 .hang{font-family:monospace;font-size:20px;background:#F7FAFC;border-radius:12px;padding:10px;white-space:pre;line-height:1.3}
 .word{font-size:32px;letter-spacing:6px;font-weight:bold;margin:12px 0}
 .letter{width:44px;height:44px;border-radius:10px;border:0;background:#2b6cb0;color:white;font-size:19px;margin:3px}
-.letter:disabled{background:#CBD5E0}
 .hint{background:#FEFCBF;padding:10px;border-radius:10px}
 </style>
 </head>
@@ -25,23 +22,12 @@ h1{color:#2b6cb0;font-size:26px}
 <h1>🎮 Wer ist das? لعبة أنس الصعبة</h1>
 <p>المرحلة 1: اختيارات - المرحلة 2: هانج مان 😈</p>
 <div id="score">⭐ النقاط: 0 | ❤️ المحاولات: 6</div>
-
-<div class="card" id="game">
-  <!-- السؤال الأول مكتوب هنا عشان يظهر حتى لو الجافا وقفت -->
-  <div id="q1">
-    <div class="person">🧍</div>
-    <h2>من هو الطويل؟ Wer ist groß?</h2>
-    <button class="btn" onclick="ans(this,1)">Er ist groß. - هو طويل</button>
-    <button class="btn" onclick="ans(this,0)">Er ist klein. - هو قصير</button>
-    <button class="btn" onclick="ans(this,0)">Sie ist klein. - هي قصيرة</button>
-    <p>المرحلة 1 - السؤال 1 من 4</p>
-  </div>
-</div>
+<div class="card" id="game"></div>
 <button class="next" onclick="nextQ()">التالي ▶️ Weiter</button>
-
 <script>
 var score=0, step=0, phase=1;
 var quiz=[
+ {q:"من هو الطويل؟ Wer ist groß?",p:"🧍",a:["Er ist groß. - هو طويل","Er ist klein. - هو قصير","Sie ist klein. - هي قصيرة"],c:0},
  {q:"الرجل السعيد؟",p:"😄",a:["Er ist traurig. - حزين","Er ist fröhlich. - سعيد","Er ist müde. - تعبان"],c:1},
  {q:"البنت شعرها أشقر؟",p:"👱‍♀️",a:["Sie hat schwarze Haare.","Sie hat blonde Haare. - شعر أشقر","Er hat blonde Haare."],c:1},
  {q:"أكمل: Der Mann ist ...",p:"👴",a:["alt - كبير","jung - صغير","klein - قصير"],c:0}
@@ -54,4 +40,5 @@ var hang=[
  {word:"FROEHLICH", s:"Er ist _____ .", h:"يعني سعيد ومبسوط", e:"😄"}
 ];
 var hIndex=0, guessed=[], wrong=0;
-var stages=["  +---+\n  |   |\n      |\n      |\n      |\n=========","  +---+\n  |   |\n  O   |\n      |\n      |\n=========","  +---+\n  |   |\n  O   |\n  |   |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|   |\n      |\n=========","  +---+\
+var stages=["  +---+\n  |   |\n      |\n      |\n      |\n=========","  +---+\n  |   |\n  O   |\n      |\n      |\n=========","  +---+\n  |   |\n  O   |\n  |   |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|   |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n=========","  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n========= "];
+function setScore(t){document.getElementById("score").innerHTML="⭐ النقاط: "+score+" | ❤️ المحاولات: "+(6-wrong
