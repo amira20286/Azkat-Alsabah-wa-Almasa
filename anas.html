@@ -3,42 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لعبة أنس - Hangman</title>
+<title>لعبة أنس</title>
 <style>
 body{font-family:Arial;background:#FFF3CD;text-align:center;padding:12px}
-h1{color:#2b6cb0;font-size:26px}
-.card{background:white;border-radius:20px;padding:18px;max-width:500px;margin:12px auto}
-.person{font-size:70px}
+.card{background:white;border-radius:20px;padding:18px;max-width:500px;margin:12px auto;min-height:200px}
 .btn{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid #BEE3F8;border-radius:12px;background:#EBF8FF;font-size:20px;cursor:pointer}
 #score{font-size:22px;font-weight:bold;color:#2F855A}
 .next{padding:14px 30px;border-radius:12px;border:0;background:#2b6cb0;color:white;font-size:20px;margin-top:10px}
-.hang{font-family:monospace;font-size:20px;background:#F7FAFC;border-radius:12px;padding:10px;white-space:pre;line-height:1.3}
-.word{font-size:32px;letter-spacing:6px;font-weight:bold;margin:12px 0}
+.q{display:none}.q.active{display:block}
+.hang{font-family:monospace;font-size:20px;background:#F7FAFC;border-radius:12px;padding:10px;white-space:pre}
+.word{font-size:32px;letter-spacing:6px;font-weight:bold}
 .letter{width:44px;height:44px;border-radius:10px;border:0;background:#2b6cb0;color:white;font-size:19px;margin:3px}
-.hint{background:#FEFCBF;padding:10px;border-radius:10px}
 </style>
 </head>
 <body>
 <h1>🎮 Wer ist das? لعبة أنس الصعبة</h1>
-<p>المرحلة 1: اختيارات - المرحلة 2: هانج مان 😈</p>
-<div id="score">⭐ النقاط: 0 | ❤️ المحاولات: 6</div>
-<div class="card" id="game"></div>
+<div id="score">⭐ النقاط: <span id="pts">0</span></div>
+
+<div class="card">
+  <!-- السؤال 1 ظاهر من الأول -->
+  <div class="q active" id="q0">
+    <div style="font-size:70px">🧍</div>
+    <h2>من هو الطويل؟ Wer ist groß?</h2>
+    <button class="btn" onclick="good(this)">Er ist groß. - هو طويل</button>
+    <button class="btn" onclick="bad(this)">Er ist klein. - هو قصير</button>
+    <button class="btn" onclick="bad(this)">Sie ist klein. - هي قصيرة</button>
+  </div>
+  <div class="q" id="q1">
+    <div style="font-size:70px">😄</div>
+    <h2>الرجل السعيد؟</h2>
+    <button class="btn" onclick="bad(this)">Er ist traurig. - حزين</button>
+    <button class="btn" onclick="good(this)">Er ist fröhlich. - سعيد</button>
+    <button class="btn" onclick="bad(this)">Er ist müde. - تعبان</button>
+  </div>
+  <div class="q" id="q2">
+    <div style="font-size:70px">👧</div>
+    <h2>البنت شعرها أشقر؟</h2>
+    <button class="btn" onclick="bad(this)">Sie hat schwarze Haare.</button>
+    <button class="btn" onclick="good(this)">Sie hat blonde Haare. - شعر أشقر</button>
+    <button class="btn" onclick="bad(this)">Er hat blonde Haare.</button>
+  </div>
+  <div class="q" id="q3">
+    <div style="font-size:70px">👴</div>
+    <h2>أكمل: Der Mann ist ...</h2>
+    <button class="btn" onclick="good(this)">alt - كبير</button>
+    <button class="btn" onclick="bad(this)">jung - صغير</button>
+    <button class="btn" onclick="bad(this)">klein - قصير</button>
+  </div>
+  <!-- هانج مان 1 -->
+  <div class="q" id="q4">
+    <h2>😈 هانج مان 1 من 3</h2>
+    <div style="font-size:60px">🧍</div>
+    <div class="hang" id="hangDraw">  +---+
+  |   |
+      |
+      |
+      |
+=========</div>
+    <p>عكس قصير - هو ...</p>
+    <p><b>Er ist _____ .</b></p>
+    <div class="word" id="word1">_ _ _ _ _</div>
+    <div id="letters1"></div>
+    <p>خمن حرف! كل غلطة = خط</p>
+  </div>
+  <div class="q" id="q5">
+    <h2>🏆 خلصت يا بطل!</h2>
+    <p style="font-size:60px">🎉</p>
+    <p>نقاطك: <span id="finalPts">0</span></p>
+    <p>GROSS طويل - KLEIN قصير<br>BLOND أشقر - FROEHLICH سعيد</p>
+    <button class="btn" onclick="location.reload()">العب تاني 🔄</button>
+  </div>
+</div>
 <button class="next" onclick="nextQ()">التالي ▶️ Weiter</button>
+
 <script>
-var score=0, step=0, phase=1;
-var quiz=[
- {q:"من هو الطويل؟ Wer ist groß?",p:"🧍",a:["Er ist groß. - هو طويل","Er ist klein. - هو قصير","Sie ist klein. - هي قصيرة"],c:0},
- {q:"الرجل السعيد؟",p:"😄",a:["Er ist traurig. - حزين","Er ist fröhlich. - سعيد","Er ist müde. - تعبان"],c:1},
- {q:"البنت شعرها أشقر؟",p:"👱‍♀️",a:["Sie hat schwarze Haare.","Sie hat blonde Haare. - شعر أشقر","Er hat blonde Haare."],c:1},
- {q:"أكمل: Der Mann ist ...",p:"👴",a:["alt - كبير","jung - صغير","klein - قصير"],c:0}
-];
-var hang=[
- {word:"GROSS", s:"Er ist _____ .", h:"عكس قصير - هو ...", e:"🧍"},
- {word:"KLEIN", s:"Sie ist _____ .", h:"البنت ... صغيرة", e:"👧"},
- {word:"BLOND", s:"Sie hat _____ Haare.", h:"لون الشعر أصفر - أشقر", e:"👱‍♀️"},
- {word:"BRAUN", s:"Er hat _____ Augen.", h:"لون العينين بني", e:"👀"},
- {word:"FROEHLICH", s:"Er ist _____ .", h:"يعني سعيد ومبسوط", e:"😄"}
-];
-var hIndex=0, guessed=[], wrong=0;
+var pts=0, cur=0, wrong=0;
+var word="GROSS", guessed=[];
 var stages=["  +---+\n  |   |\n      |\n      |\n      |\n=========","  +---+\n  |   |\n  O   |\n      |\n      |\n=========","  +---+\n  |   |\n  O   |\n  |   |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|   |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n=========","  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n=========","  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n========= "];
-function setScore(t){document.getElementById("score").innerHTML="⭐ النقاط: "+score+" | ❤️ المحاولات: "+(6-wrong
+function good(el){el.style.background="#C6F6D5";pts+=10;document.getElementById("pts").innerText=pts;}
+function bad(el){el.style.background="#FED7D7";}
+function nextQ(){
+  document.getElementById("q"+cur).classList.remove("active");
+  cur++;
+  if(cur>5) cur=5;
+  document.getElementById("q"+cur).classList.add("active");
+  if(cur==4) buildLetters();
+  if(cur==5) document.getElementById("finalPts").innerText=pts;
+}
+function buildLetters(){
+  var box=document.getElementById("letters1"); if(box.innerHTML!="") return;
+  var letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for(var i=0;i<letters.length;i++){
+    var b=document.createElement("button"); b.className="letter"; b.innerText=letters[i];
+    b.onclick=(function(L){return function(){guessLetter(this,L);};})(letters[i]);
+    box.appendChild(b);
+  }
+}
+function guessLetter(btn,L){
+  btn.disabled=true; btn.style.background="#CBD5E0";
+  if(word.indexOf(L)<0){wrong++; if(wrong>6) wrong=6; document.getElementById("hangDraw").innerText=stages[wrong];
+    if(wrong>=6){document.getElementById("word1").innerText="GROSS - خسرت!"; return;}
+  } else {
+    guessed.push(L); pts+=5; document.getElementById("pts").innerText=pts;
+    var d=""; for(var i=0;i<word.length;i++){d+=(guessed.indexOf(word[i])>=0?word[i]:"_")+" ";}
+    document.getElementById("word1").innerText=d;
+    var done=true; for(var j=0;j<word.length;j++) if(guessed.indexOf(word[j])<0) done=false;
+    if(done){pts+=20; document.getElementById("pts").innerText=pts; document.getElementById("word1").innerText="GROSS - Bravo! 🎉";}
+  }
+}
+</script>
+</body>
+</html>
