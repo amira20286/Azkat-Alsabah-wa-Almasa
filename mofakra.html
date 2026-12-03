@@ -2,92 +2,109 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مفكرتي 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفكرتي الأسبوعية</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#FFF7ED;margin:0;padding:12px}
-h1{text-align:center;color:#9B2C2C;font-size:24px;margin:8px}
-.sub{text-align:center;color:#718096;font-size:14px;margin:0}
-.top{max-width:700px;margin:12px auto;text-align:center}
-.top button{padding:10px 16px;border:0;border-radius:12px;background:#9B2C2C;color:white;font-size:15px;margin:4px}
-#weekTitle{display:block;margin:8px 0;font-size:18px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:700px;margin:auto}
-.day{background:white;border-radius:14px;padding:8px;min-height:100px;cursor:pointer;border:2px solid #FED7D7;position:relative;text-align:center}
-.day.today{border-color:#9B2C2C;background:#FFF5F5}.day.active{border-color:#2B6CB0;background:#EBF8FF;transform:scale(1.03)}
-.count{position:absolute;top:5px;left:5px;background:#DD6B20;color:white;font-size:11px;padding:2px 7px;border-radius:20px}
-.card{background:white;border-radius:20px;padding:16px;max-width:700px;margin:14px auto;box-shadow:0 4px 15px #0001}
-input[type=text]{width:100%;padding:13px;border:2px solid #FED7D7;border-radius:12px;font-size:17px}
-.add{width:100%;padding:13px;border:0;border-radius:12px;background:#2B6CB0;color:white;font-size:18px;margin-top:8px}
-.task{display:flex;align-items:center;gap:10px;padding:11px;border-bottom:1px solid #FED7D7;font-size:17px}
-.task.done{opacity:.5;text-decoration:line-through}.task input{width:22px;height:22px;flex-shrink:0}
-.del{margin-right:auto;border:0;background:none;font-size:20px;color:#E53E3E}
-.progress{height:12px;background:#EDF2F7;border-radius:20px;overflow:hidden;margin:10px 0}
-#fill{height:100%;background:#48BB78;width:0%;transition:.4s}
-.note{width:100%;min-height:70px;border:2px solid #FEFCBF;border-radius:12px;padding:10px;font-size:16px;background:#FFFFF0}
-.halaqa{background:#EBF8FF;border:1px solid #BEE3F8;border-radius:12px;padding:10px;margin:6px 0;font-size:15px}
-.halaqa a{color:#2B6CB0;font-weight:bold}
-@media(max-width:600px){.week{gap:4px}.day{min-height:85px;padding:5px}.day b{font-size:12px}}
+body{background:#fdf6ec;font-family:Tahoma;text-align:center;margin:0;padding:15px}
+h1{color:#8b1e1e}
+.card{background:#fff;border-radius:20px;padding:15px;max-width:500px;margin:auto;box-shadow:0 2px 10px #0001}
+button{border:none;border-radius:12px;padding:12px;cursor:pointer;font-family:Tahoma}
+.red{background:#9b2226;color:#fff;margin:5px}
+.blue{background:#1d6fb8;color:#fff;width:100%;font-size:18px;margin-top:10px}
+.pink{background:#ffd6d6;color:#333;margin-top:10px}
+input,textarea{width:100%;border:1.5px solid #f2c9c9;border-radius:12px;padding:12px;font-family:Tahoma;box-sizing:border-box}
+textarea{background:#fffde7;border-color:#f5e6a0}
+.day{padding:10px 8px;border-radius:12px;background:#eee;cursor:pointer;min-width:52px}
+.day.active{background:#9b2226;color:#fff}
+.days{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.task{display:flex;gap:8px;align-items:center;background:#f9f9f9;padding:10px;border-radius:12px;margin:6px 0;text-align:right}
+.task.done{opacity:.6;text-decoration:line-through}
+.bar{height:12px;background:#eee;border-radius:20px;overflow:hidden;direction:ltr}
+.fill{height:100%;background:#4caf50;width:0%}
 </style>
 </head>
 <body>
-<h1>📔 مفكرتي الأسبوعية</h1>
-<p class="sub">خاصة بيا أنا بس 🤍</p>
-<div class="top">
-<button onclick="changeWeek(-1)">◀ الأسبوع اللي فات</button>
-<button onclick="changeWeek(1)">الأسبوع الجاي ▶</button>
-<b id="weekTitle"></b>
+<h1>📒 مفكرتي الأسبوعية</h1>
+<p>🤍 خاصة بيا بس</p>
+
+<div id="loginBox" class="card" style="margin-bottom:12px">
+<input id="email" placeholder="الإيميل">
+<input id="pass" type="password" placeholder="كلمة السر" style="margin-top:8px">
+<button class="blue" onclick="login()">دخول / إنشاء حساب بالإيميل</button>
+<p id="loginMsg" style="font-size:13px"></p>
 </div>
-<div class="week" id="week"></div>
+
 <div class="card">
-<h2 id="dayTitle">اختاري يوم 👆</h2>
-<div class="progress"><div id="fill"></div></div>
-<p id="progTxt"></p>
-<div id="halaqat"></div>
-<input type="text" id="newTask" placeholder="اكتبي مهمة جديدة...">
-<button class="add" onclick="addTask()">+ أضيفي المهمة</button>
-<div id="tasks"></div>
-<p><b>📝 ملاحظات اليوم:</b></p>
-<textarea class="note" id="note" placeholder="اكتبي هنا..." oninput="saveNote()"></textarea>
-<br><br><button onclick="clearDay()" style="border:0;background:#FED7D7;padding:10px 16px;border-radius:10px">🗑️ امسحي مهام اليوم</button>
+<div>
+<button class="red" onclick="changeWeek(-1)">◀ الأسبوع اللي فات</button>
+<button class="red" onclick="changeWeek(1)">الأسبوع الجاي ▶</button>
 </div>
+<h2 id="weekTitle"></h2>
+<div class="days" id="days"></div>
+<h3>👆 اختاري يوم</h3>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p id="progressText"></p>
+<div id="tasks"></div>
+<input id="newTask" placeholder="اكتبي المهمة الجديدة...">
+<button class="blue" onclick="addTask()">+ أضيفي المهمة</button>
+<h3>📝 ملاحظات اليوم:</h3>
+<textarea id="note" rows="3" placeholder="اكتبي هنا..." oninput="saveNote()"></textarea>
+<button class="pink" onclick="clearDay()">🗑️ امسحي مهام اليوم</button>
+</div>
+
 <script>
-var weekOffset=0, selected=null, curDayIdx=0;
-var HALAQAT={
-0:[{t:"تصحيح التلاوة + كتاب التبيان",time:"8:30 صباحاً"},{t:"كتاب ولله الأسماء الحسنى",time:"1:00 ظهراً"}],
-1:[{t:"فقه الأسماء الحسنى",time:"10:00 صباحاً"},{t:"تفسير السعدي",time:"1:00 ظهراً"}],
-2:[{t:"فقه الأسماء الحسنى",time:"10:00 صباحاً"}],
-3:[{t:"موسوعة التاريخ الإسلامي",time:"8:30 صباحاً"}],
-4:[{t:"حفظ وتفسير سورة الأحقاف",time:"8:30 صباحاً"}],
-5:[{t:"شرح أسماء الله الحسنى للفتيات",time:"7:00 مساءً بتوقيت ألمانيا"}],
-6:[{t:"مختصر الشمائل المحمدية",time:"9:30 صباحاً"}]
-};
-function getMonday(d){d=new Date(d);var day=d.getDay();var diff=d.getDate()-day+(day==0?-6:1);return new Date(d.setDate(diff));}
-function fmt(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-function load(){return JSON.parse(localStorage.getItem("mofakra")||"{}");}
-function save(data){localStorage.setItem("mofakra",JSON.stringify(data));}
-function renderWeek(){
-var monday=getMonday(new Date());monday.setDate(monday.getDate()+weekOffset*7);
-var names=["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
-var data=load();
-document.getElementById("weekTitle").innerText="أسبوع "+monday.getDate()+" / "+(monday.getMonth()+1);
-var html="";
-for(var i=0;i<7;i++){var d=new Date(monday);d.setDate(monday.getDate()+i);var key=fmt(d);var dayData=data[key]||{tasks:[]};
-var isToday=fmt(d)==fmt(new Date());var isActive=key==selected;
-html+='<div class="day '+(isToday?"today ":"")+(isActive?"active":"")+'" onclick="selectDay(\''+key+'\','+d.getDate()+',\''+names[i]+'\','+i+')">'+(dayData.tasks.length?'<span class="count">'+dayData.tasks.length+'</span>':"")+'<b>'+names[i]+'</b><br>'<small dir="ltr">'+d.getDate()+' / '+(d.getMonth()+1)+'</small>'+(isToday?'<br><small>📍 النهاردة</small>':"")+'</div>';}
-document.getElementById("week").innerHTML=html;
-if(!selected){var today=new Date();var idx=today.getDay()==0?6:today.getDay()-1;selectDay(fmt(today),today.getDate(),names[idx],idx);} else renderTasks();
+// التخزين المحلي + جاهز للربط بالإيميل
+let weekOffset=0;
+let selectedDate = new Date();
+selectedDate.setHours(0,0,0,0);
+let data = JSON.parse(localStorage.getItem('mofakra')||'{}');
+
+function getMonday(d){
+  let x=new Date(d); let day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); x.setHours(0,0,0,0); return x;
 }
-function selectDay(key,num,name,idx){selected=key;curDayIdx=idx;document.getElementById("dayTitle").innerText="📅 "+name+" - "+num;renderWeek();renderTasks();showHalaqat();}
-function showHalaqat(){var list=HALAQAT[curDayIdx]||[];var h="";if(list.length){h="<b>🕌 حلقات النهاردة:</b>";list.forEach(function(x){h+='<div class="halaqa">🕌 '+x.t+'<br>⏰ '+x.time+'<br><a href="https://meet.google.com/yov-jsoh-wmy" target="_blank">ادخلي الحلقة من هنا ↗</a></div>';});}document.getElementById("halaqat").innerHTML=h;}
-function renderTasks(){var data=load();var dayData=data[selected]||{tasks:[],note:""};document.getElementById("note").value=dayData.note||"";var html="";var done=0;dayData.tasks.forEach(function(t,i){if(t.done)done++;html+='<div class="task '+(t.done?"done":"")+'"><input type="checkbox" '+(t.done?"checked":"")+' onchange="toggleTask('+i+')"><span>'+t.text+'</span><button class="del" onclick="delTask('+i+')">✕</button></div>';});document.getElementById("tasks").innerHTML=html||"<p style='color:#A0AEC0'>مفيش مهام لسه</p>";var total=dayData.tasks.length;var pct=total?Math.round(done/total*100):0;document.getElementById("fill").style.width=pct+"%";document.getElementById("progTxt").innerText=total?("خلصتي "+done+" من "+total+" - "+pct+"% 🎉"):"لسه مفيش مهام";}
-function addTask(){var v=document.getElementById("newTask").value.trim();if(!v)return;var data=load();if(!data[selected])data[selected]={tasks:[],note:""};data[selected].tasks.push({text:v,done:false});save(data);document.getElementById("newTask").value="";renderWeek();renderTasks();}
-function toggleTask(i){var data=load();data[selected].tasks[i].done=!data[selected].tasks[i].done;save(data);renderWeek();renderTasks();}
-function delTask(i){var data=load();data[selected].tasks.splice(i,1);save(data);renderWeek();renderTasks();}
-function saveNote(){var data=load();if(!data[selected])data[selected]={tasks:[],note:""};data[selected].note=document.getElementById("note").value;save(data);}
-function clearDay(){if(!confirm("امسح مهام اليوم؟"))return;var data=load();delete data[selected];save(data);renderWeek();renderTasks();}
-function changeWeek(n){weekOffset+=n;renderWeek();}
-document.getElementById("newTask").addEventListener("keypress",function(e){if(e.key=="Enter")addTask();});
-renderWeek();
+function key(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+
+function render(){
+  let base=new Date(); base.setDate(base.getDate()+weekOffset*7);
+  let monday=getMonday(base);
+  document.getElementById('weekTitle').innerText='أسبوع '+monday.getDate()+'.'+(monday.getMonth()+1);
+  let names=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
+  let html='';
+  for(let i=0;i<7;i++){
+    let d=new Date(monday); d.setDate(d.getDate()+i);
+    let active = key(d)===key(selectedDate) ? 'active':'';
+    html+='<div class="day '+active+'" onclick="selectDay('+d.getTime()+')"><div>'+names[i]+'</div><div dir="ltr" style="white-space:nowrap">'+d.getDate()+'.'+(d.getMonth()+1)+'</div></div>';
+  }
+  document.getElementById('days').innerHTML=html;
+  let k=key(selectedDate);
+  let list=data[k]?.tasks||[];
+  let done=list.filter(t=>t.done).length;
+  let total=list.length;
+  let pct= total? Math.round(done/total*100):0;
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('progressText').innerText= total? 'خلصتي '+done+' من '+total+' - '+pct+'%' : 'لسه مفيش مهام اليوم';
+  document.getElementById('tasks').innerHTML=list.map((t,i)=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><span style="flex:1">'+t.text+'</span><span onclick="delTask('+i+')">❌</span></div>').join('');
+  document.getElementById('note').value=data[k]?.note||'';
+}
+function selectDay(ts){ selectedDate=new Date(ts); render(); }
+function changeWeek(n){ weekOffset+=n; render(); }
+function save(){ localStorage.setItem('mofakra',JSON.stringify(data)); render(); }
+function addTask(){
+  let v=document.getElementById('newTask').value.trim(); if(!v) return;
+  let k=key(selectedDate); if(!data[k]) data[k]={tasks:[],note:''};
+  data[k].tasks.push({text:v,done:false}); document.getElementById('newTask').value=''; save();
+}
+function toggleTask(i){ let k=key(selectedDate); data[k].tasks[i].done=!data[k].tasks[i].done; save(); }
+function delTask(i){ let k=key(selectedDate); data[k].tasks.splice(i,1); save(); }
+function saveNote(){ let k=key(selectedDate); if(!data[k]) data[k]={tasks:[],note:''}; data[k].note=document.getElementById('note').value; localStorage.setItem('mofakra',JSON.stringify(data)); }
+function clearDay(){ let k=key(selectedDate); data[k]={tasks:[],note:''}; save(); }
+function login(){
+  let e=document.getElementById('email').value;
+  if(!e || !e.includes('@')){ document.getElementById('loginMsg').innerText='اكتبي إيميل صحيح'; return; }
+  localStorage.setItem('mofakra_email',e);
+  document.getElementById('loginMsg').innerText='تمام يا '+e+' 🤍 تقدمك هيتحفظ على موبايلك ده، وهنربطه بالكلاود في الخطوة الجاية';
+}
+render();
 </script>
 </body>
 </html>
