@@ -73,7 +73,7 @@ document.getElementById("weekTitle").innerText="أسبوع "+monday.getDate()+" 
 var html="";
 for(var i=0;i<7;i++){var d=new Date(monday);d.setDate(monday.getDate()+i);var key=fmt(d);var dayData=data[key]||{tasks:[]};
 var isToday=fmt(d)==fmt(new Date());var isActive=key==selected;
-html+='<div class="day '+(isToday?"today ":"")+(isActive?"active":"")+'" onclick="selectDay(\''+key+'\','+d.getDate()+',\''+names[i]+'\','+i+')">'+(dayData.tasks.length?'<span class="count">'+dayData.tasks.length+'</span>':"")+'<b>'+names[i]+'</b><br><small>'+d.getDate()+' / '+(d.getMonth()+1)+'</small>'+(isToday?'<br><small>📍 النهاردة</small>':"")+'</div>';}
+html+='<div class="day '+(isToday?"today ":"")+(isActive?"active":"")+'" onclick="selectDay(\''+key+'\','+d.getDate()+',\''+names[i]+'\','+i+')">'+(dayData.tasks.length?'<span class="count">'+dayData.tasks.length+'</span>':"")+'<b>'+names[i]+'</b><br>'<small dir="ltr">'+d.getDate()+' / '+(d.getMonth()+1)+'</small>'+(isToday?'<br><small>📍 النهاردة</small>':"")+'</div>';}
 document.getElementById("week").innerHTML=html;
 if(!selected){var today=new Date();var idx=today.getDay()==0?6:today.getDay()-1;selectDay(fmt(today),today.getDate(),names[idx],idx);} else renderTasks();
 }
