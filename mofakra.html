@@ -2,103 +2,155 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مفكرتي الأسبوعية 🌸</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma;background:#fff7f0;padding:14px}
-.top{text-align:center}
-.top h1{color:#b03a5a;margin:5px 0;font-size:26px}
-.top p{color:#888;margin:0 0 12px}
-.card{background:#fff;border-radius:28px;padding:18px;max-width:520px;margin:auto;box-shadow:0 8px 25px #f3d1d1}
-.nav{display:flex;gap:8px}
-.nav button{flex:1;background:#fff0f3;border:1.5px solid #ffd6de;color:#b03a5a;padding:12px;border-radius:16px;font-family:Tahoma;font-weight:bold}
-.week{color:#b03a5a;margin:14px 0 8px}
-.days{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
-.day{min-width:56px;padding:10px 6px;border-radius:18px;background:#fdf0f2;text-align:center;cursor:pointer;border:2px solid transparent}
-.day b{display:block;font-size:13px;color:#666}
-.day span{font-size:14px;font-weight:bold;color:#333}
-.day.active{background:#b03a5a;border-color:#b03a5a}
-.day.active b,.day.active span{color:#fff}
-.hint{text-align:center;color:#999;font-size:13px}
-.bar{height:14px;background:#fde8ec;border-radius:20px;overflow:hidden;direction:ltr;margin-top:6px}
-.fill{height:100%;background:linear-gradient(90deg,#ff9a9e,#f6416c);width:0%;transition:.4s}
-.ptext{text-align:center;font-size:13px;color:#777}
-.task{display:flex;gap:10px;align-items:center;background:#fff8f8;border:1.5px solid #ffe2e6;padding:12px;border-radius:18px;margin:8px 0}
-.task.done{opacity:.55;text-decoration:line-through}
-.task input{width:22px;height:22px;accent-color:#e75480}
-.task span{flex:1;text-align:right;font-size:15px}
-.del{cursor:pointer}
-.addbox{display:flex;gap:8px;margin-top:12px}
-.addbox input{flex:1;border:1.5px solid #ffd6de;border-radius:16px;padding:13px;font-family:Tahoma;background:#fffafb}
-.addbtn{background:#e75480;color:#fff;border:none;border-radius:16px;padding:0 20px;font-size:22px}
-.noteTitle{color:#b03a5a;margin-top:18px}
-textarea{width:100%;border:1.5px solid #ffe9a8;background:#fffbe6;border-radius:18px;padding:12px;font-family:Tahoma;min-height:70px}
-.clear{width:100%;margin-top:12px;background:#fff0f0;border:1.5px solid #ffd6de;color:#b03a5a;padding:12px;border-radius:16px;font-family:Tahoma}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#fff5f0;margin:0;padding:15px;color:#333}
+h1{text-align:center;color:#b3375e;font-size:28px;margin:10px 0 5px}
+.sub{text-align:center;color:#888;margin-bottom:15px}
+.card{background:#fff;border-radius:25px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.nav{display:flex;gap:10px;margin-bottom:15px}
+.nav button{flex:1;background:#ffe6ec;border:1px solid #ffc7d1;color:#b3375e;padding:12px;border-radius:18px;font-size:15px;font-weight:bold;cursor:pointer}
+.week-title{text-align:center;color:#b3375e;font-size:24px;font-weight:bold;margin:10px 0}
+.days{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+.day{background:#fff3ef;border-radius:20px;padding:12px 16px;text-align:center;cursor:pointer;min-width:85px;border:2px solid transparent}
+.day.active{background:#b3375e;color:#fff}
+.day b{display:block;font-size:16px}
+.hint{text-align:center;color:#999;font-size:13px;margin:10px 0}
+.progress-bg{background:#ffe6ec;height:16px;border-radius:20px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#4caf50,#2e7d32);height:100%;width:0%;transition:.4s}
+.progress-text{text-align:center;margin:10px 0;font-weight:bold}
+.add-box{display:flex;gap:8px;margin:15px 0}
+.add-box input{flex:1;padding:12px;border-radius:15px;border:1px solid #ffd0da;outline:none;font-size:15px}
+.add-box button{background:#b3375e;color:#fff;border:none;padding:0 18px;border-radius:15px;font-size:18px;cursor:pointer}
+.actions{display:flex;gap:8px;margin-bottom:10px}
+.actions button{flex:1;padding:11px;border-radius:14px;border:1px solid #ffc7d1;background:#fff;color:#b3375e;font-weight:bold;cursor:pointer}
+.task{display:flex;flex-direction:column;gap:8px;background:#fffaf8;border:2px solid #ffe6ec;padding:12px;border-radius:18px;margin-bottom:12px}
+.task.done{background:#e8f5e9!important;border-color:#4caf50!important}
+.task.failed{background:#ffebee!important;border-color:#ef5350!important}
+.task-top{display:flex;align-items:center;gap:10px}
+.task-top span{flex:1;font-size:16px;font-weight:500}
+.task.done .task-top span{text-decoration:line-through;color:#2e7d32}
+.task.failed .task-top span{color:#c62828}
+.check{width:28px;height:28px;accent-color:#4caf50;cursor:pointer}
+.fail-btn{border:none;background:#fff;border:2px solid #ef9a9a;color:#c62828;width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;font-weight:bold}
+.del{border:none;background:none;font-size:18px;cursor:pointer;color:#ccc}
+.task-bottom{display:flex;align-items:center;gap:8px}
+.task-bottom label{font-size:13px;color:#888;white-space:nowrap}
+.task-bottom input[type=range]{flex:1;accent-color:#4caf50}
+.pct{font-weight:bold;font-size:14px;min-width:45px;text-align:center;background:#fff;padding:4px 8px;border-radius:10px;border:1px solid #eee}
+.note-box{width:100%;padding:10px 12px;border-radius:12px;border:1px dashed #ffb3c1;background:#fffdfd;font-size:14px;outline:none;resize:vertical;min-height:44px;font-family:inherit}
+.note-box:focus{border-style:solid;border-color:#f06292}
+.note-label{font-size:13px;color:#b3375e;font-weight:bold}
+.empty{text-align:center;color:#aaa;padding:20px}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>🌸 مفكرتي الأسبوعية</h1>
-<p>🤍 خاصة بيا بس .. يوم بيوم</p>
-</div>
-
+<h1>مفكرتي الأسبوعية 🌸</h1>
+<div class="sub">خاصة بيا بس .. يوم بيوم 🤍</div>
 <div class="card">
 <div class="nav">
 <button onclick="changeWeek(-1)">◀ الأسبوع اللي فات</button>
 <button onclick="changeWeek(1)">الأسبوع الجاي ▶</button>
 </div>
-
-<h2 class="week" id="weekTitle"></h2>
+<div class="week-title" id="weekTitle"></div>
 <div class="days" id="days"></div>
-<p class="hint">👆 اختاري يوم</p>
-
-<div class="bar"><div class="fill" id="fill"></div></div>
-<p class="ptext" id="progressText"></p>
-
-<div id="tasks"></div>
-
-<div class="addbox">
-<input id="newTask" placeholder="✍️ اكتبي المهمة الجديدة...">
-<button class="addbtn" onclick="addTask()">+</button>
+<div class="hint">👆 اختاري يوم</div>
+<div class="progress-bg"><div class="progress-fill" id="fill"></div></div>
+<div class="progress-text" id="progText"></div>
+<div class="actions">
+<button onclick="repeatToday()">🔁 تكرار مهام اليوم لبكرة</button>
+<button onclick="repeatToWeek()">📅 تكرار لكل الأسبوع</button>
 </div>
-
-<h3 class="noteTitle">📝 ملاحظات اليوم:</h3>
-<textarea id="note" placeholder="اكتبي هنا أي حاجة حابة تفتكريها..." oninput="saveNote()"></textarea>
-
-<button class="clear" onclick="clearDay()">🗑️ امسحي مهام اليوم</button>
+<div class="add-box">
+<input id="newTask" placeholder="اكتبي مهمة جديدة ...">
+<button onclick="addTask()">+</button>
+</div>
+<div id="list"></div>
 </div>
 
 <script>
-let weekOffset=0;
-let selectedDate=new Date(); selectedDate.setHours(0,0,0,0);
-let data=JSON.parse(localStorage.getItem('mofakra')||'{}');
-function getMonday(d){let x=new Date(d);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(0,0,0,0);return x}
-function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function render(){
-let base=new Date();base.setDate(base.getDate()+weekOffset*7);
-let monday=getMonday(base);
-document.getElementById('weekTitle').innerText='📅 أسبوع '+monday.getDate()+'.'+(monday.getMonth()+1);
-let names=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
-let html='';
-for(let i=0;i<7;i++){let d=new Date(monday);d.setDate(d.getDate()+i);let act=key(d)===key(selectedDate)?'active':'';html+='<div class="day '+act+'" onclick="selectDay('+d.getTime()+')"><b>'+names[i]+'</b><span dir="ltr">'+d.getDate()+'.'+(d.getMonth()+1)+'</span></div>'}
-document.getElementById('days').innerHTML=html;
-let k=key(selectedDate);let list=data[k]?.tasks||[];
-let done=list.filter(t=>t.done).length;let total=list.length;
-let pct=total?Math.round(done/total*100):0;
-document.getElementById('fill').style.width=pct+'%';
-document.getElementById('progressText').innerText=total?'خلصتي '+done+' من '+total+' - '+pct+'% 💪':'لسه مفيش مهام اليوم، ابدأي بأول واحدة 🌸';
-document.getElementById('tasks').innerHTML=list.map((t,i)=>'<div class="task '+(t.done?'done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><span>'+t.text+'</span><span class="del" onclick="delTask('+i+')">❌</span></div>').join('');
-document.getElementById('note').value=data[k]?.note||'';
+let currentMonday = getMonday(new Date());
+let selectedDate = toKey(new Date());
+function toKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function getMonday(d){d=new Date(d);let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);d.setHours(0,0,0,0);return d}
+function getTasks(){return JSON.parse(localStorage.getItem('myTasks3')||'{}')}
+function saveTasks(t){localStorage.setItem('myTasks3',JSON.stringify(t))}
+function changeWeek(n){currentMonday.setDate(currentMonday.getDate()+(n*7));render()}
+function selectDay(key){selectedDate=key;render()}
+function addTask(){
+  let inp=document.getElementById('newTask');let v=inp.value.trim();if(!v)return;
+  let all=getTasks();if(!all[selectedDate])all[selectedDate]=[];
+  all[selectedDate].push({text:v,status:'pending',pct:0,note:''});saveTasks(all);inp.value='';render();
 }
-function selectDay(ts){selectedDate=new Date(ts);render()}
-function changeWeek(n){weekOffset+=n;render()}
-function save(){localStorage.setItem('mofakra',JSON.stringify(data));render()}
-function addTask(){let v=document.getElementById('newTask').value.trim();if(!v)return;let k=key(selectedDate);if(!data[k])data[k]={tasks:[],note:''};data[k].tasks.push({text:v,done:false});document.getElementById('newTask').value='';save()}
-function toggleTask(i){let k=key(selectedDate);data[k].tasks[i].done=!data[k].tasks[i].done;save()}
-function delTask(i){let k=key(selectedDate);data[k].tasks.splice(i,1);save()}
-function saveNote(){let k=key(selectedDate);if(!data[k])data[k]={tasks:[],note:''};data[k].note=document.getElementById('note').value;localStorage.setItem('mofakra',JSON.stringify(data))}
-function clearDay(){let k=key(selectedDate);data[k]={tasks:[],note:''};save()}
+function setStatus(i,s){
+  let all=getTasks();all[selectedDate][i].status=s;
+  if(s==='done') all[selectedDate][i].pct=100;
+  if(s==='failed') all[selectedDate][i].pct=0;
+  saveTasks(all);render();
+}
+function setPct(i,val){
+  let all=getTasks();val=parseInt(val);
+  all[selectedDate][i].pct=val;
+  if(val===100) all[selectedDate][i].status='done';
+  else if(val===0 && all[selectedDate][i].status==='done') all[selectedDate][i].status='pending';
+  saveTasks(all);render();
+}
+function saveNote(i,val){
+  let all=getTasks();all[selectedDate][i].note=val;saveTasks(all);
+}
+function deleteTask(i){let all=getTasks();all[selectedDate].splice(i,1);saveTasks(all);render()}
+function repeatToday(){
+  let all=getTasks();let todayTasks=all[selectedDate]||[];if(!todayTasks.length){alert('مفيش مهام النهاردة');return}
+  let tomorrow=new Date(selectedDate);tomorrow.setDate(tomorrow.getDate()+1);let k=toKey(tomorrow);
+  if(!all[k])all[k]=[];
+  todayTasks.forEach(t=>{all[k].push({text:t.text,status:'pending',pct:0,note:''})});
+  saveTasks(all);alert('اتكررت لبكرة ✅');render();
+}
+function repeatToWeek(){
+  let all=getTasks();let todayTasks=all[selectedDate]||[];if(!todayTasks.length){alert('مفيش مهام');return}
+  for(let i=1;i<7;i++){let d=new Date(selectedDate);d.setDate(d.getDate()+i);let k=toKey(d);if(!all[k])all[k]=[];todayTasks.forEach(t=>{all[k].push({text:t.text,status:'pending',pct:0,note:''})})}
+  saveTasks(all);alert('اتكررت لكل الأسبوع ✅');render();
+}
+function render(){
+  let daysEl=document.getElementById('days');daysEl.innerHTML='';
+  let names=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
+  for(let i=0;i<7;i++){let d=new Date(currentMonday);d.setDate(d.getDate()+i);let k=toKey(d);
+    let div=document.createElement('div');div.className='day'+(k===selectedDate?' active':'');
+    div.innerHTML=names[i]+'<b>'+d.getDate()+'.'+(d.getMonth()+1)+'</b>';div.onclick=()=>selectDay(k);daysEl.appendChild(div);
+  }
+  document.getElementById('weekTitle').innerText='أسبوع '+currentMonday.getDate()+'.'+(currentMonday.getMonth()+1);
+  let all=getTasks();let tasks=all[selectedDate]||[];
+  let list=document.getElementById('list');list.innerHTML='';
+  if(!tasks.length)list.innerHTML='<div class="empty">لسه مفيش مهام .. اكتبي أول مهمة فوق 🤍</div>';
+  tasks.forEach((t,i)=>{
+    let div=document.createElement('div');div.className='task '+t.status;
+    div.innerHTML=`
+    <div class="task-top">
+      <input type="checkbox" class="check" ${t.status==='done'?'checked':''} onchange="setStatus(${i}, this.checked?'done':'pending')">
+      <span>${t.text}</span>
+      <button class="fail-btn" onclick="setStatus(${i},'${t.status==='failed'?'pending':'failed'}')" title="ما اتعملش">✕</button>
+      <button class="del" onclick="deleteTask(${i})">🗑️</button>
+    </div>
+    <div class="task-bottom">
+      <label>مقدار الإنجاز:</label>
+      <input type="range" min="0" max="100" step="5" value="${t.pct||0}" onchange="setPct(${i}, this.value)">
+      <span class="pct">${t.pct||0}%</span>
+    </div>
+    <div>
+      <div class="note-label">✍️ وصلت لفين؟ عملت إيه في المهمة؟</div>
+      <textarea class="note-box" placeholder="مثال: خلصت نص الدرس، وقفت عند صفحة 20..." oninput="saveNote(${i}, this.value)">${t.note||''}</textarea>
+    </div>`;
+    list.appendChild(div);
+  });
+  let total=tasks.length;
+  let avg=total?Math.round(tasks.reduce((s,t)=>s+(t.pct||0),0)/total):0;
+  let done=tasks.filter(t=>t.status==='done').length;
+  document.getElementById('fill').style.width=avg+'%';
+  document.getElementById('progText').innerText=`💪 إنجاز اليوم: ${avg}% | خلصتي ${done} من ${total}`;
+}
+document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 render();
 </script>
 </body>
