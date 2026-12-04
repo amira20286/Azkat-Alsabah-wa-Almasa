@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واحاتي 🌴</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#fef9f0;margin:0;padding:12px;color:#333}
+h1{text-align:center;color:#2e6b34;font-size:26px;margin:8px 0 2px}
+.sub{text-align:center;color:#888;font-size:14px;margin-bottom:12px}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.oases{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.oases button{padding:10px 12px;border-radius:16px;border:1px solid #d7e8d0;background:#f1f8ef;color:#2e6b34;font-weight:bold;cursor:pointer;font-size:13px}
+.oases button.active{background:#2e6b34;color:#fff}
+.progress-bg{background:#eaf5e8;height:14px;border-radius:20px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#4caf50,#2e7d32);height:100%;width:0%;transition:.4s}
+.progress-text{text-align:center;margin:8px 0;font-weight:bold;font-size:14px}
+.task{background:#fffaf2;border:2px solid #f0e6d0;padding:11px;border-radius:16px;margin-bottom:10px}
+.task.done{background:#e8f5e9!important;border-color:#4caf50!important}
+.task.failed{background:#ffebee!important;border-color:#ef5350!important}
+.task-top{display:flex;gap:8px;align-items:center}
+.task-top span{flex:1;font-weight:500}
+.check{width:24px;height:24px;accent-color:#4caf50}
+.fail{border:2px solid #ef9a9a;color:#c62828;background:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:bold}
+.del{border:none;background:none;color:#ccc;font-size:16px;cursor:pointer}
+.note-box{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px dashed #d4b96a;background:#fffdf8;font-size:13px;min-height:40px;outline:none;resize:vertical}
+.note-label{font-size:12px;color:#8a6d1a;font-weight:bold;margin-top:6px}
+.add-box{display:flex;gap:6px;margin:12px 0}
+.add-box input{flex:1;padding:11px;border-radius:13px;border:1px solid #e0d9c0;outline:none}
+.add-box button{background:#2e6b34;color:#fff;border:none;padding:0 16px;border-radius:13px;font-size:18px}
+.lib{margin-top:16px;background:#f7f3e8;border-radius:18px;padding:13px}
+.lib h3{margin:0 0 8px;color:#2e6b34}
+.lib a{display:block;background:#fff;padding:10px;border-radius:12px;margin-bottom:7px;text-decoration:none;color:#333;border:1px solid #eee;font-size:14px}
+.lib input{width:100%;padding:10px;border-radius:11px;border:1px solid #ddd;margin-bottom:6px}
+.lib button{background:#b8860b;color:#fff;border:none;padding:10px 14px;border-radius:11px;font-weight:bold;width:100%}
+.small{font-size:12px;color:#888;text-align:center;margin-top:6px}
+.cal{width:100%;background:#fff3e0;border:1px solid #ffcc80;color:#7a4a00;padding:10px;border-radius:12px;font-weight:bold;margin-top:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>واحاتي 🌴</h1>
+<div class="sub">يومك كله واحات .. اختاري واحتك وامشي فيها 🤍</div>
+<div class="card">
+<div class="oases" id="oases"></div>
+<div class="progress-bg"><div class="progress-fill" id="fill"></div></div>
+<div class="progress-text" id="prog"></div>
+<div class="add-box"><input id="newTask" placeholder="أضيفي مهمة جديدة في الواحة دي ..."><button onclick="addTask()">+</button></div>
+<div id="list"></div>
+<div class="lib">
+<h3>📚 مكتبتي</h3>
+<a href="https://quran.com" target="_blank">📖 افتحي المصحف - Quran.com</a>
+<a href="https://sunnah.com" target="_blank">📚 كتب الحديث - Sunnah.com</a>
+<a href="https://www.hisnmuslim.com" target="_blank">🤲 حصن المسلم - أدعية</a>
+<a href="https://quranicaudio.com" target="_blank">🎧 صوتيات قرآن</a>
+<div id="myLinks"></div>
+<input id="linkTitle" placeholder="اسم الصوتية / الدرس ... مثلا: شرح أسماء الله الحسنى">
+<input id="linkUrl" placeholder="حطي الرابط هنا ...">
+<button onclick="addLink()">+ حفظ الرابط في مكتبتي</button>
+<div class="small">الروابط بتتحفظ عندك في الموبايل</div>
+</div>
+<button class="cal" onclick="addToCal()">📅 أضيفي حلقة اليوم للكالندر للتذكير</button>
+</div>
+<script>
+const OASES={
+"العبادة 🕌":["صلاة الفجر في وقتها","صلاة الظهر في وقتها","صلاة العصر في وقتها","صلاة المغرب في وقتها","صلاة العشاء في وقتها","السنن الرواتب - 12 ركعة (2 قبل الفجر، 4 قبل الظهر و 2 بعده، 2 بعد المغرب، 2 بعد العشاء)","صلاة الضحى","قيام الليل","الوتر"],
+"الدعاء 🤲":["الدعاء للوالدين","الدعاء للنفس","الدعاء للمسلمين جميعا","الدعاء للمستضعفين","الدعاء بعز الإسلام"],
+"الذكر 🌿":["أذكار الصباح","أذكار المساء","أذكار النوم","الذكر المطلق - استغفار وتسبيح"],
+"القرآن 📖":["ختمة التلاوة - ورد اليوم","ختمة الصلاة","الحفظ - ورد اليوم","المراجعة","التدبر - آية اليوم","الاستماع"],
+"الحديث 📚":["حفظ حديث جديد","مراجعة الحديث","الاستماع لدواوين السنة"],
+"الدروس 🎧":["شرح أسماء الله الحسنى","تفسير","شرح حديث","رقائق"],
+"الحلقات 👩‍🏫":["حلقة اليوم - اكتبي ميعادها تحت","تحضير الحلقة","مراجعة بعد الحلقة"],
+"الأولاد 👧👦":["تحفيظ قرآن للأولاد","تحفيظ حديث","تعليم سيرة النبي ﷺ","جلسة حوارية معهم","لعب معهم"],
+"البيت 🏠":["ترتيب يومي","ترتيب عميق"],
+"النفس 💆‍♀️":["ماسك الوجه","ماسك الشعر","الاهتمام بالنظافة الشخصية","العناية بالقدمين"],
+"صلة الرحم 🤍":["الوالدين - اتصال / زيارة","الأخوة","بقية الأقارب"]
+};
+let current="العبادة 🕌";
+let selDate=toKey(new Date());
+function toKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function getData(){return JSON.parse(localStorage.getItem('waha_v1')||'{}')}
+function saveData(d){localStorage.setItem('waha_v1',JSON.stringify(d))}
+function getLinks(){return JSON.parse(localStorage.getItem('waha_links')||'[]')}
+function saveLinks(l){localStorage.setItem('waha_links',JSON.stringify(l))}
+function addTask(){
+let inp=document.getElementById('newTask');let v=inp.value.trim();if(!v)return;
+let all=getData();let k=selDate+'|'+current;if(!all[k])all[k]=[];
+all[k].push({text:v,status:'pending',note:''});saveData(all);inp.value='';render();
+}
+function setStatus(o,i,s){let all=getData();let k=selDate+'|'+o;all[k][i].status=s;saveData(all);render()}
+function saveNote(o,i,val){let all=getData();let k=selDate+'|'+o;all[k][i].note=val;saveData(all)}
+function delTask(o,i){let all=getData();let k=selDate+'|'+o;all[k].splice(i,1);saveData(all);render()}
+function addLink(){let t=document.getElementById('linkTitle').value.trim();let u=document.getElementById('linkUrl').value.trim();if(!t||!u){alert('اكتبي الاسم والرابط');return}let l=getLinks();l.push({t,u});saveLinks(l);document.getElementById('linkTitle').value='';document.getElementById('linkUrl').value='';renderLinks()}
+function renderLinks(){let el=document.getElementById('myLinks');el.innerHTML='';getLinks().forEach((ln,idx)=>{el.innerHTML+=`<a href="${ln.u}" target="_blank">🎧 ${ln.t} <span style="float:left;color:#c00" onclick="event.preventDefault();delLink(${idx})">🗑️</span></a>`})}
+function delLink(i){let l=getLinks();l.splice(i,1);saveLinks(l);renderLinks()}
+function addToCal(){
+let title=encodeURIComponent('حلقة اليوم - واحاتي');
+let url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z/${new Date(Date.now()+3600000).toISOString().replace(/[-:]/g,'').split('.')[0]}Z`;
+window.open(url,'_blank');
+}
+function render(){
+let oEl=document.getElementById('oases');oEl.innerHTML='';
+Object.keys(OASES).forEach(o=>{let b=document.createElement('button');b.innerText=o;b.className=o===current?'active':'';b.onclick=()=>{current=o;render()};oEl.appendChild(b)});
+let all=getData();let k=selDate+'|'+current;
+if(!all[k]){all[k]=OASES[current].map(t=>({text:t,status:'pending',note:''}));saveData(all)}
+let tasks=all[k];let list=document.getElementById('list');list.innerHTML='';
+tasks.forEach((t,i)=>{
+let div=document.createElement('div');div.className='task '+t.status;
+div.innerHTML=`<div class="task-top"><input type="checkbox" class="check" ${t.status==='done'?'checked':''} onchange="setStatus('${current}',${i}, this.checked?'done':'pending')"><span>${t.text}</span><button class="fail" onclick="setStatus('${current}',${i},'${t.status==='failed'?'pending':'failed'}')">✕</button><button class="del" onclick="delTask('${current}',${i})">🗑️</button></div><div class="note-label">✍️ وصلت لفين؟</div><textarea class="note-box" placeholder="اكتبي عملتي إيه..." oninput="saveNote('${current}',${i},this.value)">${t.note||''}</textarea>`;
+list.appendChild(div);
+});
+let done=tasks.filter(t=>t.status==='done').length;
+let pct=tasks.length?Math.round(done/tasks.length*100):0;
+document.getElementById('fill').style.width=pct+'%';
+document.getElementById('prog').innerText=`واحة ${current} - خلصتي ${done} من ${tasks.length} | ${pct}%`;
+renderLinks();
+}
+document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+render();
+</script>
+</body>
+</html>
