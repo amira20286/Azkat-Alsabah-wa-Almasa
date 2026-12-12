@@ -7,8 +7,22 @@
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#fef9f0;margin:0;padding:12px;color:#333}
+body.dark{background:#1a1a1a!important;color:#eee!important}
+body.dark .card,body.dark .date-bar{background:#2a2a2a!important;color:#eee!important}
+body.dark .task{background:#333!important;border-color:#555!important;color:#eee!important}
+body.dark .note-box{background:#2a2a2a!important;color:#eee!important}
+body.dark .lib{background:#333!important}
+body.dark .lib a{background:#2a2a2a!important;color:#eee!important}
+body.dark .add-box input,body.dark .lib input{background:#2a2a2a!important;color:#eee!important}
+body.dark .stat-box{background:#333!important}
+body.dark .oases button{background:#333!important;color:#eee!important}
+body.dark h1{color:#7bc47f!important}
+body.dark .date-day{color:#7bc47f!important}
 h1{text-align:center;color:#2e6b34;font-size:26px;margin:8px 0 2px}
 .sub{text-align:center;color:#888;font-size:14px;margin-bottom:12px}
+.top-bar{display:flex;justify-content:center;margin-bottom:8px}
+.theme-btn{padding:10px 18px;border-radius:20px;border:1px solid #d7e8d0;background:#fff;color:#2e6b34;font-weight:bold;cursor:pointer;font-size:14px}
+body.dark .theme-btn{background:#333!important;color:#eee!important}
 .card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
 .oases{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .oases button{padding:10px 12px;border-radius:16px;border:1px solid #d7e8d0;background:#f1f8ef;color:#2e6b34;font-weight:bold;cursor:pointer;font-size:13px}
@@ -42,23 +56,38 @@ h1{text-align:center;color:#2e6b34;font-size:26px;margin:8px 0 2px}
 .date-hijri{font-size:14px;color:#8a6d1a;margin-top:2px}
 .date-btns{display:flex;gap:6px;margin-top:10px}
 .date-btns button{flex:1;padding:10px;border-radius:12px;border:1px solid #d7e8d0;background:#f1f8ef;color:#2e6b34;font-weight:bold;cursor:pointer}
-.date-btns button.today-btn{background:#2e6b34;color:#fff}
+body.dark .date-btns button{background:#333!important;color:#eee!important}
+.date-btns button.nav-active{background:#2e6b34;color:#fff}
 .copy-btn{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#b8860b;color:#fff;font-weight:bold;cursor:pointer;font-size:14px}
+.reset-btn{width:100%;margin-top:8px;padding:12px;border:0;border-radius:12px;background:#ef5350;color:#fff;font-weight:bold;cursor:pointer;font-size:14px}
+.stats{display:flex;gap:8px;margin-top:12px;text-align:center}
+.stat-box{flex:1;background:#f1f8ef;border-radius:14px;padding:10px}
+.stat-box b{font-size:20px;color:#2e6b34;display:block}
+.stat-box span{font-size:12px;color:#555}
+.stat-bar{background:#eaf5e8;height:8px;border-radius:20px;overflow:hidden;margin-top:6px}
+.stat-fill{background:linear-gradient(90deg,#4caf50,#2e7d32);height:100%;width:0%}
 </style>
 </head>
 <body>
 <h1>واحاتي 🌴</h1>
 <div class="sub">يومكِ كله واحات .. اختاري واحتكِ وسيري فيها 🤍</div>
+<div class="top-bar"><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 الوضع الداكن</button></div>
 <div class="date-bar">
 <div class="date-day" id="dayName">...</div>
 <div class="date-greg" id="gregDate">...</div>
 <div class="date-hijri" id="hijriDate">...</div>
 <div class="date-btns">
-<button onclick="changeDay(-1)">◀ أمس</button>
-<button class="today-btn" onclick="goToday()">اليوم</button>
-<button onclick="changeDay(1)">غدًا ▶</button>
+<button id="btnYesterday" onclick="changeDay(-1,'yesterday')">◀ أمس</button>
+<button id="btnToday" onclick="goToday()">اليوم</button>
+<button id="btnTomorrow" onclick="changeDay(1,'tomorrow')">غدًا ▶</button>
 </div>
 <button class="copy-btn" onclick="copyTodayToTomorrow()">📋 انسخي مهام اليوم إلى الغد</button>
+<button class="reset-btn" onclick="resetAllToday()">↺ تصفير العداد كله</button>
+<div class="stats">
+<div class="stat-box"><span>📊 هذا الأسبوع</span><b id="statWeek">0 / 0</b><span id="statWeekPct">0%</span><div class="stat-bar"><div class="stat-fill" id="statWeekFill"></div></div></div>
+<div class="stat-box"><span>📅 هذا الشهر</span><b id="statMonth">0 / 0</b><span id="statMonthPct">0%</span><div class="stat-bar"><div class="stat-fill" id="statMonthFill"></div></div></div>
+<div class="stat-box"><span>📆 هذه السنة</span><b id="statYear">0 / 0</b><span id="statYearPct">0%</span><div class="stat-bar"><div class="stat-fill" id="statYearFill"></div></div></div>
+</div>
 </div>
 <div class="card">
 <div class="oases" id="oases"></div>
@@ -96,31 +125,86 @@ const OASES={
 };
 let current="العبادة 🕌";
 let selDate=toKey(new Date());
+let activeNav='today';
 function toKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function keyToDate(k){let p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function applyTheme(){
+let t='light';
+try{t=localStorage.getItem('waha_theme')||'light';}catch(e){}
+if(t==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').innerText='☀️ الوضع الفاتح';}
+else{document.body.classList.remove('dark');document.getElementById('themeBtn').innerText='🌙 الوضع الداكن';}
+}
+function toggleTheme(){
+let isDark=document.body.classList.contains('dark');
+if(isDark){document.body.classList.remove('dark');document.getElementById('themeBtn').innerText='🌙 الوضع الداكن';try{localStorage.setItem('waha_theme','light');}catch(e){}}
+else{document.body.classList.add('dark');document.getElementById('themeBtn').innerText='☀️ الوضع الفاتح';try{localStorage.setItem('waha_theme','dark');}catch(e){}}
+}
 function updateDateBar(){
 let d=keyToDate(selDate);
 document.getElementById('dayName').innerText=d.toLocaleDateString('ar-EG',{weekday:'long'});
 document.getElementById('gregDate').innerText='📅 '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
 try{document.getElementById('hijriDate').innerText='🕌 '+new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(d);}catch(e){document.getElementById('hijriDate').innerText=''}
+document.getElementById('btnYesterday').className=activeNav==='yesterday'?'nav-active':'';
+document.getElementById('btnToday').className=activeNav==='today'?'nav-active':'';
+document.getElementById('btnTomorrow').className=activeNav==='tomorrow'?'nav-active':'';
+updateStats();
 }
-function changeDay(n){let d=keyToDate(selDate);d.setDate(d.getDate()+n);selDate=toKey(d);render()}
-function goToday(){selDate=toKey(new Date());render()}
+function updateStats(){
+let all=getData();
+let ref=keyToDate(selDate);
+let weekStart=new Date(ref); weekStart.setHours(0,0,0,0);
+let offset=(ref.getDay()+1)%7;
+weekStart.setDate(ref.getDate()-offset);
+let weekEnd=new Date(weekStart); weekEnd.setDate(weekStart.getDate()+6); weekEnd.setHours(23,59,59,999);
+let wDone=0,wTotal=0,mDone=0,mTotal=0,yDone=0,yTotal=0;
+Object.keys(all).forEach(k=>{
+let parts=k.split('|'); if(parts.length<2) return;
+let d=keyToDate(parts[0]); if(isNaN(d)) return;
+let tasks=all[k]; if(!Array.isArray(tasks)) return;
+let done=tasks.filter(t=>t.status==='done').length;
+let total=tasks.length;
+if(d.getFullYear()===ref.getFullYear()){ yDone+=done; yTotal+=total; if(d.getMonth()===ref.getMonth()){ mDone+=done; mTotal+=total; } }
+if(d>=weekStart && d<=weekEnd){ wDone+=done; wTotal+=total; }
+});
+function setStat(done,total,txtId,pctId,fillId){
+document.getElementById(txtId).innerText=done+' / '+total;
+let pct=total?Math.round(done/total*100):0;
+document.getElementById(pctId).innerText=pct+'%';
+document.getElementById(fillId).style.width=pct+'%';
+}
+setStat(wDone,wTotal,'statWeek','statWeekPct','statWeekFill');
+setStat(mDone,mTotal,'statMonth','statMonthPct','statMonthFill');
+setStat(yDone,yTotal,'statYear','statYearPct','statYearFill');
+}
+function changeDay(n,btn){let d=keyToDate(selDate);d.setDate(d.getDate()+n);selDate=toKey(d);activeNav=btn||'today';render()}
+function goToday(){selDate=toKey(new Date());activeNav='today';render()}
 function copyTodayToTomorrow(){
 let d=keyToDate(selDate);d.setDate(d.getDate()+1);let tomorrowKey=toKey(d);
 let all=getData();
 let hasTomorrow=Object.keys(all).some(k=>k.startsWith(tomorrowKey+'|'));
 if(hasTomorrow){if(!confirm('توجد مهام للغد أصلا، هل ترغبين في استبدالها بنسخة من مهام اليوم؟'))return}
-let copied=0;
 Object.keys(OASES).forEach(o=>{
 let srcKey=selDate+'|'+o;
 let src=all[srcKey];
 if(!src){src=OASES[o].map(t=>({text:t,status:'pending',note:''}))}
 let copy=src.map(t=>({text:t.text,status:'pending',note:t.note||''}));
-all[tomorrowKey+'|'+o]=copy;copied++;
+all[tomorrowKey+'|'+o]=copy;
 });
 saveData(all);
-if(confirm('تم ✅ نُسخت مهام اليوم إلى الغد. هل ترغبين في الانتقال إلى الغد الآن لعرضها؟')){selDate=tomorrowKey;render()}else{render()}
+if(confirm('تم ✅ نُسخت مهام اليوم إلى الغد. هل ترغبين في الانتقال إلى الغد الآن لعرضها؟')){selDate=tomorrowKey;activeNav='tomorrow';render()}else{render()}
+}
+function resetAllToday(){
+if(!confirm('هل ترغبين حقا في تصفير العداد كله لهذا اليوم؟ سيتم إلغاء كل علامات الصح ومسح كل الملاحظات في جميع الواحات.'))return;
+let all=getData();
+Object.keys(OASES).forEach(o=>{
+let k=selDate+'|'+o;
+let src=all[k];
+if(!src){src=OASES[o].map(t=>({text:t,status:'pending',note:''}))}
+all[k]=src.map(t=>({text:t.text,status:'pending',note:''}));
+});
+saveData(all);
+render();
+alert('تم ✅ تصفير العداد كله لهذا اليوم.');
 }
 function getData(){return JSON.parse(localStorage.getItem('waha_v1')||'{}')}
 function saveData(d){localStorage.setItem('waha_v1',JSON.stringify(d))}
@@ -161,6 +245,7 @@ document.getElementById('prog').innerText=`واحة ${current} - أنجزتِ ${
 renderLinks();
 }
 document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+applyTheme();
 render();
 </script>
 </body>
