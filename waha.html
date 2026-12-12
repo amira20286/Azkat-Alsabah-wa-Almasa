@@ -48,23 +48,23 @@ h1{text-align:center;color:#2e6b34;font-size:26px;margin:8px 0 2px}
 </head>
 <body>
 <h1>واحاتي 🌴</h1>
-<div class="sub">يومك كله واحات .. اختاري واحتك وامشي فيها 🤍</div>
+<div class="sub">يومكِ كله واحات .. اختاري واحتكِ وسيري فيها 🤍</div>
 <div class="date-bar">
 <div class="date-day" id="dayName">...</div>
 <div class="date-greg" id="gregDate">...</div>
 <div class="date-hijri" id="hijriDate">...</div>
 <div class="date-btns">
-<button onclick="changeDay(-1)">◀ امبارح</button>
-<button class="today-btn" onclick="goToday()">النهاردة</button>
-<button onclick="changeDay(1)">بكرة ▶</button>
+<button onclick="changeDay(-1)">◀ أمس</button>
+<button class="today-btn" onclick="goToday()">اليوم</button>
+<button onclick="changeDay(1)">غدًا ▶</button>
 </div>
-<button class="copy-btn" onclick="copyTodayToTomorrow()">📋 انسخي مهام اليوم للغد</button>
+<button class="copy-btn" onclick="copyTodayToTomorrow()">📋 انسخي مهام اليوم إلى الغد</button>
 </div>
 <div class="card">
 <div class="oases" id="oases"></div>
 <div class="progress-bg"><div class="progress-fill" id="fill"></div></div>
 <div class="progress-text" id="prog"></div>
-<div class="add-box"><input id="newTask" placeholder="أضيفي مهمة جديدة في الواحة دي ..."><button onclick="addTask()">+</button></div>
+<div class="add-box"><input id="newTask" placeholder="أضيفي مهمة جديدة في هذه الواحة ..."><button onclick="addTask()">+</button></div>
 <div id="list"></div>
 <div class="lib">
 <h3>📚 مكتبتي</h3>
@@ -74,11 +74,11 @@ h1{text-align:center;color:#2e6b34;font-size:26px;margin:8px 0 2px}
 <a href="https://quranicaudio.com" target="_blank">🎧 صوتيات قرآن</a>
 <div id="myLinks"></div>
 <input id="linkTitle" placeholder="اسم الصوتية / الدرس ... مثلا: شرح أسماء الله الحسنى">
-<input id="linkUrl" placeholder="حطي الرابط هنا ...">
+<input id="linkUrl" placeholder="ضعي الرابط هنا ...">
 <button onclick="addLink()">+ حفظ الرابط في مكتبتي</button>
-<div class="small">الروابط بتتحفظ عندك في الموبايل</div>
+<div class="small">تُحفظ الروابط على جهازكِ</div>
 </div>
-<button class="cal" onclick="addToCal()">📅 أضيفي حلقة اليوم للكالندر للتذكير</button>
+<button class="cal" onclick="addToCal()">📅 أضيفي حلقة اليوم إلى التقويم للتذكير</button>
 </div>
 <script>
 const OASES={
@@ -88,11 +88,11 @@ const OASES={
 "القرآن 📖":["ختمة التلاوة - ورد اليوم","ختمة الصلاة","الحفظ - ورد اليوم","المراجعة","التدبر - آية اليوم","الاستماع"],
 "الحديث 📚":["حفظ حديث جديد","مراجعة الحديث","الاستماع لدواوين السنة"],
 "الدروس 🎧":["شرح أسماء الله الحسنى","تفسير","شرح حديث","رقائق"],
-"الحلقات 👩‍🏫":["حلقة اليوم - اكتبي ميعادها تحت","تحضير الحلقة","مراجعة بعد الحلقة"],
-"الأولاد 👧👦":["تحفيظ قرآن للأولاد","تحفيظ حديث","تعليم سيرة النبي ﷺ","جلسة حوارية معهم","لعب معهم"],
+"الحلقات 👩‍🏫":["حلقة اليوم - اكتبي موعدها أدناه","تحضير الحلقة","مراجعة بعد الحلقة"],
+"الأولاد 👧👦":["تحفيظ قرآن للأولاد","تحفيظ حديث","تعليم سيرة النبي ﷺ","جلسة حوارية معهم","اللعب معهم"],
 "البيت 🏠":["ترتيب يومي","ترتيب عميق"],
-"النفس 💆‍♀️":["ماسك الوجه","ماسك الشعر","الاهتمام بالنظافة الشخصية","العناية بالقدمين"],
-"صلة الرحم 🤍":["الوالدين - اتصال / زيارة","الأخوة","بقية الأقارب"]
+"النفس 💆‍♀️":["قناع الوجه","قناع الشعر","الاهتمام بالنظافة الشخصية","العناية بالقدمين"],
+"صلة الرحم 🤍":["الوالدين - اتصال / زيارة","الإخوة","بقية الأقارب"]
 };
 let current="العبادة 🕌";
 let selDate=toKey(new Date());
@@ -109,9 +109,8 @@ function goToday(){selDate=toKey(new Date());render()}
 function copyTodayToTomorrow(){
 let d=keyToDate(selDate);d.setDate(d.getDate()+1);let tomorrowKey=toKey(d);
 let all=getData();
-// لو بكرة فيه مهام أصلا، نأكد قبل ما نبدلها
 let hasTomorrow=Object.keys(all).some(k=>k.startsWith(tomorrowKey+'|'));
-if(hasTomorrow){if(!confirm('بكرة فيه مهام أصلا، تحبي أبدلها بنسخة من مهام اليوم؟'))return}
+if(hasTomorrow){if(!confirm('توجد مهام للغد أصلا، هل ترغبين في استبدالها بنسخة من مهام اليوم؟'))return}
 let copied=0;
 Object.keys(OASES).forEach(o=>{
 let srcKey=selDate+'|'+o;
@@ -121,7 +120,7 @@ let copy=src.map(t=>({text:t.text,status:'pending',note:t.note||''}));
 all[tomorrowKey+'|'+o]=copy;copied++;
 });
 saveData(all);
-if(confirm('تم ✅ اتنسخت مهام اليوم للغد. تحبي تروحي لبكرة دلوقتي تشوفيها؟')){selDate=tomorrowKey;render()}else{render()}
+if(confirm('تم ✅ نُسخت مهام اليوم إلى الغد. هل ترغبين في الانتقال إلى الغد الآن لعرضها؟')){selDate=tomorrowKey;render()}else{render()}
 }
 function getData(){return JSON.parse(localStorage.getItem('waha_v1')||'{}')}
 function saveData(d){localStorage.setItem('waha_v1',JSON.stringify(d))}
@@ -152,13 +151,13 @@ if(!all[k]){all[k]=OASES[current].map(t=>({text:t,status:'pending',note:''}));sa
 let tasks=all[k];let list=document.getElementById('list');list.innerHTML='';
 tasks.forEach((t,i)=>{
 let div=document.createElement('div');div.className='task '+t.status;
-div.innerHTML=`<div class="task-top"><input type="checkbox" class="check" ${t.status==='done'?'checked':''} onchange="setStatus('${current}',${i}, this.checked?'done':'pending')"><span>${t.text}</span><button class="fail" onclick="setStatus('${current}',${i},'${t.status==='failed'?'pending':'failed'}')">✕</button><button class="del" onclick="delTask('${current}',${i})">🗑️</button></div><div class="note-label">✍️ وصلت لفين؟</div><textarea class="note-box" placeholder="اكتبي عملتي إيه..." oninput="saveNote('${current}',${i},this.value)">${t.note||''}</textarea>`;
+div.innerHTML=`<div class="task-top"><input type="checkbox" class="check" ${t.status==='done'?'checked':''} onchange="setStatus('${current}',${i}, this.checked?'done':'pending')"><span>${t.text}</span><button class="fail" onclick="setStatus('${current}',${i},'${t.status==='failed'?'pending':'failed'}')">✕</button><button class="del" onclick="delTask('${current}',${i})">🗑️</button></div><div class="note-label">✍️ إلى أين وصلتِ؟</div><textarea class="note-box" placeholder="اكتبي ما أنجزتِ..." oninput="saveNote('${current}',${i},this.value)">${t.note||''}</textarea>`;
 list.appendChild(div);
 });
 let done=tasks.filter(t=>t.status==='done').length;
 let pct=tasks.length?Math.round(done/tasks.length*100):0;
 document.getElementById('fill').style.width=pct+'%';
-document.getElementById('prog').innerText=`واحة ${current} - خلصتي ${done} من ${tasks.length} | ${pct}%`;
+document.getElementById('prog').innerText=`واحة ${current} - أنجزتِ ${done} من ${tasks.length} | ${pct}%`;
 renderLinks();
 }
 document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
