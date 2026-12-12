@@ -70,7 +70,7 @@ body.dark .date-btns button{background:#333!important;color:#eee!important}
 </head>
 <body>
 <h1>واحاتي 🌴</h1>
-<div class="sub">يومكِ كله واحات .. اختاري واحتكِ وسيري فيها 🤍</div>
+<div class="sub">يومك كله واحات .. اختر واحتك وسر فيها 🤍</div>
 <div class="top-bar"><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 الوضع الداكن</button></div>
 <div class="date-bar">
 <div class="date-day" id="dayName">...</div>
@@ -81,7 +81,7 @@ body.dark .date-btns button{background:#333!important;color:#eee!important}
 <button id="btnToday" onclick="goToday()">اليوم</button>
 <button id="btnTomorrow" onclick="changeDay(1,'tomorrow')">غدًا ▶</button>
 </div>
-<button class="copy-btn" onclick="copyTodayToTomorrow()">📋 انسخي مهام اليوم إلى الغد</button>
+<button class="copy-btn" onclick="copyTodayToTomorrow()">📋 انسخ مهام اليوم إلى الغد</button>
 <button class="reset-btn" onclick="resetAllToday()">↺ تصفير العداد كله</button>
 <div class="stats">
 <div class="stat-box"><span>📊 هذا الأسبوع</span><b id="statWeek">0 / 0</b><span id="statWeekPct">0%</span><div class="stat-bar"><div class="stat-fill" id="statWeekFill"></div></div></div>
@@ -93,21 +93,21 @@ body.dark .date-btns button{background:#333!important;color:#eee!important}
 <div class="oases" id="oases"></div>
 <div class="progress-bg"><div class="progress-fill" id="fill"></div></div>
 <div class="progress-text" id="prog"></div>
-<div class="add-box"><input id="newTask" placeholder="أضيفي مهمة جديدة في هذه الواحة ..."><button onclick="addTask()">+</button></div>
+<div class="add-box"><input id="newTask" placeholder="أضف مهمة جديدة في هذه الواحة ..."><button onclick="addTask()">+</button></div>
 <div id="list"></div>
 <div class="lib">
 <h3>📚 مكتبتي</h3>
-<a href="https://quran.com" target="_blank">📖 افتحي المصحف - Quran.com</a>
+<a href="https://quran.com" target="_blank">📖 افتح المصحف - Quran.com</a>
 <a href="https://sunnah.com" target="_blank">📚 كتب الحديث - Sunnah.com</a>
 <a href="https://www.hisnmuslim.com" target="_blank">🤲 حصن المسلم - أدعية</a>
 <a href="https://quranicaudio.com" target="_blank">🎧 صوتيات قرآن</a>
 <div id="myLinks"></div>
 <input id="linkTitle" placeholder="اسم الصوتية / الدرس ... مثلا: شرح أسماء الله الحسنى">
-<input id="linkUrl" placeholder="ضعي الرابط هنا ...">
+<input id="linkUrl" placeholder="ضع الرابط هنا ...">
 <button onclick="addLink()">+ حفظ الرابط في مكتبتي</button>
-<div class="small">تُحفظ الروابط على جهازكِ</div>
+<div class="small">تُحفظ الروابط على جهازك</div>
 </div>
-<button class="cal" onclick="addToCal()">📅 أضيفي حلقة اليوم إلى التقويم للتذكير</button>
+<button class="cal" onclick="addToCal()">📅 أضف حلقة اليوم إلى التقويم للتذكير</button>
 </div>
 <script>
 const OASES={
@@ -117,10 +117,10 @@ const OASES={
 "القرآن 📖":["ختمة التلاوة - ورد اليوم","ختمة الصلاة","الحفظ - ورد اليوم","المراجعة","التدبر - آية اليوم","الاستماع"],
 "الحديث 📚":["حفظ حديث جديد","مراجعة الحديث","الاستماع لدواوين السنة"],
 "الدروس 🎧":["شرح أسماء الله الحسنى","تفسير","شرح حديث","رقائق"],
-"الحلقات 👩‍🏫":["حلقة اليوم - اكتبي موعدها أدناه","تحضير الحلقة","مراجعة بعد الحلقة"],
+"الحلقات 🎓":["حلقة اليوم - اكتب موعدها أدناه","تحضير الحلقة","مراجعة بعد الحلقة"],
 "الأولاد 👧👦":["تحفيظ قرآن للأولاد","تحفيظ حديث","تعليم سيرة النبي ﷺ","جلسة حوارية معهم","اللعب معهم"],
 "البيت 🏠":["ترتيب يومي","ترتيب عميق"],
-"النفس 💆‍♀️":["قناع الوجه","قناع الشعر","الاهتمام بالنظافة الشخصية","العناية بالقدمين"],
+"النفس 💪":["النظافة الشخصية","الرياضة","الأكل الصحي"],
 "صلة الرحم 🤍":["الوالدين - اتصال / زيارة","الإخوة","بقية الأقارب"]
 };
 let current="العبادة 🕌";
@@ -182,7 +182,7 @@ function copyTodayToTomorrow(){
 let d=keyToDate(selDate);d.setDate(d.getDate()+1);let tomorrowKey=toKey(d);
 let all=getData();
 let hasTomorrow=Object.keys(all).some(k=>k.startsWith(tomorrowKey+'|'));
-if(hasTomorrow){if(!confirm('توجد مهام للغد أصلا، هل ترغبين في استبدالها بنسخة من مهام اليوم؟'))return}
+if(hasTomorrow){if(!confirm('توجد مهام للغد أصلا، هل ترغب في استبدالها بنسخة من مهام اليوم؟'))return}
 Object.keys(OASES).forEach(o=>{
 let srcKey=selDate+'|'+o;
 let src=all[srcKey];
@@ -191,10 +191,10 @@ let copy=src.map(t=>({text:t.text,status:'pending',note:t.note||''}));
 all[tomorrowKey+'|'+o]=copy;
 });
 saveData(all);
-if(confirm('تم ✅ نُسخت مهام اليوم إلى الغد. هل ترغبين في الانتقال إلى الغد الآن لعرضها؟')){selDate=tomorrowKey;activeNav='tomorrow';render()}else{render()}
+if(confirm('تم ✅ نُسخت مهام اليوم إلى الغد. هل ترغب في الانتقال إلى الغد الآن لعرضها؟')){selDate=tomorrowKey;activeNav='tomorrow';render()}else{render()}
 }
 function resetAllToday(){
-if(!confirm('هل ترغبين حقا في تصفير العداد كله لهذا اليوم؟ سيتم إلغاء كل علامات الصح ومسح كل الملاحظات في جميع الواحات.'))return;
+if(!confirm('هل ترغب حقا في تصفير العداد كله لهذا اليوم؟ سيتم إلغاء كل علامات الصح ومسح كل الملاحظات في جميع الواحات.'))return;
 let all=getData();
 Object.keys(OASES).forEach(o=>{
 let k=selDate+'|'+o;
@@ -218,7 +218,7 @@ all[k].push({text:v,status:'pending',note:''});saveData(all);inp.value='';render
 function setStatus(o,i,s){let all=getData();let k=selDate+'|'+o;all[k][i].status=s;saveData(all);render()}
 function saveNote(o,i,val){let all=getData();let k=selDate+'|'+o;all[k][i].note=val;saveData(all)}
 function delTask(o,i){let all=getData();let k=selDate+'|'+o;all[k].splice(i,1);saveData(all);render()}
-function addLink(){let t=document.getElementById('linkTitle').value.trim();let u=document.getElementById('linkUrl').value.trim();if(!t||!u){alert('اكتبي الاسم والرابط');return}let l=getLinks();l.push({t,u});saveLinks(l);document.getElementById('linkTitle').value='';document.getElementById('linkUrl').value='';renderLinks()}
+function addLink(){let t=document.getElementById('linkTitle').value.trim();let u=document.getElementById('linkUrl').value.trim();if(!t||!u){alert('اكتب الاسم والرابط');return}let l=getLinks();l.push({t,u});saveLinks(l);document.getElementById('linkTitle').value='';document.getElementById('linkUrl').value='';renderLinks()}
 function renderLinks(){let el=document.getElementById('myLinks');el.innerHTML='';getLinks().forEach((ln,idx)=>{el.innerHTML+=`<a href="${ln.u}" target="_blank">🎧 ${ln.t} <span style="float:left;color:#c00" onclick="event.preventDefault();delLink(${idx})">🗑️</span></a>`})}
 function delLink(i){let l=getLinks();l.splice(i,1);saveLinks(l);renderLinks()}
 function addToCal(){
@@ -235,13 +235,13 @@ if(!all[k]){all[k]=OASES[current].map(t=>({text:t,status:'pending',note:''}));sa
 let tasks=all[k];let list=document.getElementById('list');list.innerHTML='';
 tasks.forEach((t,i)=>{
 let div=document.createElement('div');div.className='task '+t.status;
-div.innerHTML=`<div class="task-top"><input type="checkbox" class="check" ${t.status==='done'?'checked':''} onchange="setStatus('${current}',${i}, this.checked?'done':'pending')"><span>${t.text}</span><button class="fail" onclick="setStatus('${current}',${i},'${t.status==='failed'?'pending':'failed'}')">✕</button><button class="del" onclick="delTask('${current}',${i})">🗑️</button></div><div class="note-label">✍️ إلى أين وصلتِ؟</div><textarea class="note-box" placeholder="اكتبي ما أنجزتِ..." oninput="saveNote('${current}',${i},this.value)">${t.note||''}</textarea>`;
+div.innerHTML=`<div class="task-top"><input type="checkbox" class="check" ${t.status==='done'?'checked':''} onchange="setStatus('${current}',${i}, this.checked?'done':'pending')"><span>${t.text}</span><button class="fail" onclick="setStatus('${current}',${i},'${t.status==='failed'?'pending':'failed'}')">✕</button><button class="del" onclick="delTask('${current}',${i})">🗑️</button></div><div class="note-label">✍️ إلى أين وصلت؟</div><textarea class="note-box" placeholder="اكتب ما أنجزت..." oninput="saveNote('${current}',${i},this.value)">${t.note||''}</textarea>`;
 list.appendChild(div);
 });
 let done=tasks.filter(t=>t.status==='done').length;
 let pct=tasks.length?Math.round(done/tasks.length*100):0;
 document.getElementById('fill').style.width=pct+'%';
-document.getElementById('prog').innerText=`واحة ${current} - أنجزتِ ${done} من ${tasks.length} | ${pct}%`;
+document.getElementById('prog').innerText=`واحة ${current} - أنجزت ${done} من ${tasks.length} | ${pct}%`;
 renderLinks();
 }
 document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
