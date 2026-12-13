@@ -12,8 +12,8 @@ body.dark .card,body.dark .date-bar{background:#2a2a2a!important;color:#eee!impo
 body.dark .task{background:#333!important;border-color:#555!important;color:#eee!important}
 body.dark .note-box{background:#2a2a2a!important;color:#eee!important}
 body.dark .lib{background:#333!important}
-body.dark .lib a{background:#2a2a2a!important;color:#eee!important}
-body.dark .add-box input,body.dark .lib input{background:#2a2a2a!important;color:#eee!important}
+body.dark .lib-item{background:#2a2a2a!important;color:#eee!important}
+body.dark .add-box input,body.dark .lib input,body.dark .lib select{background:#2a2a2a!important;color:#eee!important}
 body.dark .stat-box{background:#333!important}
 body.dark .oases button{background:#333!important;color:#eee!important}
 body.dark h1{color:#7bc47f!important}
@@ -43,11 +43,24 @@ body.dark .theme-btn{background:#333!important;color:#eee!important}
 .add-box{display:flex;gap:6px;margin:12px 0}
 .add-box input{flex:1;padding:11px;border-radius:13px;border:1px solid #e0d9c0;outline:none}
 .add-box button{background:#2e6b34;color:#fff;border:none;padding:0 16px;border-radius:13px;font-size:18px}
-.lib{margin-top:16px;background:#f7f3e8;border-radius:18px;padding:13px}
+/* --- المكتبة الجديدة --- */
+.lib{margin-top:16px;background:#faf6ef;border-radius:18px;padding:13px}
 .lib h3{margin:0 0 8px;color:#2e6b34}
-.lib a{display:block;background:#fff;padding:10px;border-radius:12px;margin-bottom:7px;text-decoration:none;color:#333;border:1px solid #eee;font-size:14px}
-.lib input{width:100%;padding:10px;border-radius:11px;border:1px solid #ddd;margin-bottom:6px}
-.lib button{background:#b8860b;color:#fff;border:none;padding:10px 14px;border-radius:11px;font-weight:bold;width:100%}
+.lib-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.lib-tabs button{white-space:nowrap;border:none;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:12.5px;font-weight:600;background:#fff;color:#6b6b6b;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.lib-tabs button.active{color:#fff}
+.lib-add{background:#fff;border-radius:13px;padding:10px;margin-bottom:10px}
+.lib-add input,.lib-add select{width:100%;padding:10px;border-radius:11px;border:1px solid #ddd;margin-bottom:6px;font-size:13px}
+.lib-add button{width:100%;padding:10px;border:none;border-radius:11px;color:#fff;font-weight:bold;cursor:pointer}
+.lib-item{background:#fff;padding:10px 12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-right:4px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.lib-item.pinned{background:#fffdf4;border:1px solid #e8d9a0}
+.lib-item b{font-size:13.5px;display:block}
+.lib-item small{color:#888}
+.lib-item a{display:inline-block;color:#fff;text-decoration:none;padding:6px 12px;border-radius:20px;font-size:12px;margin-top:6px}
+.lib-ctrl{display:flex;align-items:center;gap:2px}
+.lib-ctrl button{border:1px solid #eee;background:#fafafa;border-radius:8px;width:26px;height:26px;cursor:pointer;color:#777}
+.pin-btn{border:none!important;background:none!important;font-size:18px!important;width:auto!important;height:auto!important;opacity:.35}
+.pin-btn.on{opacity:1}
 .small{font-size:12px;color:#888;text-align:center;margin-top:6px}
 .cal{width:100%;background:#fff3e0;border:1px solid #ffcc80;color:#7a4a00;padding:10px;border-radius:12px;font-weight:bold;margin-top:8px;cursor:pointer}
 .date-bar{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.06);margin-bottom:12px;text-align:center}
@@ -95,18 +108,14 @@ body.dark .date-btns button{background:#333!important;color:#eee!important}
 <div class="progress-text" id="prog"></div>
 <div class="add-box"><input id="newTask" placeholder="أضف مهمة جديدة في هذه الواحة ..."><button onclick="addTask()">+</button></div>
 <div id="list"></div>
+
 <div class="lib">
 <h3>📚 مكتبتي</h3>
-<a href="https://quran.com" target="_blank">📖 افتح المصحف - Quran.com</a>
-<a href="https://sunnah.com" target="_blank">📚 كتب الحديث - Sunnah.com</a>
-<a href="https://www.hisnmuslim.com" target="_blank">🤲 حصن المسلم - أدعية</a>
-<a href="https://quranicaudio.com" target="_blank">🎧 صوتيات قرآن</a>
-<div id="myLinks"></div>
-<input id="linkTitle" placeholder="اسم الصوتية / الدرس ... مثلا: شرح أسماء الله الحسنى">
-<input id="linkUrl" placeholder="ضع الرابط هنا ...">
-<button onclick="addLink()">+ حفظ الرابط في مكتبتي</button>
-<div class="small">تُحفظ الروابط على جهازك</div>
+<div class="lib-tabs" id="libTabs"></div>
+<div id="libContent"></div>
+<div class="small">تُحفظ الروابط على جهازك • المثبت يفضل فوق</div>
 </div>
+
 <button class="cal" onclick="addToCal()">📅 أضف حلقة اليوم إلى التقويم للتذكير</button>
 </div>
 <script>
@@ -208,8 +217,6 @@ alert('تم ✅ تصفير العداد كله لهذا اليوم.');
 }
 function getData(){return JSON.parse(localStorage.getItem('waha_v1')||'{}')}
 function saveData(d){localStorage.setItem('waha_v1',JSON.stringify(d))}
-function getLinks(){return JSON.parse(localStorage.getItem('waha_links')||'[]')}
-function saveLinks(l){localStorage.setItem('waha_links',JSON.stringify(l))}
 function addTask(){
 let inp=document.getElementById('newTask');let v=inp.value.trim();if(!v)return;
 let all=getData();let k=selDate+'|'+current;if(!all[k])all[k]=[];
@@ -218,14 +225,83 @@ all[k].push({text:v,status:'pending',note:''});saveData(all);inp.value='';render
 function setStatus(o,i,s){let all=getData();let k=selDate+'|'+o;all[k][i].status=s;saveData(all);render()}
 function saveNote(o,i,val){let all=getData();let k=selDate+'|'+o;all[k][i].note=val;saveData(all)}
 function delTask(o,i){let all=getData();let k=selDate+'|'+o;all[k].splice(i,1);saveData(all);render()}
-function addLink(){let t=document.getElementById('linkTitle').value.trim();let u=document.getElementById('linkUrl').value.trim();if(!t||!u){alert('اكتب الاسم والرابط');return}let l=getLinks();l.push({t,u});saveLinks(l);document.getElementById('linkTitle').value='';document.getElementById('linkUrl').value='';renderLinks()}
-function renderLinks(){let el=document.getElementById('myLinks');el.innerHTML='';getLinks().forEach((ln,idx)=>{el.innerHTML+=`<a href="${ln.u}" target="_blank">🎧 ${ln.t} <span style="float:left;color:#c00" onclick="event.preventDefault();delLink(${idx})">🗑️</span></a>`})}
-function delLink(i){let l=getLinks();l.splice(i,1);saveLinks(l);renderLinks()}
 function addToCal(){
 let title=encodeURIComponent('حلقة اليوم - واحاتي');
 let url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z/${new Date(Date.now()+3600000).toISOString().replace(/[-:]/g,'').split('.')[0]}Z`;
 window.open(url,'_blank');
 }
+
+/* ===== المكتبة الجديدة - أقسام + ألوان هادية + تثبيت + ترتيب ===== */
+const LIB_CATS=[
+ {id:'listen', title:'🎧 أوراد استماع', c1:'#a78bca', c2:'#8e7bb8'},
+ {id:'review', title:'📖 أوراد مراجعة قرآن', c1:'#8ab89a', c2:'#6a9c7d'},
+ {id:'read', title:'📚 مكتبة مقروءة', c1:'#d9b98a', c2:'#c2a071'},
+ {id:'audio', title:'🎙️ مكتبة صوتية', c1:'#e8a798', c2:'#d98d7a'},
+ {id:'live', title:'🔗 روابط حلقات', c1:'#8ab6c9', c2:'#6a9db5'},
+];
+let libActive='listen';
+function getLib(){ 
+  let d=JSON.parse(localStorage.getItem('waha_links_v2')||'{}');
+  // أول مرة: ننقل الروابط القديمة الثابتة لأقسامها
+  if(!d._init){
+    d={_init:1,
+      read:[{t:'📖 افتح المصحف - Quran.com',u:'https://quran.com',type:'wa',pinned:true},{t:'📚 كتب الحديث - Sunnah.com',u:'https://sunnah.com',type:'wa',pinned:false},{t:'🤲 حصن المسلم - أدعية',u:'https://www.hisnmuslim.com',type:'wa',pinned:false}],
+      audio:[{t:'🎧 صوتيات قرآن',u:'https://quranicaudio.com',type:'wa',pinned:false}],
+      listen:[], review:[], live:[]
+    };
+    localStorage.setItem('waha_links_v2',JSON.stringify(d));
+  }
+  return d;
+}
+function saveLib(d){ localStorage.setItem('waha_links_v2',JSON.stringify(d)); renderLib(); }
+function libSorted(id){
+  let arr=(getLib()[id]||[]).map((it,idx)=>({...it,_i:idx}));
+  arr.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+  return arr;
+}
+function renderLib(){
+  let tabs=document.getElementById('libTabs'); if(!tabs) return;
+  tabs.innerHTML=LIB_CATS.map(c=>`<button class="${c.id===libActive?'active':''}" style="${c.id===libActive?`background:linear-gradient(45deg,${c.c1},${c.c2})`:''}" onclick="libSwitch('${c.id}')">${c.title}</button>`).join('');
+  let c=LIB_CATS.find(x=>x.id===libActive);
+  let items=libSorted(libActive);
+  let html=`<div class="lib-add">
+    <input id="libTitle" placeholder="اسم الجروب / الورد .. مثال: ورد استماع البقرة">
+    <input id="libUrl" placeholder="لينك الواتساب أو التليجرام">
+    <select id="libType"><option value="wa">واتساب 💚</option><option value="tg">تليجرام 💙</option></select>
+    <button style="background:linear-gradient(45deg,${c.c1},${c.c2})" onclick="addLib()">+ إضافة في ${c.title}</button>
+  </div>`;
+  if(items.length===0) html+=`<div class="small" style="padding:14px">لسه فاضي .. ضيفي أول لينك فوق 👆</div>`;
+  html+=items.map(it=>`
+    <div class="lib-item ${it.pinned?'pinned':''}" style="--c:${c.c1}">
+      <div style="flex:1">
+        <b>${it.pinned?'📌 ':''}${it.t}</b>
+        <small>${it.pinned?'مثبت فوق • ':''}${it.type==='tg'?'تليجرام':'واتساب'}</small><br>
+        <a style="background:linear-gradient(45deg,${c.c1},${c.c2})" href="${it.u}" target="_blank">دخول الجروب ↗</a>
+      </div>
+      <div class="lib-ctrl">
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <button onclick="libMove(${it._i},-1)">▲</button>
+          <button onclick="libMove(${it._i},1)">▼</button>
+        </div>
+        <button class="pin-btn ${it.pinned?'on':''}" onclick="libPin(${it._i})">📌</button>
+        <button onclick="libDel(${it._i})" style="border:none;background:none;color:#c99;font-size:16px">×</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('libContent').innerHTML=html;
+}
+function libSwitch(id){ libActive=id; renderLib(); }
+function addLib(){
+  let t=document.getElementById('libTitle').value.trim();
+  let u=document.getElementById('libUrl').value.trim();
+  let type=document.getElementById('libType').value;
+  if(!t||!u){alert('اكتبي الاسم والرابط');return}
+  let d=getLib(); if(!d[libActive]) d[libActive]=[];
+  d[libActive].push({t,u,type,pinned:false}); saveLib(d);
+}
+function libDel(i){ if(!confirm('تحذفي ده؟'))return; let d=getLib(); d[libActive].splice(i,1); saveLib(d); }
+function libPin(i){ let d=getLib(); d[libActive][i].pinned=!d[libActive][i].pinned; saveLib(d); }
+function libMove(i,dir){ let d=getLib(); let arr=d[libActive]; let j=i+dir; if(j<0||j>=arr.length) return; [arr[i],arr[j]]=[arr[j],arr[i]]; saveLib(d); }
+
 function render(){
 updateDateBar();
 let oEl=document.getElementById('oases');oEl.innerHTML='';
@@ -242,7 +318,7 @@ let done=tasks.filter(t=>t.status==='done').length;
 let pct=tasks.length?Math.round(done/tasks.length*100):0;
 document.getElementById('fill').style.width=pct+'%';
 document.getElementById('prog').innerText=`واحة ${current} - أنجزت ${done} من ${tasks.length} | ${pct}%`;
-renderLinks();
+renderLib();
 }
 document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
 applyTheme();
